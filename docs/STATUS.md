@@ -7,7 +7,7 @@ Last updated: 2026-12-14
 ## Now
 
 **Milestone: M1 – Walking skeleton.** M0's decisions are done; its remaining items (below) don't block M1.
-**Next step:** M1 slice 3, the Express API and Next.js web app with a health page.
+**Next step:** M1 slice 4, the Next.js web app with a health page that calls the API.
 
 ## Milestones
 
@@ -55,7 +55,9 @@ Status values: Not started · In progress · Done (release tag pushed).
 - [x] Monorepo tooling: TypeScript 6, ESLint, Prettier, Vitest, knip; Node 26, pnpm 12 (#7)
 - [x] CI workflow on every pull request (#9)
 - [x] Required status check "Checks" on `main`
-- [ ] Express API and Next.js web app with a health page: web → API → database
+- [x] Express API with `GET /api/v1/health` (#11)
+- [ ] Next.js web app with a health page that calls the API
+- [ ] The API health check reaches the database
 - [ ] Neon database and Prisma (ADR-005)
 - [ ] Azure App Service, Key Vault and the deploy workflow (ADR-006) – needs your Azure account
 - [ ] Live on `billett.bamtechs.com`, tag `v0.1.0`
@@ -95,6 +97,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-14 – API health endpoint `GET /api/v1/health` (#11)
 - 2026-12-14 – CI runs all checks on every pull request (#9); "Checks" is required on `main`
 - 2026-12-14 – M1 started: monorepo tooling (#7); GitHub labels and milestones created
 - 2026-12-14 – ADR-002, 003, 004, 006, 007, 008 accepted with three fixes (abandoned Stripe sessions, worker health endpoint, demo owner login); Q-009 and Q-010 decided
