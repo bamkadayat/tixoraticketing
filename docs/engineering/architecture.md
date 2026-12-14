@@ -7,7 +7,7 @@
 ## Tech stack
 
 **UI (M2–M3):** Next.js (App Router, latest stable), React, TypeScript strict, Tailwind CSS, shadcn/ui,
-Lucide icons, Zod (in `packages/shared`), Vitest + React Testing Library, pnpm workspaces, Turborepo.
+Lucide icons, Zod (in `packages/shared`), Vitest + React Testing Library, pnpm workspaces (no Turborepo for now, ADR-001).
 
 **From M1 (infrastructure, not feature work):** GitHub Actions, Docker, Azure App Service, Neon PostgreSQL.
 
