@@ -22,8 +22,8 @@ Q-001 to Q-010 are the API contract decisions from the development plan
 | Q-006 | How are money and time sent? | Decided | Money as `{ amount, currency }`, amount an integer in minor units (`{ amount: 39500, currency: "NOK" }`). Time as UTC ISO strings plus the event's `timeZone`. |
 | Q-007 | How is stock protected? | Decided | One atomic statement per tier and date: `UPDATE … SET remaining = remaining - n WHERE remaining >= n`. Holds expire after 30 minutes and are released by a job and lazily on read. |
 | Q-008 | API versioning? | Decided | All routes under `/api/v1`. |
-| Q-009 | How do holds and Stripe Checkout sessions line up? | Proposed | A Checkout session must live at least 30 minutes, so creating it extends the hold to the session's expiry. A payment that arrives after its hold expired takes the tickets again if stock allows; otherwise it is refunded automatically. Must be decided before M4. |
-| Q-010 | Who owns an order before accounts exist (M4)? Checkout is listed for `attendee`, but F4 prefills details only "for signed-in attendees". | Proposed | Guests can check out. An order belongs to the buyer's email address and is linked to an account when that email signs in (M5). Must be decided before M4. |
+| Q-009 | How do holds and Stripe Checkout sessions line up? | Decided | Accepted with ADR-003. A Checkout session lives at least 30 minutes, so creating it extends the hold to the session's expiry. A payment after the hold expired takes the tickets again if stock allows; otherwise it is refunded automatically. An abandoned session (`checkout.session.expired`) expires the order and releases the hold. |
+| Q-010 | Who owns an order before accounts exist (M4)? Checkout is listed for `attendee`, but F4 prefills details only "for signed-in attendees". | Decided | Accepted with ADR-007. Guests can check out. An order belongs to the buyer's email address and is linked to an account when that email signs in (M5). |
 
 ## Requirements and briefs (Q-011 onwards)
 

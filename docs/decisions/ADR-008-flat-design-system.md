@@ -1,6 +1,6 @@
 # ADR-008: Flat design system with fixed tokens
 
-Status: Proposed
+Status: Accepted (2026-12-14)
 Date: 2026-12-14
 
 ## Context

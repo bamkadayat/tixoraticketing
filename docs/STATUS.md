@@ -42,7 +42,7 @@ Status values: Not started · In progress · Done (release tag pushed).
 **Decisions**
 
 - [x] ADR-001 to ADR-008 drafted
-- [ ] ADR-001 to ADR-008 accepted (001 and 005 accepted; 002, 003, 004, 006, 007, 008 **Proposed**)
+- [x] ADR-001 to ADR-008 accepted
 - [x] Mockups 01–12 compared with the briefs (differences are Q-021 to Q-029)
 - [ ] Mockup 00 (sign-in) compared with F10
 - [ ] Open and proposed questions decided (list below)
@@ -60,7 +60,7 @@ All briefs are written. No feature has started: building begins with F0 in M2.
 | [F1](features/F1-home.md) | Home | M3 | web-agent | – | – | Not started |
 | [F2](features/F2-explore.md) | Explore | M3 | web-agent | Q-005, Q-013, Q-028 | – | Not started |
 | [F3](features/F3-event-details.md) | Event details | M3 | web-agent | Q-028 | – | Not started |
-| [F4](features/F4-checkout.md) | Checkout | M3 | web-agent | Q-009, Q-010, Q-015, Q-029 | – | Not started |
+| [F4](features/F4-checkout.md) | Checkout | M3 | web-agent | Q-015, Q-029 | – | Not started |
 | [F5](features/F5-my-tickets.md) | My tickets | M3 | web-agent | Q-028 | – | Not started |
 | [F6](features/F6-organizer-dashboard.md) | Organizer dashboard | M6 | web-agent | – | – | Not started |
 | [F7](features/F7-event-editor.md) | Event editor | M6 | web-agent | Q-027, Q-028 | – | Not started |
@@ -75,11 +75,9 @@ Q-029 (states without a mockup) applies to every feature.
 
 | What | IDs | Needed before |
 | --- | --- | --- |
-| Accept the remaining ADRs | [ADR-002, 003, 004, 006, 007, 008](decisions/README.md#adrs) | M1 (006), M2 (008), M4 (002, 003, 004), M5 (007) |
 | Event link field in the editor, mockup extras, missing states | Q-027, Q-028, Q-029 | M3 |
 | Closing checkout | Q-015 | F4 (M3) |
 | Filters | Q-005, Q-013 | F2 (M3) |
-| Stripe hold timing, guest orders | Q-009, Q-010 | M4 |
 
 Details and the "default for now" for each: [decisions/questions.md](decisions/questions.md).
 
@@ -87,6 +85,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-14 – ADR-002, 003, 004, 006, 007, 008 accepted with three fixes (abandoned Stripe sessions, worker health endpoint, demo owner login); Q-009 and Q-010 decided
 - 2026-12-14 – ADR-001 (monorepo) and ADR-005 (database) accepted
 - 2026-12-14 – Decided Q-016 (area = city), Q-017 (F0 defines types), Q-018 (slug links), Q-026 (badges, tier colors); F0 has no open questions
 - 2026-12-14 – 15 render-only brief tests marked Removed (R-TEST-5)

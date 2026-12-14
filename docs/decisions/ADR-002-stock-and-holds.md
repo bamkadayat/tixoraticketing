@@ -1,6 +1,6 @@
 # ADR-002: Protect stock with atomic updates; holds are rows with an expiry
 
-Status: Proposed
+Status: Accepted (2026-12-14)
 Date: 2026-12-14
 
 ## Context
@@ -19,8 +19,8 @@ Proof is part of the project: a load test with 500 buyers for 100 tickets must s
   transaction as the stock update.
 - Expired holds give their tickets back in two ways: a scheduled job, and lazily whenever stock is read.
   So a stuck job can never lock tickets away.
-- How a hold lines up with a Stripe Checkout session is Q-009 (proposed): creating the session extends the
-  hold to the session's expiry.
+- How a hold lines up with a Stripe Checkout session is Q-009: creating the session extends the hold to the
+  session's expiry.
 
 ## Alternatives considered
 
