@@ -13,11 +13,11 @@ named in the Agent column and becomes one PR. See [how-we-work.md](../workflow/h
 | [F0](F0-foundation.md) | Foundation | layouts, shared UI | all | – | foundation-agent |
 | [F1](F1-home.md) | Home | `/` | 01 | everyone | web-agent |
 | [F2](F2-explore.md) | Explore | `/events` | 02, 03 | everyone | web-agent |
-| [F3](F3-event-details.md) | Event details | `/events/[eventId]` | 04 | everyone | web-agent |
-| [F4](F4-checkout.md) | Checkout | `/events/[eventId]/checkout` | 05, 06, 07 | attendee | web-agent |
+| [F3](F3-event-details.md) | Event details | `/events/[slug]` | 04 | everyone | web-agent |
+| [F4](F4-checkout.md) | Checkout | `/events/[slug]/checkout` | 05, 06, 07 | attendee | web-agent |
 | [F5](F5-my-tickets.md) | My tickets | `/tickets` | 08 | attendee | web-agent |
 | [F6](F6-organizer-dashboard.md) | Organizer dashboard | `/organizer` | 09 | organizer | web-agent |
-| [F7](F7-event-editor.md) | Event editor | `/organizer/events/new`, `/organizer/events/[eventId]/edit` | 10 | organizer | web-agent |
+| [F7](F7-event-editor.md) | Event editor | `/organizer/events/new`, `/organizer/events/[slug]/edit` | 10 | organizer | web-agent |
 | [F8](F8-check-in.md) | Check-in | `/organizer/check-in` | 11 | organizer | web-agent |
 | [F9](F9-operations.md) | Operations | `/owner/operations` | 12 | owner | web-agent |
 | [F10](F10-sign-in.md) | Sign in | `/sign-in` | 00 | everyone | web-agent |

@@ -56,16 +56,16 @@ All briefs are written. No feature has started: building begins with F0 in M2.
 
 | ID | Feature | Milestone | Agent | Open questions | Parent issue | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| [F0](features/F0-foundation.md) | Foundation | M2 | foundation-agent | Q-016, Q-017, Q-018, Q-026 | – | Not started |
+| [F0](features/F0-foundation.md) | Foundation | M2 | foundation-agent | – | – | Not started |
 | [F1](features/F1-home.md) | Home | M3 | web-agent | – | – | Not started |
-| [F2](features/F2-explore.md) | Explore | M3 | web-agent | Q-005, Q-013, Q-026, Q-028 | – | Not started |
-| [F3](features/F3-event-details.md) | Event details | M3 | web-agent | Q-018, Q-028 | – | Not started |
-| [F4](features/F4-checkout.md) | Checkout | M3 | web-agent | Q-009, Q-010, Q-015, Q-026, Q-029 | – | Not started |
+| [F2](features/F2-explore.md) | Explore | M3 | web-agent | Q-005, Q-013, Q-028 | – | Not started |
+| [F3](features/F3-event-details.md) | Event details | M3 | web-agent | Q-028 | – | Not started |
+| [F4](features/F4-checkout.md) | Checkout | M3 | web-agent | Q-009, Q-010, Q-015, Q-029 | – | Not started |
 | [F5](features/F5-my-tickets.md) | My tickets | M3 | web-agent | Q-028 | – | Not started |
-| [F6](features/F6-organizer-dashboard.md) | Organizer dashboard | M6 | web-agent | Q-017, Q-026 | – | Not started |
-| [F7](features/F7-event-editor.md) | Event editor | M6 | web-agent | Q-016, Q-018, Q-027, Q-028 | – | Not started |
-| [F8](features/F8-check-in.md) | Check-in | M6 | web-agent | Q-017, Q-028 | – | Not started |
-| [F9](features/F9-operations.md) | Operations | M6 | web-agent | Q-017, Q-028 | – | Not started |
+| [F6](features/F6-organizer-dashboard.md) | Organizer dashboard | M6 | web-agent | – | – | Not started |
+| [F7](features/F7-event-editor.md) | Event editor | M6 | web-agent | Q-027, Q-028 | – | Not started |
+| [F8](features/F8-check-in.md) | Check-in | M6 | web-agent | Q-028 | – | Not started |
+| [F9](features/F9-operations.md) | Operations | M6 | web-agent | Q-028 | – | Not started |
 | [F10](features/F10-sign-in.md) | Sign in | M5 | web-agent | – | – | Not started |
 
 Status values: Not started · In progress (first slice open) · In review · Merged (parent issue closed).
@@ -76,9 +76,7 @@ Q-029 (states without a mockup) applies to every feature.
 | What | IDs | Needed before |
 | --- | --- | --- |
 | Accept the ADRs | [ADR-001 to ADR-008](decisions/README.md#adrs) | M1 |
-| Badges and ticket tier colors | Q-026 | F0 (M2) |
-| Types, venue area, slugs | Q-016, Q-017, Q-018, Q-027 | F0 (M2) |
-| Mockup extras and missing states | Q-028, Q-029 | M3 |
+| Event link field in the editor, mockup extras, missing states | Q-027, Q-028, Q-029 | M3 |
 | Closing checkout | Q-015 | F4 (M3) |
 | Filters | Q-005, Q-013 | F2 (M3) |
 | Stripe hold timing, guest orders | Q-009, Q-010 | M4 |
@@ -89,6 +87,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-14 – Decided Q-016 (area = city), Q-017 (F0 defines types), Q-018 (slug links), Q-026 (badges, tier colors); F0 has no open questions
 - 2026-12-14 – 15 render-only brief tests marked Removed (R-TEST-5)
 - 2026-12-14 – Test rules rewritten (R-TEST: few, focused, crucial); Turborepo dropped for now (ADR-001)
 - 2026-12-14 – README project structure uses `web-app` and `api-server`

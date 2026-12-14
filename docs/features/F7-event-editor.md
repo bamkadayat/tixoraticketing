@@ -33,7 +33,7 @@ Seven steps:
    M7), highlights as choice tiles (max 4), category tiles (the six shared categories, Q-023),
    and an optional genre (free text, e.g. "Jazz").
 2. **Date and time:** one or more dates, door time, start and end time.
-3. **Venue:** pick a venue or add a new one (name, address, area – see Q-016).
+3. **Venue:** pick a venue or add a new one (name, address, city from the shared `City` list – Q-016).
 4. **Tickets:** tiers with name, price (entered in kroner, stored as `Money` in øre), quantity and sales window.
 5. **Media:** cover image upload with alt text (required) and a preview.
 6. **Accessibility:** step-free, hearing loop, accessible toilet, quiet zone, notes.

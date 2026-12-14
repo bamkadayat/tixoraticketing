@@ -38,11 +38,11 @@ Do not add pages without asking. Mockups are in [mockups/](mockups/), one folder
 | `/sign-in` | Sign in (BankID, Google, email link) | F10 | [00](mockups/attendee/00-sign-in.png) | everyone |
 | `/` | Home | F1 | [01](mockups/attendee/01-home.png) | everyone |
 | `/events` | Explore: grid, list, calendar (`?view=calendar`) | F2 | [02](mockups/attendee/02-explore.png), [03](mockups/attendee/03-calendar.png) | everyone |
-| `/events/[eventId]` | Event details | F3 | [04](mockups/attendee/04-event-details.png) | everyone |
-| `/events/[eventId]/checkout` | Checkout: 3 steps + confirmation | F4 | [05](mockups/attendee/05-checkout-tickets.png), [06](mockups/attendee/06-checkout-review-pay.png), [07](mockups/attendee/07-purchase-confirmed.png) | attendee |
+| `/events/[slug]` | Event details | F3 | [04](mockups/attendee/04-event-details.png) | everyone |
+| `/events/[slug]/checkout` | Checkout: 2 steps + confirmation (Q-021) | F4 | [05](mockups/attendee/05-checkout-tickets.png), [06](mockups/attendee/06-checkout-review-pay.png), [07](mockups/attendee/07-purchase-confirmed.png) | attendee |
 | `/tickets` | My tickets | F5 | [08](mockups/attendee/08-my-tickets.png) | attendee |
 | `/organizer` | My events dashboard | F6 | [09](mockups/organizer/09-dashboard.png) | organizer |
-| `/organizer/events/new`, `/organizer/events/[eventId]/edit` | Create or edit event | F7 | [10](mockups/organizer/10-create-event-step-1.png) | organizer |
+| `/organizer/events/new`, `/organizer/events/[slug]/edit` | Create or edit event | F7 | [10](mockups/organizer/10-create-event-step-1.png) | organizer |
 | `/organizer/check-in` | Check-in (mobile first) | F8 | [11](mockups/organizer/11-check-in-mobile.png) | organizer |
 | `/owner/operations` | Operations | F9 | [12](mockups/owner/12-operations.png) | owner |
 
