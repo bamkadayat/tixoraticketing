@@ -6,6 +6,7 @@
 | **Branch** | `feat/F9-<issue>-<slug>`, one per slice |
 | **Route** | `/owner/operations` |
 | **Mockup** | [12](../product/mockups/owner/12-operations.png) |
+| **Mockup questions** | Q-028 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | owner |
 | **Depends on** | F0 |
 
@@ -43,10 +44,10 @@ work visible to reviewers.
 
 ## Tests
 
-- **F9-T1** Tabs with arrow keys (AC1)
+- ~~**F9-T1** Tabs with arrow keys (AC1)~~ Removed (R-TEST-5)
 - **F9-T2** Retry flow (AC2)
 - **F9-T3** Pause stops refresh, with fake timers (AC5)
-- **F9-T4** Empty failed-jobs state
+- ~~**F9-T4** Empty failed-jobs state~~ Removed (R-TEST-5)
 
 ## Out of scope
 

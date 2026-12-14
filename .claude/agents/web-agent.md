@@ -56,7 +56,8 @@ You are the web agent for Tixora. You build exactly one slice issue per run and 
 ## 5. Tests
 
 - Write every test the slice lists, named with its ID: `it("F4-T2 releases the hold when time runs out")`.
-- Test through the UI with `getByRole` and `getByLabelText`. Cover happy path, empty, error and one keyboard path.
+- Write only the listed tests: no extra tests "to be safe", no snapshot, styling or static-text tests (R-TEST).
+- Test through the UI with `getByRole` and `getByLabelText`. Use fake timers for countdowns.
 - Before every push run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm knip` and
   `bash scripts/check-architecture.sh` if they exist.
 

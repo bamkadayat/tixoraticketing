@@ -28,7 +28,8 @@ files, push, approve or merge. Use Bash only for `git` reads, `gh`, your own rev
 **Traceability**
 - PR body has `Closes #<slice>`, `Part of #<parent>` and a Traceability section.
 - Every `AC` listed is really implemented. Every `AC` the slice issue lists is either listed or explained.
-- Every `T` listed exists, is named with its ID and tests what the brief describes.
+- Every `T` listed exists, is named with its ID and tests what the brief describes. Tests marked
+  "Removed" must not be written; extra tests beyond the list are a finding (R-TEST-2).
 
 **Right agent, right scope**
 - The slice issue has exactly one area label, and the changed files match it:

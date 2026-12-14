@@ -8,18 +8,19 @@
 ## Milestones
 
 Nine milestones, each ending with a release tag. Each is a GitHub milestone with the same name.
+Which one is current, and what is done: [../STATUS.md](../STATUS.md).
 
-| Milestone | Goal | Tag | Status |
-| --- | --- | --- | --- |
-| **M0 – Foundations** | Contract decisions (Q-001–Q-010), ADRs, briefs aligned with mockups | – | **Current** |
-| M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | Next |
-| M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | Later |
-| M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` | Later |
-| M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | Later |
-| M5 – Authentication | F10 + backend: email links, then Google, then BankID | `v0.5.0` | Later |
-| M6 – Organizer and owner | F6–F9 on the real API, live updates (SSE) | `v0.6.0` | Later |
-| M7 – AI features | Smart search and event assistant, with evaluation sets | `v0.7.0` | Later |
-| M8 – Hardening and launch | Accessibility audit, security review, monitoring, demo | `v1.0.0` | Later |
+| Milestone | Goal | Tag |
+| --- | --- | --- |
+| **M0 – Foundations** | Contract decisions (Q-001–Q-010), ADRs, briefs aligned with mockups | – |
+| M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` |
+| M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` |
+| M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` |
+| M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` |
+| M5 – Authentication | F10 + backend: email links, then Google, then BankID | `v0.5.0` |
+| M6 – Organizer and owner | F6–F9 on the real API, live updates (SSE) | `v0.6.0` |
+| M7 – AI features | Smart search and event assistant, with evaluation sets | `v0.7.0` |
+| M8 – Hardening and launch | Accessibility audit, security review, monitoring, demo | `v1.0.0` |
 
 Backend briefs (`B1`, `B2`, …) for M4 are written in M0. When a milestone's status changes, update this table.
 
@@ -121,8 +122,11 @@ features switch to the shared versions.
 
 After every merge, in the same or the next PR:
 
-- Set the feature's **Status** in [../features/README.md](../features/README.md) (Merged only when the parent issue closes).
-- A question was answered → write the decision in [../decisions/questions.md](../decisions/questions.md) and fix the brief.
+- Update [../STATUS.md](../STATUS.md): the feature's status (Merged only when the parent issue closes), the
+  milestone checklist, and one line in the log.
+- A question was answered → write the decision in [../decisions/questions.md](../decisions/questions.md), fix the brief,
+  and remove it from the feature's open questions in STATUS.md.
 - A bigger decision was made → add an ADR in [../decisions/](../decisions/README.md).
-- A milestone changed → update the table above.
-- Never change or reuse an existing ID. Add new criteria at the end of the list.
+- A milestone started or finished → update its status in [../STATUS.md](../STATUS.md).
+- Never change or reuse an existing ID. Add new criteria at the end of the list. A dropped test stays in the
+  list, struck through and marked "Removed" with the reason.

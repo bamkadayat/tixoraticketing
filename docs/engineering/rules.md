@@ -19,6 +19,7 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 | `white` | `#FFFFFF` | Page and card backgrounds |
 | `gray-50` / `gray-200` / `muted` | `#F5F7FA` / `#E1E6EC` / `#4F5B66` | Section tints, borders, secondary text |
 | `success` / `warning` / `danger` | `#166534` / `#92400E` / `#B91C1C` | Status text, always with a word |
+| `success-soft` / `warning-soft` / `danger-soft` | `#DCFCE7` / `#FEF3C7` / `#FEE2E2` | Backgrounds of status badges and result cards, always with the matching status color as text (Q-025) |
 
 1. Never invent colors in a feature. Use the tokens.
 2. Fonts: **Outfit** for headings (mix light and bold in big headlines), **Inter** for body and UI.
@@ -27,7 +28,7 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 5. Navigation is a floating white pill bar.
 6. Ticket-style card: dark `primary` card, photo on top, category tag, date box, title, venue, and a
    perforated bottom edge (a row of punched circles made from plain elements, not gradients).
-7. Logo: ticket-shaped mark in `blue-dark`, "Tixora" in Outfit 800, a small uppercase "TICKETING" line below.
+7. Logo: ticket-shaped mark in `action` with a `primary` "T" (Q-024), "Tixora" in Outfit 800, a small uppercase "TICKETING" line below.
 8. Organizer pages: navbar and content share one container (max 1180px, 24px side padding), so they
    are exactly the same width on desktop. Use `OrganizerContainer` from `components/layout`.
 
@@ -92,14 +93,50 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 8. Mobile first. Check at 360, 768 and 1280 px.
 9. Every data view has loading, empty and error states.
 
-## R-TEST – Testing
+## R-TEST – Tests: few, focused, crucial
 
-1. Each feature tests at least: the happy path, the empty state, the error state, and one keyboard interaction.
-2. Test through the UI with `getByRole` and `getByLabelText`.
-3. Tools: Vitest + React Testing Library + jsdom.
-4. `pnpm test`, `pnpm typecheck` and `pnpm lint` all pass.
-5. The mock API returns forced errors with `?mockError=1`. Use it to check error states by hand.
-6. Every required test's name starts with its ID: `it("F4-T2 releases the hold when time runs out")`.
+1. Test behaviour that can lose money, tickets, data or access. Skip everything else unless the issue asks.
+2. Write only the tests listed in the slice issue and its brief (`F#-T#`, `B#-T#`). Don't add extra tests "to be safe".
+3. Unit tests are for logic, not markup: pricing and fees, stock and holds, idempotency, permissions,
+   validation schemas, date and time zone handling, webhook verification.
+4. End-to-end tests cover only the critical journeys below. One test per journey: the happy path plus the one
+   failure that matters.
+5. Don't test: styling, static text, shadcn/ui or library internals, simple pass-through components, getters,
+   every prop, snapshots.
+6. One clear goal per test. Never mock the thing under test. Use fake timers for countdowns.
+7. A bug fix gets one test that reproduces the bug.
+8. Accessibility is checked by axe inside the end-to-end journeys, not by a separate test per component.
+   Keyboard or focus behaviour that a brief lists as a test (e.g. F4-T6) is still written.
+9. Component tests go through the UI with `getByRole` and `getByLabelText`.
+10. Tools: Vitest + React Testing Library + jsdom (from M2); Supertest against Postgres (from M4);
+    Playwright + axe (with the first journey, M4).
+11. `pnpm test`, `pnpm typecheck` and `pnpm lint` all pass.
+12. The mock API returns forced errors with `?mockError=1`. Use it to check error states by hand.
+13. Every required test's name starts with its ID: `it("F4-T2 releases the hold when time runs out")`.
+
+### Crucial unit and API tests (must exist)
+
+Written in the milestone that builds the code. Backend briefs (`B#`) list them as `B#-T#`.
+
+| Area | Test | From |
+| --- | --- | --- |
+| Stock | Concurrent holds never sell more than the remaining stock (ADR-002) | M4 |
+| Holds | An expired hold releases its stock | M4 |
+| Orders | The same `Idempotency-Key` returns the same order, with no second charge (Q-003) | M4 |
+| Payments | A webhook with a bad signature is rejected; a duplicate webhook is ignored (ADR-003) | M4 |
+| Money | Fee and total are calculated in øre (Q-022); NOK formatting with `formatMoney` | M2 (format), M4 (fees) |
+| Auth | Private routes need a session; a role can't reach another role's routes | M5 |
+| Validation | Shared Zod schemas reject bad input: one test per schema, not per field | M2 |
+
+### Critical end-to-end journeys (at most 5)
+
+| # | Journey | From |
+| --- | --- | --- |
+| 1 | Attendee: find an event → choose tickets → pay (Stripe test mode) → ticket in My tickets | M4 |
+| 2 | Sold out: the last ticket is taken → a second buyer sees the sold-out message | M4 |
+| 3 | Sign in: email magic link → lands on the right page for the role | M5 |
+| 4 | Organizer: create and publish an event → it is visible in Explore | M6 |
+| 5 | Check-in: a valid ticket is accepted; the same ticket again shows "Already used" (F8) | M6 |
 
 ## R-GIT – Git workflow
 

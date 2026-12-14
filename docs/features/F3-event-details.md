@@ -6,6 +6,7 @@
 | **Branch** | `feat/F3-<issue>-<slug>`, one per slice |
 | **Route** | `/events/[eventId]` |
 | **Mockup** | [04](../product/mockups/attendee/04-event-details.png) |
+| **Mockup questions** | Q-025, Q-028 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | everyone |
 | **Depends on** | F0 |
 
@@ -46,9 +47,9 @@ Attendees get everything they need to decide, and start booking with one clear b
 
 ## Tests
 
-- **F3-T1** Renders the event data (happy path)
+- ~~**F3-T1** Renders the event data (happy path)~~ Removed (R-TEST-5)
 - **F3-T2** Get tickets is disabled when sold out (AC1)
-- **F3-T3** Save toggles (`aria-pressed`)
+- ~~**F3-T3** Save toggles (`aria-pressed`)~~ Removed (R-TEST-5)
 - **F3-T4** Unknown id shows Not Found (AC5)
 
 ## Out of scope

@@ -24,13 +24,24 @@ What problem we face and what limits us (budget, time, skills).
 ## Decision
 What we chose, in one or two sentences.
 
+## Alternatives considered
+The other options and why we didn't pick them.
+
 ## Consequences
 What gets easier, what gets harder, and what we must now do.
 ```
 
-## ADRs to write in M0
+## ADRs
 
-ADR-001 monorepo layout · ADR-002 stock with atomic updates and holds · ADR-003 asynchronous payment through
-Stripe Checkout and webhooks · ADR-004 Service Bus (Postgres queue as fallback) · ADR-005 Neon with Prisma ·
-ADR-006 Azure App Service B1, no staging slot · ADR-007 login methods separate from roles ·
-ADR-008 flat design system.
+Drafted in M0. **Proposed** means not yet accepted: change the status to Accepted (or edit the ADR) after review.
+
+| ADR | Decision | Status |
+| --- | --- | --- |
+| [ADR-001](ADR-001-monorepo.md) | pnpm monorepo: three apps, two shared packages | Proposed |
+| [ADR-002](ADR-002-stock-and-holds.md) | Stock with one atomic update; holds as rows with an expiry | Proposed |
+| [ADR-003](ADR-003-async-payment.md) | Asynchronous payment through Stripe Checkout and verified webhooks | Proposed |
+| [ADR-004](ADR-004-job-queue.md) | Azure Service Bus fed by an outbox; Postgres queue as fallback | Proposed |
+| [ADR-005](ADR-005-database.md) | Neon PostgreSQL with Prisma | Proposed |
+| [ADR-006](ADR-006-hosting.md) | Azure App Service B1 for all three apps; no staging slot | Proposed |
+| [ADR-007](ADR-007-login-and-roles.md) | Login methods separate from roles; national ID never stored | Proposed |
+| [ADR-008](ADR-008-flat-design-system.md) | Flat design system with fixed tokens | Proposed |

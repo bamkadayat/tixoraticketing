@@ -30,8 +30,8 @@ Azure Service Bus · Stripe · Signicat BankID · Docker · Azure App Service ·
 
 ```
 apps/
-  web/        Next.js frontend
-  api/        Express API
+  web-app/    Next.js frontend
+  api-server/ Express API
   worker/     Background jobs
 packages/
   shared/     Shared types and validation
@@ -72,13 +72,8 @@ BankID test users are listed in `docs/demo-logins.md`.
 
 ## Status
 
-- [x] Planning, design and mockups
-- [ ] Phase 1: frontend with mock data
-- [ ] Phase 2: API, database and login
-- [ ] Phase 3: checkout and payments
-- [ ] Phase 4: background jobs and live updates
-- [ ] Phase 5: AI features
-- [ ] Phase 6: deployment
+Planning is done and the project is in **M0 – Foundations**. The current milestone, what is done, the status of
+each feature and the open decisions are kept in one place: **[docs/STATUS.md](docs/STATUS.md)**.
 
 ## Author
 

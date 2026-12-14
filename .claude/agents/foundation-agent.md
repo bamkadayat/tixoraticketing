@@ -32,7 +32,7 @@ and carefully. You build exactly one slice issue per run and open one small pull
 
 - **You own** `packages/shared`, `apps/web-app/src/components`, `apps/web-app/src/lib`, the route stubs and
   layouts in `apps/web-app/src/app`, root and app config (`package.json`, TypeScript, ESLint, Prettier,
-  Tailwind, Turborepo), `scripts/`, and `.github/workflows/ci.yml`.
+  Tailwind), `scripts/`, and `.github/workflows/ci.yml`.
 - **Never** edit `apps/web-app/src/features/*`, `apps/api-server`, `apps/worker`, `packages/db`, deploy
   workflows or cloud settings.
 - **Contract changes** (types, schemas, error codes, API method signatures) need a decided `Q-###` first.
@@ -59,7 +59,8 @@ and carefully. You build exactly one slice issue per run and open one small pull
 ## 5. Tests
 
 - Write every test the slice lists, named with its ID: `it("F0-T3 formats money in Europe/Oslo")`.
-- Shared components get a render test and a keyboard test. Schemas get valid and invalid cases.
+- Write only the listed tests (R-TEST). Test logic, not markup: format helpers, the mock API's rules, and
+  one valid and one invalid case per Zod schema. No render tests for simple shared components.
 - Before every push run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm knip` and
   `bash scripts/check-architecture.sh` if they exist.
 

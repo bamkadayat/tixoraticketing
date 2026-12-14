@@ -5,13 +5,14 @@
 | **Agent** | web-agent (slice issues labelled `area:web`) |
 | **Branch** | `feat/F4-<issue>-<slug>`, one per slice |
 | **Route** | `/events/[eventId]/checkout` |
-| **Mockup** | [05](../product/mockups/attendee/05-checkout-tickets.png), [06](../product/mockups/attendee/06-checkout-review-pay.png), [07](../product/mockups/attendee/07-purchase-confirmed.png) |
+| **Mockup** | [05](../product/mockups/attendee/05-checkout-tickets.png) step 1, [06](../product/mockups/attendee/06-checkout-review-pay.png) step 2 (ignore its "Step 3 of 3"), [07](../product/mockups/attendee/07-purchase-confirmed.png) confirmation |
+| **Mockup questions** | Q-021, Q-022, Q-025, Q-026 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | attendee (guests: see Q-010) |
 | **Depends on** | F0 |
 
 ## Goal
 
-Booking takes three focused steps and under two minutes, and never loses or doubles an order.
+Booking takes two focused steps and under two minutes, and never loses or doubles an order.
 
 ## Owns
 
@@ -25,21 +26,21 @@ Booking takes three focused steps and under two minutes, and never loses or doub
 
 ## What to build
 
-The page is a focused overlay on a dimmed backdrop, with "Step N of 3" and a progress bar.
+The page is a focused overlay on a dimmed backdrop, with "Step N of 2" and a progress bar (Q-021).
 
 1. **Tickets:** choose an evening (for multi-day events), add tickets from several tiers with
-   steppers, a live cart with fee and total, and "Continue with N tickets".
-2. **Details:** name and email (prefilled for signed-in attendees), optional phone. Continuing creates
-   a **hold** and starts a 30-minute countdown, shown on steps 2 and 3.
-3. **Review and pay:** order summary, terms checkbox, "Pay NOK …". Paying creates an order with status
+   steppers, a live cart with the fee and total from the API (Q-022), and "Continue with N tickets".
+   Continuing creates a **hold** and starts a 30-minute countdown.
+2. **Details and payment:** name and email (prefilled for signed-in attendees), optional phone, the order
+   summary, the countdown, a terms checkbox and "Pay NOK …". Paying creates an order with status
    `pending_payment` (Q-001). In M3 the mock confirms it after 2–4 seconds; from M4 the page redirects to
    Stripe Checkout and the webhook confirms it.
-4. **Confirmation:** "Purchase confirmed!", order number, a ticket stub with the lines and a CONFIRMED
-   stamp, download and print buttons, "Continue browsing" and "View my tickets".
+3. **Confirmation** (no step counter): "Purchase confirmed!", order number, a ticket stub with the lines and a
+   CONFIRMED stamp, download and print buttons, "Continue browsing" and "View my tickets".
 
 ## Acceptance criteria
 
-- **F4-AC1** Step state lives in the URL (`?step=tickets|details|review|done&hold=…`), so a refresh keeps your place.
+- **F4-AC1** Step state lives in the URL (`?step=tickets|pay|done&hold=…`), so a refresh keeps your place.
 - **F4-AC2** Sold-out tiers are disabled with text. Max 6 tickets per order. Continue is disabled at 0 tickets.
 - **F4-AC3** Double-clicking Continue or Pay sends one request: buttons are disabled while pending, and
   one idempotency key is generated per attempt and passed to the API.

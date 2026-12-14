@@ -6,6 +6,7 @@
 | **Branch** | `feat/F2-<issue>-<slug>`, one per slice |
 | **Route** | `/events` (calendar: `/events?view=calendar`) |
 | **Mockup** | [02](../product/mockups/attendee/02-explore.png) (grid, list), [03](../product/mockups/attendee/03-calendar.png) (calendar) |
+| **Mockup questions** | Q-023, Q-026, Q-028 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | everyone |
 | **Depends on** | F0 |
 
@@ -28,11 +29,11 @@ Attendees find the right event fast, in the view that suits them: grid, list or 
 As an attendee:
 
 1. I search by text and sort by date, price or popularity.
-2. I filter by category, city, max price and accessibility (step-free, hearing loop, quiet).
+2. I filter by category (the six shared categories, Q-023), city, max price and accessibility (step-free, hearing loop, quiet).
 3. I switch between three views:
    - **Grid:** ticket cards
    - **List:** wide cards with a description and "Get tickets"
-   - **Calendar:** month grid with event chips, Month/Week/Day switch and a category legend
+   - **Calendar:** month grid with event chips, Month/Week/Day switch and a category legend (same six categories)
 4. I see "Showing N events" update as I filter.
 
 ## Acceptance criteria
