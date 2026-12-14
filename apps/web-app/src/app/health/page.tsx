@@ -5,22 +5,28 @@ export const metadata: Metadata = { title: "Health – Tixora" };
 
 const apiUrl = process.env["API_URL"] ?? "http://localhost:4000";
 
-async function apiIsUp(): Promise<boolean> {
-  await connection(); // check on every request, never at build time
+type Health = { api: string; database: string };
+
+async function checkHealth(): Promise<Health> {
+  /* Check on every request, never at build time. */
+  await connection();
   try {
-    const res = await fetch(`${apiUrl}/api/v1/health`, { signal: AbortSignal.timeout(2000) });
-    return res.ok;
+    const res = await fetch(`${apiUrl}/api/v1/health`, { signal: AbortSignal.timeout(4000) });
+    const body: unknown = await res.json();
+    const dbUp = typeof body === "object" && body !== null && "database" in body && body.database === "ok";
+    return { api: "ok", database: dbUp ? "ok" : "not reachable" };
   } catch {
-    return false;
+    return { api: "not reachable", database: "unknown" };
   }
 }
 
 export default async function HealthPage() {
-  const up = await apiIsUp();
+  const health = await checkHealth();
   return (
     <main>
       <h1>Health</h1>
-      <p>API: {up ? "ok" : "not reachable"}</p>
+      <p>API: {health.api}</p>
+      <p>Database: {health.database}</p>
     </main>
   );
 }

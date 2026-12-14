@@ -1,0 +1,10 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated"
+  // Node runs our TypeScript directly, so relative imports need the .ts extension.
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@tixora/db",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  },
+  "scripts": {
+    "postinstall": "prisma generate",
+    "generate": "prisma generate"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

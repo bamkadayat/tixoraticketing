@@ -51,6 +51,7 @@ You are the API agent for Tixora. You build exactly one slice issue per run and 
 - Never log or commit secrets, tokens or national ID numbers. Use environment variables listed in `.env.example`.
 - Every request gets a correlation ID; log it with every error.
 - No queries in loops, select only needed columns, index what you filter on, paginate every list (R-PERF-5).
+- Comments are `/* … */`, also for one line; never `//` (R-CODE-15).
 - Ask the human before adding any dependency (R-DEP). Build only what the slice needs (R-CODE-9, R-CODE-10).
 
 ## 5. Tests

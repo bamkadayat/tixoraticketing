@@ -60,6 +60,8 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
     A helper moves to `lib/` only when a second feature needs it, through a shared-change request (R-OWN-4).
 13. Follow existing patterns in the repo before inventing new ones. Reuse before you write.
 14. Delete before you finish: re-read your diff, remove anything the slice doesn't use, and run `pnpm knip`.
+15. Comments use block syntax `/* … */`, also for one line; never `//`. The only exception is a file
+    format that has no block comments, like `schema.prisma`.
 
 ## R-DEP – Dependencies
 
