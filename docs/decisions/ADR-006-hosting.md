@@ -1,6 +1,6 @@
 # ADR-006: Azure App Service B1 for web, API and worker; no staging slot
 
-Status: Proposed
+Status: Accepted (2026-12-14)
 Date: 2026-12-14
 
 ## Context
@@ -17,7 +17,9 @@ within about 150 kr a month. Three apps need hosting: web, API and worker.
 - **No staging environment:** deployment slots need a more expensive tier (check current pricing). Safety comes
   from CI gates, smoke tests after deploy, backward-compatible migrations (ADR-005) and automatic rollback to
   the previous image tag.
-- The worker app has **Always On** turned on so it keeps processing jobs.
+- The worker app has **Always On** turned on so it keeps processing jobs. App Service checks that every
+  container answers HTTP on its port at startup, so the worker also serves a small `/health` endpoint;
+  without it App Service would restart the worker again and again.
 
 ## Alternatives considered
 

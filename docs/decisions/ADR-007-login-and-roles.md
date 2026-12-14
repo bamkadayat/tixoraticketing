@@ -1,6 +1,6 @@
 # ADR-007: Login methods are separate from roles
 
-Status: Proposed
+Status: Accepted (2026-12-14)
 Date: 2026-12-14
 
 ## Context
@@ -19,9 +19,11 @@ get a "Verified with BankID" badge. Norwegian national ID numbers are sensitive 
   `verifiedWithBankId` flag.
 - **Sessions:** server-side sessions in the database, referenced by an `httpOnly`, `Secure`, `SameSite` cookie.
   CSRF protection on every write, rate limits on login.
-- **Owner:** BankID, or email plus a second factor.
+- **Owner:** BankID, or email plus a one-time code from an authenticator app (TOTP).
+  The demo owner account is the one exception and signs in by email only, so recruiters can try it. This is
+  acceptable because the site sells no real tickets (Stripe test mode) and holds only demo data.
 - **Demo accounts** for all three roles use email, so they work without BankID test users.
-- Guests can buy tickets before accounts exist; orders are linked to an account by verified email (Q-010, proposed).
+- Guests can buy tickets before accounts exist; orders are linked to an account by verified email (Q-010).
 
 ## Alternatives considered
 

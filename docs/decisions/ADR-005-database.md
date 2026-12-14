@@ -1,6 +1,6 @@
 # ADR-005: Neon PostgreSQL with Prisma
 
-Status: Proposed
+Status: Accepted (2026-12-14)
 Date: 2026-12-14
 
 ## Context

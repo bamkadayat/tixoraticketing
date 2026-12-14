@@ -1,6 +1,6 @@
 # ADR-001: pnpm monorepo with three apps and two shared packages
 
-Status: Proposed
+Status: Accepted (2026-12-14)
 Date: 2026-12-14
 
 ## Context

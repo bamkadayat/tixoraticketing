@@ -1,6 +1,6 @@
 # ADR-004: Azure Service Bus for background jobs, fed by a transactional outbox
 
-Status: Proposed
+Status: Accepted (2026-12-14)
 Date: 2026-12-14
 
 ## Context

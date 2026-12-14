@@ -1,6 +1,6 @@
 # ADR-003: Asynchronous payment through Stripe Checkout and verified webhooks
 
-Status: Proposed
+Status: Accepted (2026-12-14)
 Date: 2026-12-14
 
 ## Context
@@ -20,8 +20,10 @@ flow, so the UI doesn't change in M4 (Q-001).
    - moves the order to `confirmed` and writes an outbox row (ADR-004) to issue tickets.
 4. The redirect back from Stripe confirms nothing. The page polls `getOrder` until the order is confirmed
    or failed (F4-AC7).
-5. A payment that arrives after its hold expired follows Q-009 (proposed): take the tickets again if stock
-   allows, otherwise refund automatically.
+5. A payment that arrives after its hold expired follows Q-009: take the tickets again if stock allows,
+   otherwise refund automatically.
+6. A buyer who leaves Stripe without paying: the `checkout.session.expired` webhook moves the order to
+   `expired` and releases its hold, so tickets never stay locked by an abandoned payment.
 
 ## Alternatives considered
 
