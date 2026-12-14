@@ -42,7 +42,7 @@ Status values: Not started · In progress · Done (release tag pushed).
 **Decisions**
 
 - [x] ADR-001 to ADR-008 drafted
-- [ ] ADR-001 to ADR-008 accepted (all **Proposed**)
+- [ ] ADR-001 to ADR-008 accepted (001 and 005 accepted; 002, 003, 004, 006, 007, 008 **Proposed**)
 - [x] Mockups 01–12 compared with the briefs (differences are Q-021 to Q-029)
 - [ ] Mockup 00 (sign-in) compared with F10
 - [ ] Open and proposed questions decided (list below)
@@ -75,7 +75,7 @@ Q-029 (states without a mockup) applies to every feature.
 
 | What | IDs | Needed before |
 | --- | --- | --- |
-| Accept the ADRs | [ADR-001 to ADR-008](decisions/README.md#adrs) | M1 |
+| Accept the remaining ADRs | [ADR-002, 003, 004, 006, 007, 008](decisions/README.md#adrs) | M1 (006), M2 (008), M4 (002, 003, 004), M5 (007) |
 | Event link field in the editor, mockup extras, missing states | Q-027, Q-028, Q-029 | M3 |
 | Closing checkout | Q-015 | F4 (M3) |
 | Filters | Q-005, Q-013 | F2 (M3) |
@@ -87,6 +87,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-14 – ADR-001 (monorepo) and ADR-005 (database) accepted
 - 2026-12-14 – Decided Q-016 (area = city), Q-017 (F0 defines types), Q-018 (slug links), Q-026 (badges, tier colors); F0 has no open questions
 - 2026-12-14 – 15 render-only brief tests marked Removed (R-TEST-5)
 - 2026-12-14 – Test rules rewritten (R-TEST: few, focused, crucial); Turborepo dropped for now (ADR-001)
