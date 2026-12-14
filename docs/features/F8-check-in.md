@@ -6,6 +6,7 @@
 | **Branch** | `feat/F8-<issue>-<slug>`, one per slice |
 | **Route** | `/organizer/check-in` |
 | **Mockup** | [11](../product/mockups/organizer/11-check-in-mobile.png) |
+| **Mockup questions** | Q-025, Q-028 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | organizer (door staff) |
 | **Depends on** | F0 |
 
@@ -42,8 +43,8 @@ As door staff:
 
 - **F8-T1** Valid, already used and not valid codes (AC2)
 - **F8-T2** Focus returns to the input (AC1)
-- **F8-T3** Enter submits (AC1)
-- **F8-T4** The counter updates (happy path)
+- ~~**F8-T3** Enter submits (AC1)~~ Removed (R-TEST-5)
+- ~~**F8-T4** The counter updates (happy path)~~ Removed (R-TEST-5)
 
 ## Out of scope
 

@@ -57,6 +57,8 @@ You are the API agent for Tixora. You build exactly one slice issue per run and 
 
 - Write every test the slice lists, named with its ID: `it("B2-T3 never sells more than remaining stock")`.
 - API tests use Supertest against the Postgres test database. Add a concurrency test for anything touching stock.
+- The crucial tests in R-TEST must exist for the code you build (stock, holds, idempotency, webhooks, money, auth).
+  Write nothing beyond the listed tests.
 - Before every push run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm knip` and
   `bash scripts/check-architecture.sh` if they exist.
 

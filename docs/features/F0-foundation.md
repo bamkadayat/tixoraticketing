@@ -6,6 +6,7 @@
 | **Branch** | `feat/F0-<issue>-<slug>`, one per slice |
 | **Route** | none (layouts and route stubs for all) |
 | **Mockup** | [all](../product/mockups/) |
+| **Mockup questions** | Q-022, Q-023, Q-024, Q-025, Q-026 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Depends on** | nothing. Runs alone, before every other feature. |
 
 ## Goal
@@ -61,14 +62,15 @@ Times are UTC ISO strings. Money is a `Money` object with an integer amount in m
 | `Money` | `{ amount, currency }`: `amount` is an integer in minor units (øre for NOK), e.g. `{ amount: 39500, currency: "NOK" }` (Q-006) |
 | `TicketTier` | `id, name, price: Money, quantity, sold, salesStart?, salesEnd?` |
 | `EventDate` | `id, startsAt, endsAt, remaining` (multi-day events have several) |
-| `Event` | `id, slug, title, description, category, highlights, coverImage, venue, dates, tiers, organizerId, status, ageLimit?, timeZone, currency` (`timeZone` = `"Europe/Oslo"`, `currency` = `"NOK"` for now) |
+| `Event` | `id, slug, title, description, category, genre?, highlights, coverImage, venue, dates, tiers, organizerId, status, ageLimit?, timeZone, currency` (`timeZone` = `"Europe/Oslo"`, `currency` = `"NOK"` for now) |
+| `Category` | `"concert" \| "club_night" \| "festival" \| "conference" \| "arts_culture" \| "food_drink"` (Q-023). `genre` is free text, e.g. "Jazz" |
 | `EventStatus` | `"draft" \| "scheduled" \| "on_sale" \| "paused" \| "sold_out" \| "ended"` |
 | `Organizer` | `id, name, verifiedWithBankId` |
 | `User` | `id, name, email, role, loginMethods: ("bankid" \| "google" \| "email")[]` |
 | `Order` | `id, eventId, dateId, lines: { tierId, quantity }[], total: Money, fee: Money, status, createdAt` |
 | `OrderStatus` | `"pending_payment" \| "paid" \| "confirmed" \| "failed" \| "expired"` |
 | `Ticket` | `id, orderId, code, tierName, holderName, status: "valid" \| "used", usedAt?` |
-| `Hold` | `id, eventId, expiresAt` |
+| `Hold` | `id, eventId, dateId, lines, fee: Money, expiresAt` (fee from the API, Q-022) |
 | `OrganizerStats`, `QueueStats`, `FailedJob`, `WebhookEvent` | Fields not specified yet. Define them from what F6 and F9 show. (See Q-017.) |
 
 ## Mock API
@@ -108,8 +110,8 @@ AC5, AC6 and the tests below were added when these docs were written, to make ta
 
 ## Tests
 
-- **F0-T1** Each route stub renders one `h1` in the right layout (AC1)
-- **F0-T2** Skip link moves focus to the main content (AC2)
+- ~~**F0-T1** Each route stub renders one `h1` in the right layout (AC1)~~ Removed (R-TEST-5)
+- ~~**F0-T2** Skip link moves focus to the main content (AC2)~~ Removed (R-TEST-5)
 - **F0-T3** Format helpers: `{ amount: 39500, currency: "NOK" }` → "NOK 395" style text, dates in Europe/Oslo (task 7)
 - **F0-T4** Mock API returns an error when `mockError` is set (AC6)
 

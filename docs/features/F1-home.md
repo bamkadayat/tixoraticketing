@@ -50,8 +50,8 @@ Visitors understand Tixora in seconds and start searching or browsing right away
 ## Tests
 
 - **F1-T1** Search form builds the right URL (AC1)
-- **F1-T2** Cards render from the mock API (happy path)
-- **F1-T3** Heart toggles `aria-pressed` (AC4)
+- ~~**F1-T2** Cards render from the mock API (happy path)~~ Removed (R-TEST-5)
+- ~~**F1-T3** Heart toggles `aria-pressed` (AC4)~~ Removed (R-TEST-5)
 - **F1-T4** Error state shows Retry (AC7)
 
 ## Out of scope

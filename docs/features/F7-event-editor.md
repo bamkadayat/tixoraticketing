@@ -6,6 +6,7 @@
 | **Branch** | `feat/F7-<issue>-<slug>`, one per slice |
 | **Routes** | `/organizer/events/new`, `/organizer/events/[eventId]/edit` |
 | **Mockup** | [10](../product/mockups/organizer/10-create-event-step-1.png) |
+| **Mockup questions** | Q-023, Q-027, Q-028 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | organizer |
 | **Depends on** | F0 |
 
@@ -29,7 +30,8 @@ Organizers create and publish an event in under 10 minutes, one short step at a 
 Seven steps:
 
 1. **Basic info:** title, event link (slug), description (with a disabled "Draft with AI" button until
-   M7), highlights as choice tiles (max 4), category tiles.
+   M7), highlights as choice tiles (max 4), category tiles (the six shared categories, Q-023),
+   and an optional genre (free text, e.g. "Jazz").
 2. **Date and time:** one or more dates, door time, start and end time.
 3. **Venue:** pick a venue or add a new one (name, address, area – see Q-016).
 4. **Tickets:** tiers with name, price (entered in kroner, stored as `Money` in øre), quantity and sales window.

@@ -48,7 +48,7 @@ Do not add pages without asking. Mockups are in [mockups/](mockups/), one folder
 
 F0 (Foundation) has no screen of its own. It builds the shared layouts and parts every screen uses.
 
-**No mockup yet:** checkout step 2 (Details), event editor steps 2–7, the QR pass dialog, the
+**No mockup yet:** event editor steps 2–7, the QR pass dialog, the
 "Check your inbox" sign-in state, empty and error states, and mobile layouts (except check-in).
 Agents design these from the existing tokens and components, and show them in the PR.
 

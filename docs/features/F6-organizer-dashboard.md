@@ -6,6 +6,7 @@
 | **Branch** | `feat/F6-<issue>-<slug>`, one per slice |
 | **Route** | `/organizer` |
 | **Mockup** | [09](../product/mockups/organizer/09-dashboard.png) |
+| **Mockup questions** | Q-025, Q-026 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | organizer |
 | **Depends on** | F0 |
 
@@ -45,10 +46,10 @@ Organizers see at a glance how sales are going and where to act.
 
 ## Tests
 
-- **F6-T1** KPIs render (happy path)
-- **F6-T2** Chart has an accessible summary (AC3)
+- ~~**F6-T1** KPIs render (happy path)~~ Removed (R-TEST-5)
+- ~~**F6-T2** Chart has an accessible summary (AC3)~~ Removed (R-TEST-5)
 - **F6-T3** CSV export content (AC4)
-- **F6-T4** Empty state (AC7)
+- ~~**F6-T4** Empty state (AC7)~~ Removed (R-TEST-5)
 - **F6-T5** Period filter changes the data
 
 ## Out of scope

@@ -6,6 +6,7 @@
 | **Branch** | `feat/F5-<issue>-<slug>`, one per slice |
 | **Route** | `/tickets` |
 | **Mockup** | [08](../product/mockups/attendee/08-my-tickets.png) |
+| **Mockup questions** | Q-028 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | attendee |
 | **Depends on** | F0 |
 
@@ -43,10 +44,10 @@ As an attendee:
 
 ## Tests
 
-- **F5-T1** Tab switching with arrow keys (AC1)
+- ~~**F5-T1** Tab switching with arrow keys (AC1)~~ Removed (R-TEST-5)
 - **F5-T2** Pass dialog opens, cycles tickets and closes (AC3)
 - **F5-T3** `.ics` file content (AC2)
-- **F5-T4** Empty states (AC5)
+- ~~**F5-T4** Empty states (AC5)~~ Removed (R-TEST-5)
 
 ## Out of scope
 
