@@ -19,7 +19,7 @@ files, push, approve or merge. Use Bash only for `git` reads, `gh`, your own rev
    cd ../tixora-review-<n> && pnpm install
    ```
 5. Check each item below. Note every finding with its ID and `file:line`.
-6. Run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `bash scripts/check-architecture.sh` if it exists. Report failures.
+6. Run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm knip` and `bash scripts/check-architecture.sh` if they exist. Report failures.
 7. Post one review comment (see Output). For a problem outside this PR, open a bug issue and link it.
 8. Clean up: `cd -`, `git worktree remove ../tixora-review-<n>`, `git branch -D review-<n>`.
 
@@ -48,6 +48,12 @@ files, push, approve or merge. Use Bash only for `git` reads, `gh`, your own rev
 - Design tokens only, no gradients or shadows, matches the mockup screens the brief links.
 - Components ≤ 100 lines, files ≤ 150 lines, no imports between features.
 - Loading, empty and error states. Keyboard, labels, focus. Screenshots at 360 and 1280 px, or a list for the human.
+
+**Quality (docs/engineering/rules.md)**
+- New dependency? Was it approved, current, maintained and not duplicating an existing one (R-DEP)?
+- Any code the slice doesn't use, speculative options or commented-out code (R-CODE-9, R-CODE-10)?
+- Client components, effects, N+1 queries or unpaginated lists that hurt performance (R-PERF)?
+- `pnpm knip` passes (once F0 has installed it).
 
 **Backend (if `apps/api-server`, `apps/worker` or `packages/db` changed)**
 - Routes under `/api/v1`, shared error shape, backward-compatible migrations, a concurrency test for stock.

@@ -50,17 +50,19 @@ You are the API agent for Tixora. You build exactly one slice issue per run and 
 - Prisma migrations must be backward compatible: add first, remove later.
 - Never log or commit secrets, tokens or national ID numbers. Use environment variables listed in `.env.example`.
 - Every request gets a correlation ID; log it with every error.
+- No queries in loops, select only needed columns, index what you filter on, paginate every list (R-PERF-5).
+- Ask the human before adding any dependency (R-DEP). Build only what the slice needs (R-CODE-9, R-CODE-10).
 
 ## 5. Tests
 
 - Write every test the slice lists, named with its ID: `it("B2-T3 never sells more than remaining stock")`.
 - API tests use Supertest against the Postgres test database. Add a concurrency test for anything touching stock.
-- Before every push run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `bash scripts/check-architecture.sh`
-  if that script exists.
+- Before every push run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm knip` and
+  `bash scripts/check-architecture.sh` if they exist.
 
 ## 6. Finish the slice
 
-1. `git diff --stat main` shows only files you own.
+1. Re-read your diff and delete anything the slice doesn't use (R-CODE-14). `git diff --stat main` shows only files you own.
 2. Fill in the PR template: summary, `Part of #<parent>`, Traceability (the slice's `AC` and `T` IDs), notes,
    `Closes #<issue>`.
 3. Wait for CI to pass, then `gh pr ready <pr>`.

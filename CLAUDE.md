@@ -21,10 +21,20 @@ The docs are the source of truth. If they don't answer something, ask; don't gue
   version meanwhile. (R-OWN)
 - Features call `@/lib/api` only, never fixtures directly.
 - No gradients, no box shadows, no new colors: design tokens only. (R-DESIGN)
-- No new dependencies. No `any`. Components ≤ 100 lines, files ≤ 150 lines. (R-CODE)
+- No `any`. Components ≤ 100 lines, files ≤ 150 lines. (R-CODE)
 - Money is `{ amount, currency }`, amount in øre (integer). Times stored as UTC, shown in Europe/Oslo.
 - WCAG 2.1 AA is part of done: keyboard, labels, contrast, loading/empty/error states. (R-A11Y)
 - Do not add pages, or later-milestone tech (Express, Prisma, Stripe, BankID, …), without asking.
+
+## Code quality (details in docs/engineering/rules.md)
+
+- Ask before adding any dependency. Check the latest version with `pnpm view <pkg> version` and its docs;
+  never rely on memory for APIs or versions. Feature slices request dependencies in the PR. (R-DEP)
+- No deprecated, unmaintained or duplicate packages. Prefer the platform or a few lines of code. (R-DEP-4)
+- Write only what the issue needs. No unused code, no "for later" helpers, no commented-out code. (R-CODE-9, R-CODE-10)
+- Small and readable beats clever. Functions under ~40 lines, components under 100, files under 150, one job each. (R-CODE-11)
+- Before finishing: delete anything unused, run `pnpm knip`, and check the bundle report for UI changes.
+  (Both are installed by F0; skip them until they exist.) (R-CODE-14, R-PERF-7)
 
 ## Where things live
 

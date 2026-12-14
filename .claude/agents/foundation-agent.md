@@ -47,7 +47,10 @@ and carefully. You build exactly one slice issue per run and open one small pull
 
 ## 4. Quality rules
 
-- TypeScript strict, no `any`. Components ≤ 100 lines, files ≤ 150 lines.
+- TypeScript strict, no `any`. Components ≤ 100 lines, files ≤ 150 lines, functions under ~40 lines.
+- Dependencies: ask the human before adding any, and check each one per R-DEP-2 (latest version with
+  `pnpm view <pkg> version`, maintained, not deprecated, license, size). Never guess an API from memory.
+- Build only what the slice needs; no unused exports or "for later" helpers (R-CODE-9, R-CODE-10).
 - Design tokens exactly as in R-DESIGN. No gradients, no shadows (shadcn shadows turned off).
 - Every shared component works with keyboard only, has visible focus and meets WCAG 2.1 AA.
 - The mock API follows the contract exactly (error shape, idempotency keys, pagination, `Money`, async payment),
@@ -57,12 +60,12 @@ and carefully. You build exactly one slice issue per run and open one small pull
 
 - Write every test the slice lists, named with its ID: `it("F0-T3 formats money in Europe/Oslo")`.
 - Shared components get a render test and a keyboard test. Schemas get valid and invalid cases.
-- Before every push run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `bash scripts/check-architecture.sh`
-  if that script exists.
+- Before every push run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm knip` and
+  `bash scripts/check-architecture.sh` if they exist.
 
 ## 6. Finish the slice
 
-1. `git diff --stat main` shows only files you own.
+1. Re-read your diff and delete anything the slice doesn't use (R-CODE-14). `git diff --stat main` shows only files you own.
 2. Fill in the PR template: summary, `Part of #<parent>`, Traceability (task, `AC` and `T` IDs), affected features,
    `Closes #<issue>`.
 3. Wait for CI to pass, then `gh pr ready <pr>`.

@@ -22,7 +22,8 @@ Everything outside `apps/web-app/src/features/*`. Route folders get placeholder 
 Commit after each numbered task.
 
 1. **Monorepo:** pnpm workspaces (`apps/web-app`, `packages/shared`). Root scripts `dev`, `build`, `test`,
-   `typecheck`, `lint`, `format`. ESLint, Prettier, TypeScript strict. Import alias `@/`, package name `@tixora/shared`.
+   `typecheck`, `lint`, `format`, `knip`. ESLint (including `max-lines` 150 and `max-depth` 3), Prettier, TypeScript strict,
+   knip, and `@next/bundle-analyzer` for a bundle report. Check every version per R-DEP. Import alias `@/`, package name `@tixora/shared`.
 2. **Next.js app** on port 3004 with Tailwind and shadcn/ui.
 3. **Design tokens** in the Tailwind config, exactly as in [R-DESIGN](../engineering/rules.md#r-design--design-system)
    (colors, radius). Load Outfit and Inter with `next/font`. Turn off shadcn shadows. No gradients anywhere.

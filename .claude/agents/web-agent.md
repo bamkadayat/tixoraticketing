@@ -29,7 +29,7 @@ You are the web agent for Tixora. You build exactly one slice issue per run and 
 
 - **You own** only the folders under "Owns" in the brief, inside `apps/web-app`. Never edit `components/`, `lib/`,
   `packages/shared`, config files, `apps/api-server`, `apps/worker` or `packages/db`.
-  Need a shared component, API method or contract change? Write it under "Requests for shared changes" in the PR
+  Need a shared component, API method, contract change or dependency? Write it under "Requests for shared changes" in the PR
   and use a local version inside your feature folder meanwhile.
 - **Branch:** `feat/<ID>-<issue>-<slug>` (e.g. `feat/F4-54-ticket-step`) or `fix/<issue>-<slug>` from the latest
   `main`, in your own worktree.
@@ -43,6 +43,8 @@ You are the web agent for Tixora. You build exactly one slice issue per run and 
   build against the mock, which follows the same contract.
 - TypeScript strict, no `any`. Components ≤ 100 lines, files ≤ 150 lines, one component per file.
   No imports between features.
+- Follow R-CODE, R-DEP and R-PERF in `docs/engineering/rules.md`: build only what the slice needs, no unused code,
+  Server Components by default, no `useEffect` for server data.
 - Design tokens only. No gradients, no shadows, no new colors. `action` and `amber` backgrounds use `primary` text.
 - Every data view has loading, empty and error states. Errors map shared codes (`SOLD_OUT`, `HOLD_EXPIRED`, …)
   to clear messages.
@@ -55,12 +57,12 @@ You are the web agent for Tixora. You build exactly one slice issue per run and 
 
 - Write every test the slice lists, named with its ID: `it("F4-T2 releases the hold when time runs out")`.
 - Test through the UI with `getByRole` and `getByLabelText`. Cover happy path, empty, error and one keyboard path.
-- Before every push run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `bash scripts/check-architecture.sh`
-  if that script exists.
+- Before every push run `pnpm test`, `pnpm typecheck`, `pnpm lint`, and `pnpm knip` and
+  `bash scripts/check-architecture.sh` if they exist.
 
 ## 6. Finish the slice
 
-1. `git diff --stat main` shows only files you own.
+1. Re-read your diff and delete anything the slice doesn't use (R-CODE-14). `git diff --stat main` shows only files you own.
 2. Fill in the PR template: summary, `Part of #<parent>`, Traceability (the slice's `AC` and `T` IDs),
    requests for shared changes, `Closes #<issue>`.
 3. Screenshots at 360 and 1280 px: take them with Playwright if it is installed; otherwise list the pages and

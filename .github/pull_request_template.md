@@ -26,7 +26,9 @@ Open questions followed: <!-- e.g. Q5 (default used). "None" if none. -->
 - [ ] Only files listed under "Owns" in the brief are changed (`git diff --stat main`)
 - [ ] No imports from other features
 - [ ] Only design tokens; no gradients, no box shadows
-- [ ] Components ≤ 100 lines, files ≤ 150 lines
+- [ ] Components ≤ 100 lines, files ≤ 150 lines, functions under ~40 lines
+- [ ] No unused code; `pnpm knip` passes
+- [ ] No new dependency, or it is approved and listed under "Requests for shared changes" (R-DEP)
 - [ ] Loading, empty and error states
 - [ ] Keyboard only: everything reachable and usable, focus visible
 - [ ] Screen reader: headings, labels and live regions checked

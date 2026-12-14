@@ -29,8 +29,8 @@ Q-001 to Q-010 are the API contract decisions from the development plan
 
 | ID | Question | Where | Status | Decision, or default for now |
 | --- | --- | --- | --- | --- |
-| Q-011 | The money helper had two names: `formatNok()` and `formatMoney(ore, currency)`. | R-CODE 6, F0 task 7 | Decided | Follows Q-006: `formatMoney(money)` takes a `Money` object. Rules and F0 updated. |
-| Q-012 | Home hero accent word: `sky` in the brief, but the rules say `amber` on dark. | F1, R-DESIGN 3 | Decided | `amber`. Mockup 01 shows "happening in Norway" in amber. F1 updated. |
+| Q-011 | The money helper had two names: `formatNok()` and `formatMoney(ore, currency)`. | R-CODE-6, F0 task 7 | Decided | Follows Q-006: `formatMoney(money)` takes a `Money` object. Rules and F0 updated. |
+| Q-012 | Home hero accent word: `sky` in the brief, but the rules say `amber` on dark. | F1, R-DESIGN-3 | Decided | `amber`. Mockup 01 shows "happening in Norway" in amber. F1 updated. |
 | Q-013 | Explore lists hearing loop and quiet filters, but the URL list only had `stepFree`. | F2-AC1 | Proposed | Use the Q-005 list. F2 updated. |
 | Q-014 | Some briefs used API methods or components missing from their **Uses** list. | F1, F3, F4, F6 | Decided | Allowed. The briefs now list them. |
 | Q-015 | Checkout: "Escape or Close … releases the hold after confirm". A confirmation dialog, or after the order is confirmed? | F4-AC5 | Open | Ask "Leave checkout? Your tickets will be released." then release the hold. |

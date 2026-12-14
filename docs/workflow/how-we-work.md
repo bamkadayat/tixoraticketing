@@ -113,6 +113,7 @@ features switch to the shared versions.
 - [ ] The PR lists the `AC` and `T` IDs it covers, and every criterion is covered or explained
 - [ ] It matches the mockup, with only design tokens and no gradients or shadows
 - [ ] No component over 100 lines, no file over 150 lines
+- [ ] No unused code, no unapproved dependency, no obvious performance problem (R-CODE-9–14, R-DEP, R-PERF)
 - [ ] Works with keyboard only and at 360 px width
 - [ ] Tests run locally before merging
 

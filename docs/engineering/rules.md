@@ -1,6 +1,6 @@
 # Rules for every task
 
-> **Rules every task follows.** Briefs do not repeat them. Cite a rule by its section ID, e.g. "breaks R-OWN 2".
+> **Rules every task follows.** Briefs do not repeat them. Cite a rule as section and number, e.g. "breaks R-OWN-2".
 
 ## R-DESIGN – Design system
 
@@ -50,8 +50,35 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 4. Explicit `type XxxProps`. No prop drilling deeper than two levels.
 5. Statuses come from shared types and label helpers, never magic strings.
 6. Money is `{ amount, currency }` with an integer amount in minor units (øre), shown with `formatMoney(money)`. Dates with `formatDate()` / `formatDateTime()`. (Q-006)
-7. No new dependencies in feature tasks.
-8. Comments explain *why*, not what.
+7. Dependencies follow [R-DEP](#r-dep--dependencies). Feature slices never add one: they request it in the PR (R-OWN-4).
+8. Comments explain *why*, not what. Link decisions: `// ADR-002: stock is changed with one atomic update`.
+9. Build only what the slice's acceptance criteria need. No speculative options, flags or abstractions.
+10. No unused code: variables, exports, files, props, dependencies or commented-out blocks.
+11. One job per function and component. Functions under about 40 lines (components: R-CODE-2), at most 3 levels of nesting.
+12. Name things for what they do. No `utils.ts` dumping grounds: keep helpers next to the feature that uses them.
+    A helper moves to `lib/` only when a second feature needs it, through a shared-change request (R-OWN-4).
+13. Follow existing patterns in the repo before inventing new ones. Reuse before you write.
+14. Delete before you finish: re-read your diff, remove anything the slice doesn't use, and run `pnpm knip`.
+
+## R-DEP – Dependencies
+
+1. Ask before adding a dependency, and explain why the platform or existing code isn't enough.
+2. Check before adding: the latest version (`pnpm view <pkg> version`), a release within about 12 months,
+   not deprecated, maintained, a sensible size (bundlephobia for web packages), license MIT, Apache or BSD.
+3. Use the current major version and its current docs. If unsure about an API, read the docs or ask; never guess from memory.
+4. No duplicates: Zod for validation, Lucide for icons, `Intl` for dates and money formatting (no date library
+   unless approved), `fetch` for HTTP.
+5. Versions are pinned by the lockfile. Upgrades come through Renovate or Dependabot PRs, never inside feature PRs.
+
+## R-PERF – Performance
+
+1. Server Components by default (R-CODE-3).
+2. No large libraries for small jobs (e.g. no lodash or moment). Import only what you use.
+3. No `useEffect` for data you can fetch on the server or derive during render. No state that duplicates props.
+4. `next/image` for images, `next/font` for fonts, dynamic import for heavy, rarely used UI.
+5. API: no queries in loops (N+1), select only the columns you need, index what you filter on, paginate every list.
+6. Memoize only when a measurement shows a problem, not by default.
+7. For UI changes, check the bundle report and explain any page that grew noticeably.
 
 ## R-A11Y – Accessibility (WCAG 2.1 AA, part of done)
 
@@ -96,7 +123,9 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 - [ ] No gradients, no box shadows, only design tokens
 - [ ] Loading, empty and error states
 - [ ] Keyboard and screen reader checks done
-- [ ] Size limits respected (R-CODE 2)
+- [ ] Size limits respected (R-CODE-2, R-CODE-11)
+- [ ] No unused code; `pnpm knip` passes (R-CODE-10, R-CODE-14)
+- [ ] New dependencies approved and checked (R-DEP)
 - [ ] Tests from the brief written; `pnpm test`, `pnpm typecheck`, `pnpm lint` pass
 - [ ] Requests for shared changes listed in the PR
 - [ ] Docs updated: feature status, a new ADR if a decision was made, README if setup changed
