@@ -38,3 +38,5 @@ jobs:
       - run: pnpm test
       - run: pnpm knip
       - run: pnpm build
+      - run: docker build --file apps/api-server/Dockerfile .
+      - run: docker build --file apps/web-app/Dockerfile .

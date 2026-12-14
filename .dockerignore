@@ -1,0 +1,11 @@
+**/node_modules
+**/.next
+**/dist
+**/coverage
+**/src/generated
+**/.env
+**/.env.*
+.git
+.github
+.claude
+docs
