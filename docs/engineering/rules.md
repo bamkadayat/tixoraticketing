@@ -1,0 +1,103 @@
+# Rules for every task
+
+> **Rules every task follows.** Briefs do not repeat them. Cite a rule by its section ID, e.g. "breaks R-OWN 2".
+
+## R-DESIGN – Design system
+
+Flat design: **no gradients and no box shadows.** Depth comes from solid blocks, 1px borders and spacing.
+
+| Token (Tailwind name) | Hex | Use |
+| --- | --- | --- |
+| `primary` | `#05203B` | Text, dark ticket cards, headers, overlays, text on `action` and `amber` |
+| `leaf` | `#0A2A3E` | Dark photo placeholders, footer details |
+| `blue` | `#2192B4` | Large text, icons, chart fills |
+| `blue-dark` | `#1A7896` | Links, secondary buttons (white text), active states, accent words on white |
+| `sky` | `#86C3E0` | Tags, chips, chart fills, light text on dark |
+| `mist` | `#B9DCEC` / `#E6F3F9` | Light text on dark, soft badges |
+| `amber` | `#FBB03B` | Category tags, highlights, accent words on dark, chart fills |
+| `action` | `#F77F27` | Primary actions (Get tickets, Continue, Pay), always with `primary` text |
+| `white` | `#FFFFFF` | Page and card backgrounds |
+| `gray-50` / `gray-200` / `muted` | `#F5F7FA` / `#E1E6EC` / `#4F5B66` | Section tints, borders, secondary text |
+| `success` / `warning` / `danger` | `#166534` / `#92400E` / `#B91C1C` | Status text, always with a word |
+
+1. Never invent colors in a feature. Use the tokens.
+2. Fonts: **Outfit** for headings (mix light and bold in big headlines), **Inter** for body and UI.
+3. White backgrounds everywhere. Big headlines put one accent word in `blue-dark` (on white) or `amber` (on dark).
+4. Radius: 12px for controls, 18–24px for cards and dialogs.
+5. Navigation is a floating white pill bar.
+6. Ticket-style card: dark `primary` card, photo on top, category tag, date box, title, venue, and a
+   perforated bottom edge (a row of punched circles made from plain elements, not gradients).
+7. Logo: ticket-shaped mark in `blue-dark`, "Tixora" in Outfit 800, a small uppercase "TICKETING" line below.
+8. Organizer pages: navbar and content share one container (max 1180px, 24px side padding), so they
+   are exactly the same width on desktop. Use `OrganizerContainer` from `components/layout`.
+
+## R-OWN – Ownership (prevents conflicts between agents)
+
+1. Change only the files your brief lists under **Owns**: your feature folder and your route folder.
+2. Never edit `components/*`, `lib/*`, `packages/shared`, `package.json`, Tailwind or other config in a
+   feature task. These belong to F0.
+3. Features never import from other features. Allowed imports: `@/components/*`, `@/lib/*`,
+   `@tixora/shared` and your own feature folder. Link to other features with URLs only.
+4. Need a shared component, type, API method or dependency? Don't add it. List it under
+   "Requests for shared changes" in your PR and use a local version in your feature meanwhile.
+5. Route files stay thin: read params, fetch data, render the feature's top component.
+
+## R-CODE – Code
+
+1. TypeScript strict. No `any`. No non-null assertion without a comment saying why.
+2. Functional components and hooks. Components ≤ 100 lines, files ≤ 150 lines, one component per file.
+3. Server Components by default. `"use client"` only where interaction needs it, as deep in the tree as possible.
+4. Explicit `type XxxProps`. No prop drilling deeper than two levels.
+5. Statuses come from shared types and label helpers, never magic strings.
+6. Money is `{ amount, currency }` with an integer amount in minor units (øre), shown with `formatMoney(money)`. Dates with `formatDate()` / `formatDateTime()`. (Q-006)
+7. No new dependencies in feature tasks.
+8. Comments explain *why*, not what.
+
+## R-A11Y – Accessibility (WCAG 2.1 AA, part of done)
+
+1. Semantic HTML first. One `h1` per page, headings in order, `button` for actions, `a` for navigation.
+2. Full keyboard use and visible focus. No focus traps, except open dialogs, which trap focus and close on Escape.
+3. Every field has a label. Errors are linked with `aria-describedby` and summarized on submit.
+4. Text contrast ≥ 4.5:1. `action` and `amber` backgrounds always use `primary` text, never white.
+5. Color is never the only signal.
+6. Live updates use polite live regions, never announced every second.
+7. Respect `prefers-reduced-motion`.
+8. Mobile first. Check at 360, 768 and 1280 px.
+9. Every data view has loading, empty and error states.
+
+## R-TEST – Testing
+
+1. Each feature tests at least: the happy path, the empty state, the error state, and one keyboard interaction.
+2. Test through the UI with `getByRole` and `getByLabelText`.
+3. Tools: Vitest + React Testing Library + jsdom.
+4. `pnpm test`, `pnpm typecheck` and `pnpm lint` all pass.
+5. The mock API returns forced errors with `?mockError=1`. Use it to check error states by hand.
+6. Every required test's name starts with its ID: `it("F4-T2 releases the hold when time runs out")`.
+
+## R-GIT – Git workflow
+
+1. Every change starts as a GitHub issue. A feature is one **parent issue** (`F4 – Checkout`) with **slice issues**
+   under it (`F4 – Ticket step and cart`). Each slice has exactly one `area:` label, a `Part of #<parent>` line,
+   and the `AC`/`T` IDs it covers. See [how-we-work.md](../workflow/how-we-work.md#parent-and-slice-issues). (Q-019)
+2. One slice issue = one branch = one PR. Branch names hold the ID and the issue number: `feat/F4-54-ticket-step`
+   (also `fix/`, `chore/`, `docs/`, `spike/`, `hotfix/` + `<issue>-<slug>`). Branch from the latest `main`,
+   keep the branch under about 3 days, and rebase before review.
+3. Conventional Commits with the issue number: `feat(checkout): add tier selector (#42)`.
+4. Fill in the PR template (`.github/pull_request_template.md`): the Traceability section lists every `AC`
+   and `T` ID covered, the body says `Part of #<parent>`, and it ends with `Closes #<slice>`. Aim for under about 400 changed lines.
+5. Squash merge, then delete the branch. `main` is protected: no direct pushes, CI must pass.
+6. Never commit `.env`.
+7. Full workflow (issue to production, IDs, review checklist): [how-we-work.md](../workflow/how-we-work.md).
+
+## R-DONE – Definition of done
+
+- [ ] All acceptance criteria in the brief are met (list their IDs in the PR) and match the mockup
+- [ ] Only owned files changed (`git diff --stat main`)
+- [ ] No gradients, no box shadows, only design tokens
+- [ ] Loading, empty and error states
+- [ ] Keyboard and screen reader checks done
+- [ ] Size limits respected (R-CODE 2)
+- [ ] Tests from the brief written; `pnpm test`, `pnpm typecheck`, `pnpm lint` pass
+- [ ] Requests for shared changes listed in the PR
+- [ ] Docs updated: feature status, a new ADR if a decision was made, README if setup changed
+- [ ] Merged, deployed, and the smoke tests passed
