@@ -1,2 +1,0 @@
-// TODO: Express app
-export {};

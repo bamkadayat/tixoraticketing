@@ -6,15 +6,15 @@ Last updated: 2026-12-14
 
 ## Now
 
-**Milestone: M0 – Foundations.** Decisions on paper before any code.
-**Next step:** you review the ADRs and decide the open questions below; then M1 (walking skeleton).
+**Milestone: M1 – Walking skeleton.** M0's decisions are done; its remaining items (below) don't block M1.
+**Next step:** M1 slice 2, the CI workflow (`ci.yml`) that runs every check on each pull request.
 
 ## Milestones
 
 | Milestone | Goal | Tag | Status |
 | --- | --- | --- | --- |
 | **M0 – Foundations** | Contract decisions, ADRs, briefs aligned with mockups | – | **In progress** |
-| M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | Not started |
+| M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | **In progress** |
 | M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | Not started |
 | M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` | Not started |
 | M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | Not started |
@@ -36,8 +36,8 @@ Status values: Not started · In progress · Done (release tag pushed).
 - [x] Code quality, dependency and performance rules (R-CODE, R-DEP, R-PERF)
 - [x] AI attribution turned off (`.claude/settings.json`)
 - [x] Branch protection on `main`: pull requests only, squash merge
-- [ ] GitHub labels created (`area:*`, `type:*`) – check with `gh label list`
-- [ ] GitHub milestones M0–M8 created
+- [x] GitHub labels created (`area:*`, `type:*`)
+- [x] GitHub milestones M0–M8 created
 
 **Decisions**
 
@@ -49,6 +49,16 @@ Status values: Not started · In progress · Done (release tag pushed).
 - [ ] Plan doc suggestions accepted or rejected
 - [ ] Backend briefs B1–B5 written (needed before M4)
 - [ ] Parent issue created for each brief
+
+## M1 checklist
+
+- [x] Monorepo tooling: TypeScript 6, ESLint, Prettier, Vitest, knip; Node 26, pnpm 12 (#7)
+- [ ] CI workflow on every pull request
+- [ ] Required status checks on `main`
+- [ ] Express API and Next.js web app with a health page: web → API → database
+- [ ] Neon database and Prisma (ADR-005)
+- [ ] Azure App Service, Key Vault and the deploy workflow (ADR-006) – needs your Azure account
+- [ ] Live on `billett.bamtechs.com`, tag `v0.1.0`
 
 ## Features
 
@@ -85,6 +95,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-14 – M1 started: monorepo tooling (#7); GitHub labels and milestones created
 - 2026-12-14 – ADR-002, 003, 004, 006, 007, 008 accepted with three fixes (abandoned Stripe sessions, worker health endpoint, demo owner login); Q-009 and Q-010 decided
 - 2026-12-14 – ADR-001 (monorepo) and ADR-005 (database) accepted
 - 2026-12-14 – Decided Q-016 (area = city), Q-017 (F0 defines types), Q-018 (slug links), Q-026 (badges, tier colors); F0 has no open questions
