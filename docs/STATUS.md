@@ -7,7 +7,7 @@ Last updated: 2026-12-14
 ## Now
 
 **Milestone: M1 – Walking skeleton.** M0's decisions are done; its remaining items (below) don't block M1.
-**Next step:** M1 deploy: Docker images, Azure App Service, Key Vault and Neon (ADR-006). Needs your Azure and Neon accounts.
+**Next step:** M1 deploy: Azure App Service, Key Vault, Neon and the deploy workflow (ADR-006). Needs your Azure and Neon accounts.
 
 ## Milestones
 
@@ -58,6 +58,7 @@ Status values: Not started · In progress · Done (release tag pushed).
 - [x] Express API with `GET /api/v1/health` (#11)
 - [x] Next.js web app with a `/health` page that calls the API (#13)
 - [x] The API health check reaches the database: PostgreSQL 18 in Docker, Prisma in `packages/db` (#15)
+- [x] Docker images for web and API, built in CI (#17)
 - [ ] Neon database for the deployed app (ADR-005) – needs your Neon account, with the deploy
 - [ ] Azure App Service, Key Vault and the deploy workflow (ADR-006) – needs your Azure account
 - [ ] Live on `billett.bamtechs.com`, tag `v0.1.0`
@@ -97,6 +98,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-14 – Docker images for web (215 MB) and API (351 MB), non-root, built on every PR (#17)
 - 2026-12-14 – Local PostgreSQL 18 in Docker and Prisma; `/api/v1/health` and `/health` report the database (#15); comments are `/* … */` (R-CODE-15)
 - 2026-12-14 – Web app with a `/health` page that calls the API (#13); CI also runs `pnpm build`
 - 2026-12-14 – API health endpoint `GET /api/v1/health` (#11)
