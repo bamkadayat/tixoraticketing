@@ -1,0 +1,10 @@
+{
+  "name": "tixoraticketing",
+  "private": true,
+  "scripts": {
+    "dev": "echo \"TODO: dev\"",
+    "test": "echo \"TODO: test\"",
+    "lint": "echo \"TODO: lint\"",
+    "typecheck": "echo \"TODO: typecheck\""
+  }
+}
