@@ -4,7 +4,7 @@
 | --- | --- |
 | **Agent** | web-agent (slice issues labelled `area:web`) |
 | **Branch** | `feat/F3-<issue>-<slug>`, one per slice |
-| **Route** | `/events/[eventId]` |
+| **Route** | `/events/[slug]` |
 | **Mockup** | [04](../product/mockups/attendee/04-event-details.png) |
 | **Mockup questions** | Q-025, Q-028 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | everyone |
@@ -17,7 +17,7 @@ Attendees get everything they need to decide, and start booking with one clear b
 ## Owns
 
 - `apps/web-app/src/features/event-details/**`
-- `apps/web-app/src/app/(attendee)/events/[eventId]/page.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`
+- `apps/web-app/src/app/(attendee)/events/[slug]/page.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`
 
 ## Uses (from F0)
 
@@ -29,7 +29,7 @@ Attendees get everything they need to decide, and start booking with one clear b
 1. **Hero:** photo with a solid overlay, back link, tags (category, duration, accessibility), title with
    an accent second line, date range and venue.
 2. **Price card:** "Starting from NOK …", save and share buttons, tickets left with a progress bar and
-   "% sold", a perforated divider, a **Get tickets** link to `/events/[eventId]/checkout`, and trust lines.
+   "% sold", a perforated divider, a **Get tickets** link to `/events/[slug]/checkout`, and trust lines.
 3. **About**, **Highlights** (icon tiles), **Organizer** card (with `VerifiedBadge` if the organizer
    verified with BankID), **Accessibility** list (✓ / ✗ with text).
 4. **Ask about this event:** UI only until M7. A static example answer with a source line; the input
@@ -42,7 +42,7 @@ Attendees get everything they need to decide, and start booking with one clear b
 - **F3-AC2** Dates and times show in the event's time zone; prices in the event's currency.
 - **F3-AC3** The progress bar has `role="progressbar"`, a value and visible text.
 - **F3-AC4** Share uses the Web Share API when available; otherwise it copies the link and shows a toast.
-- **F3-AC5** An unknown id shows Not Found. The page sets its title and meta description.
+- **F3-AC5** The page loads by slug or id (Q-018); an unknown one shows Not Found. The page sets its title and meta description.
 - **F3-AC6** On mobile the layout stacks, with the price card directly under the hero.
 
 ## Tests

@@ -59,9 +59,9 @@ Example for F4 (parent #40):
 
 ```
 #40  F4 – Checkout                          parent, tracks F4-AC1–AC7
- ├─ #54  F4 – Ticket step and cart           area:web   → web-agent      F4-AC1, AC2 · T1
- ├─ #55  F4 – Details step and hold timer    area:web   → web-agent      F4-AC4, AC5 · T2, T6
- ├─ #56  F4 – Review, pay and confirmation   area:web   → web-agent      F4-AC3, AC6, AC7 · T3, T4, T5, T7
+ ├─ #54  F4 – Ticket step, cart and hold     area:web   → web-agent      F4-AC1, AC2, AC4 · T1, T2
+ ├─ #55  F4 – Details and payment step       area:web   → web-agent      F4-AC3, AC5, AC6 · T3, T4, T6
+ ├─ #56  F4 – Pending payment, confirmation  area:web   → web-agent      F4-AC7 · T5, T7
  └─ #61  B2 – Holds and stock (separate parent, M4)    area:api → api-agent
 ```
 

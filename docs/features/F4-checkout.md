@@ -4,7 +4,7 @@
 | --- | --- |
 | **Agent** | web-agent (slice issues labelled `area:web`) |
 | **Branch** | `feat/F4-<issue>-<slug>`, one per slice |
-| **Route** | `/events/[eventId]/checkout` |
+| **Route** | `/events/[slug]/checkout` |
 | **Mockup** | [05](../product/mockups/attendee/05-checkout-tickets.png) step 1, [06](../product/mockups/attendee/06-checkout-review-pay.png) step 2 (ignore its "Step 3 of 3"), [07](../product/mockups/attendee/07-purchase-confirmed.png) confirmation |
 | **Mockup questions** | Q-021, Q-022, Q-025, Q-026 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | attendee (guests: see Q-010) |
@@ -17,7 +17,7 @@ Booking takes two focused steps and under two minutes, and never loses or double
 ## Owns
 
 - `apps/web-app/src/features/checkout/**`
-- `apps/web-app/src/app/(attendee)/events/[eventId]/checkout/**`
+- `apps/web-app/src/app/(attendee)/events/[slug]/checkout/**`
 
 ## Uses (from F0)
 

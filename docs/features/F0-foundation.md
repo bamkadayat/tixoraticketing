@@ -30,10 +30,12 @@ Commit after each numbered task.
    (colors, radius). Load Outfit and Inter with `next/font`. Turn off shadcn shadows. No gradients anywhere.
 4. **shadcn components:** button, input, label, select, textarea, checkbox, radio-group, dialog, sheet,
    tabs, table, skeleton, alert, progress, dropdown-menu, sonner, toggle-group.
-5. **Shared types and Zod schemas** in `packages/shared` (see [Data model](#data-model)).
+5. **Shared types and Zod schemas** in `packages/shared` (see [Data model](#data-model)). Types listed without
+   fields get them from what F6, F8 and F9 display; the human reviews them in this PR (Q-017).
 6. **Mock API** in `lib/api` (see [Mock API](#mock-api)).
 7. **Format helpers** in `lib/format`: `formatMoney(money)`, `formatDate`, `formatDateTime`,
-   `formatRange`, `orderStatusLabel`, `eventStatusLabel`. Dates always in the event's time zone, using
+   `formatRange`, `orderStatusLabel`, `eventStatusLabel`, `eventBadges(event)` ("Few left" under 10% left,
+   "New" within 7 days of publishing, Q-026), `tierAccent(index)` (`blue-dark`, `amber`, `primary`, `sky`, Q-026). Dates always in the event's time zone, using
    `Intl.DateTimeFormat`. (See Q-011.)
 8. **Layouts:**
    - Attendee pill nav: logo, Explore, Calendar, My tickets, avatar or Sign in
@@ -58,11 +60,12 @@ Times are UTC ISO strings. Money is a `Money` object with an integer amount in m
 | Type | Fields |
 | --- | --- |
 | `Role` | `"attendee" \| "organizer" \| "owner"` |
-| `Venue` | `id, name, address, city, postalCode, lat, lng, accessibility: { stepFree, hearingLoop, accessibleToilet, quietZone, notes? }` |
+| `Venue` | `id, name, address, city: City, postalCode, lat, lng, accessibility: { stepFree, hearingLoop, accessibleToilet, quietZone, notes? }` |
 | `Money` | `{ amount, currency }`: `amount` is an integer in minor units (øre for NOK), e.g. `{ amount: 39500, currency: "NOK" }` (Q-006) |
 | `TicketTier` | `id, name, price: Money, quantity, sold, salesStart?, salesEnd?` |
 | `EventDate` | `id, startsAt, endsAt, remaining` (multi-day events have several) |
 | `Event` | `id, slug, title, description, category, genre?, highlights, coverImage, venue, dates, tiers, organizerId, status, ageLimit?, timeZone, currency` (`timeZone` = `"Europe/Oslo"`, `currency` = `"NOK"` for now) |
+| `City` | `"Oslo" \| "Bergen" \| "Trondheim" \| "Stavanger" \| "Tromsø"` (Q-016) |
 | `Category` | `"concert" \| "club_night" \| "festival" \| "conference" \| "arts_culture" \| "food_drink"` (Q-023). `genre` is free text, e.g. "Jazz" |
 | `EventStatus` | `"draft" \| "scheduled" \| "on_sale" \| "paused" \| "sold_out" \| "ended"` |
 | `Organizer` | `id, name, verifiedWithBankId` |
