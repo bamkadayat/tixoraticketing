@@ -51,7 +51,8 @@ The docs are the source of truth. If they don't answer something, ask; don't gue
 A feature is a parent issue with slice issues. One slice = one branch = one PR: `feat/F4-54-ticket-step`
 (54 = slice issue). Commits: `feat(checkout): add tier selector (#54)`. Test names start with their ID:
 `it("F4-T2 …")`. Fill in `.github/pull_request_template.md`: the slice's criteria IDs, `Part of #<parent>`,
-`Closes #54`. Squash merge. Never commit `.env`. (R-GIT)
+`Closes #54`. Squash merge. Never commit `.env`. Commit messages and PR descriptions contain no AI
+attribution lines or trailers. (R-GIT)
 
 ## Agents
 

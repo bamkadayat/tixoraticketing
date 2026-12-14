@@ -113,7 +113,8 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 4. Fill in the PR template (`.github/pull_request_template.md`): the Traceability section lists every `AC`
    and `T` ID covered, the body says `Part of #<parent>`, and it ends with `Closes #<slice>`. Aim for under about 400 changed lines.
 5. Squash merge, then delete the branch. `main` is protected: no direct pushes, CI must pass.
-6. Never commit `.env`.
+6. Never commit `.env`. Commit messages and PR descriptions contain no AI attribution lines or trailers
+   (set in `.claude/settings.json`).
 7. Full workflow (issue to production, IDs, review checklist): [how-we-work.md](../workflow/how-we-work.md).
 
 ## R-DONE – Definition of done
