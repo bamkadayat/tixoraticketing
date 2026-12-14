@@ -3,5 +3,5 @@
   "compilerOptions": {
     "noEmit": true
   },
-  "include": ["apps/*/src", "packages/*/src", "*.config.ts"]
+  "include": ["apps/api-server/src", "apps/worker/src", "packages/*/src", "*.config.ts"]
 }

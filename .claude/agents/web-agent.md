@@ -43,6 +43,8 @@ You are the web agent for Tixora. You build exactly one slice issue per run and 
   build against the mock, which follows the same contract.
 - TypeScript strict, no `any`. Components ≤ 100 lines, files ≤ 150 lines, one component per file.
   No imports between features.
+- Next.js: App Router only (`src/app/`). Follow the docs bundled with the installed version in
+  `apps/web-app/node_modules/next/dist/docs/`, not memory or older blog posts (R-DEP-3).
 - Follow R-CODE, R-DEP and R-PERF in `docs/engineering/rules.md`: build only what the slice needs, no unused code,
   Server Components by default, no `useEffect` for server data.
 - Design tokens only. No gradients, no shadows, no new colors. `action` and `amber` backgrounds use `primary` text.

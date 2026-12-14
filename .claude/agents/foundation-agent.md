@@ -50,6 +50,8 @@ and carefully. You build exactly one slice issue per run and open one small pull
 - TypeScript strict, no `any`. Components ≤ 100 lines, files ≤ 150 lines, functions under ~40 lines.
 - Dependencies: ask the human before adding any, and check each one per R-DEP-2 (latest version with
   `pnpm view <pkg> version`, maintained, not deprecated, license, size). Never guess an API from memory.
+- Next.js: App Router only (`src/app/`). Follow the docs bundled with the installed version in
+  `apps/web-app/node_modules/next/dist/docs/`, not memory or older blog posts (R-DEP-3).
 - Build only what the slice needs; no unused exports or "for later" helpers (R-CODE-9, R-CODE-10).
 - Design tokens exactly as in R-DESIGN. No gradients, no shadows (shadcn shadows turned off).
 - Every shared component works with keyboard only, has visible focus and meets WCAG 2.1 AA.

@@ -67,6 +67,9 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 2. Check before adding: the latest version (`pnpm view <pkg> version`), a release within about 12 months,
    not deprecated, maintained, a sensible size (bundlephobia for web packages), license MIT, Apache or BSD.
 3. Use the current major version and its current docs. If unsure about an API, read the docs or ask; never guess from memory.
+   Next.js: App Router only (`src/app/`). Follow the docs bundled with the installed version in
+   `apps/web-app/node_modules/next/dist/docs/`, not memory or older blog posts (e.g. `LayoutProps`, `PageProps`,
+   `connection()`, `next typegen`).
 4. No duplicates: Zod for validation, Lucide for icons, `Intl` for dates and money formatting (no date library
    unless approved), `fetch` for HTTP.
 5. Versions are pinned by the lockfile. Upgrades come through Renovate or Dependabot PRs, never inside feature PRs.
