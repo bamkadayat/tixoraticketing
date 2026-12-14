@@ -1,0 +1,3 @@
+pnpm-lock.yaml
+# Docs are written by hand (area:docs); Prettier formats code and config only.
+*.md

@@ -41,7 +41,7 @@ docs/         Project docs and feature briefs
 
 ## Getting started
 
-Requirements: Node.js 20+, pnpm, Docker
+Requirements: Node.js 26 LTS (see `.nvmrc`), pnpm 12, Docker
 
 ```bash
 git clone https://github.com/<your-username>/tixoraticketing.git
@@ -55,9 +55,11 @@ pnpm dev                    # web on http://localhost:3004, API on http://localh
 Run checks:
 
 ```bash
-pnpm test
-pnpm lint
 pnpm typecheck
+pnpm lint
+pnpm format:check
+pnpm test
+pnpm knip
 ```
 
 ## Demo logins

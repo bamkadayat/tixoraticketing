@@ -34,7 +34,7 @@ The docs are the source of truth. If they don't answer something, ask; don't gue
 - Write only what the issue needs. No unused code, no "for later" helpers, no commented-out code. (R-CODE-9, R-CODE-10)
 - Small and readable beats clever. Functions under ~40 lines, components under 100, files under 150, one job each. (R-CODE-11)
 - Before finishing: delete anything unused, run `pnpm knip`, and check the bundle report for UI changes.
-  (Both are installed by F0; skip them until they exist.) (R-CODE-14, R-PERF-7)
+  (The bundle report arrives with F0; skip it until then.) (R-CODE-14, R-PERF-7)
 
 ## Where things live
 
@@ -44,7 +44,8 @@ The docs are the source of truth. If they don't answer something, ask; don't gue
 
 ## Commands
 
-`pnpm dev` (web on port 3004) · `pnpm test` · `pnpm typecheck` · `pnpm lint` – all must pass before a PR.
+`pnpm typecheck` · `pnpm lint` · `pnpm format:check` · `pnpm test` · `pnpm knip` – all must pass before a PR.
+`pnpm dev` (web on port 3004) arrives with the web app in F0. Node 26 LTS (`.nvmrc`), pnpm 12.
 
 ## Git
 

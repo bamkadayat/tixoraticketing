@@ -1,0 +1,23 @@
+import js from "@eslint/js";
+import { defineConfig, globalIgnores } from "eslint/config";
+import tseslint from "typescript-eslint";
+
+export default defineConfig(
+  globalIgnores(["**/node_modules/", "**/dist/", "**/.next/", "**/coverage/"]),
+  js.configs.recommended,
+  tseslint.configs.strictTypeChecked,
+  {
+    languageOptions: {
+      parserOptions: {
+        projectService: { allowDefaultProject: ["*.config.js"] },
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      // R-CODE-1, R-CODE-2, R-CODE-11
+      "@typescript-eslint/no-explicit-any": "error",
+      "max-lines": ["error", { max: 150, skipBlankLines: false, skipComments: false }],
+      "max-depth": ["error", 3],
+    },
+  },
+);
