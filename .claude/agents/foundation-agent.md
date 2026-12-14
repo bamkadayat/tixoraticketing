@@ -52,6 +52,7 @@ and carefully. You build exactly one slice issue per run and open one small pull
   `pnpm view <pkg> version`, maintained, not deprecated, license, size). Never guess an API from memory.
 - Next.js: App Router only (`src/app/`). Follow the docs bundled with the installed version in
   `apps/web-app/node_modules/next/dist/docs/`, not memory or older blog posts (R-DEP-3).
+- Comments are `/* … */`, also for one line; never `//` (R-CODE-15).
 - Build only what the slice needs; no unused exports or "for later" helpers (R-CODE-9, R-CODE-10).
 - Design tokens exactly as in R-DESIGN. No gradients, no shadows (shadcn shadows turned off).
 - Every shared component works with keyboard only, has visible focus and meets WCAG 2.1 AA.

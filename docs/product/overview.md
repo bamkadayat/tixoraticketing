@@ -45,7 +45,7 @@ Do not add pages without asking. Mockups are in [mockups/](mockups/), one folder
 | `/organizer/events/new`, `/organizer/events/[slug]/edit` | Create or edit event | F7 | [10](mockups/organizer/10-create-event-step-1.png) | organizer |
 | `/organizer/check-in` | Check-in (mobile first) | F8 | [11](mockups/organizer/11-check-in-mobile.png) | organizer |
 | `/owner/operations` | Operations | F9 | [12](mockups/owner/12-operations.png) | owner |
-| `/health` | Health check: does the web app reach the API (and later the database) | M1 | – | everyone |
+| `/health` | Health check: does the web app reach the API and the database | M1 | – | everyone |
 
 F0 (Foundation) has no screen of its own. It builds the shared layouts and parts every screen uses.
 

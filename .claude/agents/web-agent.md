@@ -45,6 +45,7 @@ You are the web agent for Tixora. You build exactly one slice issue per run and 
   No imports between features.
 - Next.js: App Router only (`src/app/`). Follow the docs bundled with the installed version in
   `apps/web-app/node_modules/next/dist/docs/`, not memory or older blog posts (R-DEP-3).
+- Comments are `/* … */`, also for one line; never `//` (R-CODE-15).
 - Follow R-CODE, R-DEP and R-PERF in `docs/engineering/rules.md`: build only what the slice needs, no unused code,
   Server Components by default, no `useEffect` for server data.
 - Design tokens only. No gradients, no shadows, no new colors. `action` and `amber` backgrounds use `primary` text.

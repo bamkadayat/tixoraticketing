@@ -3,7 +3,14 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  globalIgnores(["**/node_modules/", "**/dist/", "**/.next/", "**/coverage/", "**/next-env.d.ts"]),
+  globalIgnores([
+    "**/node_modules/",
+    "**/dist/",
+    "**/.next/",
+    "**/coverage/",
+    "**/next-env.d.ts",
+    "packages/db/src/generated/",
+  ]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {
@@ -14,7 +21,7 @@ export default defineConfig(
       },
     },
     rules: {
-      // R-CODE-1, R-CODE-2, R-CODE-11
+      /* R-CODE-1, R-CODE-2, R-CODE-11 */
       "@typescript-eslint/no-explicit-any": "error",
       "max-lines": ["error", { max: 150, skipBlankLines: false, skipComments: false }],
       "max-depth": ["error", 3],

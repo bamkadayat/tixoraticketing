@@ -11,6 +11,8 @@ of about 150 kr a month for the whole platform. Schema changes must be safe to d
 ## Decision
 
 - **PostgreSQL on Neon**, free tier for now (check the current limits before M1).
+- **Local development** uses PostgreSQL in Docker (`docker-compose.yml`), the same major version as Neon (18),
+  on port 5433 with one `DATABASE_URL`. Neon is only for the deployed app.
 - **Prisma** for the schema, migrations and typed queries, in `packages/db`.
 - The apps use Neon's **pooled** connection string; migrations use the **direct** connection string.
 - Migrations are **backward compatible**: add first, remove in a later release. Deploys run
