@@ -1,7 +1,7 @@
 # CLAUDE.md – Tixora
 
 Tixora is a ticketing platform for small venues across Norway (portfolio project).
-**Current milestone: M0 – Foundations.** UI features (M2–M3) are built against a typed mock API that follows the
+**Current milestone: M0 – Foundations** (progress: [docs/STATUS.md](docs/STATUS.md)). UI features (M2–M3) are built against a typed mock API that follows the
 API contract in `docs/decisions/questions.md` (Q-001–Q-010). No real backend, payments or login in feature tasks.
 
 ## Read before every task

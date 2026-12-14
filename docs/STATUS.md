@@ -1,0 +1,100 @@
+# Project status
+
+> **Where the project is right now, and what is done.** The only place status is kept: update it in the PR that changes it.
+
+Last updated: 2026-12-14
+
+## Now
+
+**Milestone: M0 – Foundations.** Decisions on paper before any code.
+**Next step:** you review the ADRs and decide the open questions below; then M1 (walking skeleton).
+
+## Milestones
+
+| Milestone | Goal | Tag | Status |
+| --- | --- | --- | --- |
+| **M0 – Foundations** | Contract decisions, ADRs, briefs aligned with mockups | – | **In progress** |
+| M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | Not started |
+| M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | Not started |
+| M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` | Not started |
+| M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | Not started |
+| M5 – Authentication | F10 + backend: email links, then Google, then BankID | `v0.5.0` | Not started |
+| M6 – Organizer and owner | F6–F9 on the real API, live updates (SSE) | `v0.6.0` | Not started |
+| M7 – AI features | Smart search and event assistant, with evaluation sets | `v0.7.0` | Not started |
+| M8 – Hardening and launch | Accessibility audit, security review, monitoring, demo | `v1.0.0` | Not started |
+
+Status values: Not started · In progress · Done (release tag pushed).
+
+## M0 checklist
+
+**Repository setup**
+
+- [x] Folder structure with placeholders
+- [x] Docs: product overview, rules, feature briefs F0–F10, questions, workflow
+- [x] Agents: web, api, foundation, review (`.claude/agents/`)
+- [x] `CLAUDE.md` and pull request template
+- [x] Code quality, dependency and performance rules (R-CODE, R-DEP, R-PERF)
+- [x] AI attribution turned off (`.claude/settings.json`)
+- [x] Branch protection on `main`: pull requests only, squash merge
+- [ ] GitHub labels created (`area:*`, `type:*`) – check with `gh label list`
+- [ ] GitHub milestones M0–M8 created
+
+**Decisions**
+
+- [x] ADR-001 to ADR-008 drafted
+- [ ] ADR-001 to ADR-008 accepted (all **Proposed**)
+- [x] Mockups 01–12 compared with the briefs (differences are Q-021 to Q-029)
+- [ ] Mockup 00 (sign-in) compared with F10
+- [ ] Open and proposed questions decided (list below)
+- [ ] Plan doc suggestions accepted or rejected
+- [ ] Backend briefs B1–B5 written (needed before M4)
+- [ ] Parent issue created for each brief
+
+## Features
+
+All briefs are written. No feature has started: building begins with F0 in M2.
+
+| ID | Feature | Milestone | Agent | Open questions | Parent issue | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| [F0](features/F0-foundation.md) | Foundation | M2 | foundation-agent | Q-016, Q-017, Q-018, Q-026 | – | Not started |
+| [F1](features/F1-home.md) | Home | M3 | web-agent | – | – | Not started |
+| [F2](features/F2-explore.md) | Explore | M3 | web-agent | Q-005, Q-013, Q-026, Q-028 | – | Not started |
+| [F3](features/F3-event-details.md) | Event details | M3 | web-agent | Q-018, Q-028 | – | Not started |
+| [F4](features/F4-checkout.md) | Checkout | M3 | web-agent | Q-009, Q-010, Q-015, Q-026, Q-029 | – | Not started |
+| [F5](features/F5-my-tickets.md) | My tickets | M3 | web-agent | Q-028 | – | Not started |
+| [F6](features/F6-organizer-dashboard.md) | Organizer dashboard | M6 | web-agent | Q-017, Q-026 | – | Not started |
+| [F7](features/F7-event-editor.md) | Event editor | M6 | web-agent | Q-016, Q-018, Q-027, Q-028 | – | Not started |
+| [F8](features/F8-check-in.md) | Check-in | M6 | web-agent | Q-017, Q-028 | – | Not started |
+| [F9](features/F9-operations.md) | Operations | M6 | web-agent | Q-017, Q-028 | – | Not started |
+| [F10](features/F10-sign-in.md) | Sign in | M5 | web-agent | – | – | Not started |
+
+Status values: Not started · In progress (first slice open) · In review · Merged (parent issue closed).
+Q-029 (states without a mockup) applies to every feature.
+
+## Decisions waiting for you
+
+| What | IDs | Needed before |
+| --- | --- | --- |
+| Accept the ADRs | [ADR-001 to ADR-008](decisions/README.md#adrs) | M1 |
+| Badges and ticket tier colors | Q-026 | F0 (M2) |
+| Types, venue area, slugs | Q-016, Q-017, Q-018, Q-027 | F0 (M2) |
+| Mockup extras and missing states | Q-028, Q-029 | M3 |
+| Closing checkout | Q-015 | F4 (M3) |
+| Filters | Q-005, Q-013 | F2 (M3) |
+| Stripe hold timing, guest orders | Q-009, Q-010 | M4 |
+
+Details and the "default for now" for each: [decisions/questions.md](decisions/questions.md).
+
+## Log
+
+Newest first. One line per finished piece of work.
+
+- 2026-12-14 – 15 render-only brief tests marked Removed (R-TEST-5)
+- 2026-12-14 – Test rules rewritten (R-TEST: few, focused, crucial); Turborepo dropped for now (ADR-001)
+- 2026-12-14 – README project structure uses `web-app` and `api-server`
+- 2026-12-14 – Decided Q-021 (two-step checkout), Q-022 (fee from API), Q-023 (six categories), Q-024 (orange logo), Q-025 (soft status colors)
+- 2026-12-14 – Mockups compared with briefs; Q-021 to Q-029 added
+- 2026-12-14 – ADR-001 to ADR-008 drafted (Proposed)
+- 2026-12-14 – Branch protection on `main`; AI attribution turned off
+- 2026-12-14 – Code quality, dependency and performance rules added
+- 2026-12-14 – Docs restructured; four agents defined; pull request template with traceability

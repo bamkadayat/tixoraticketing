@@ -5,6 +5,8 @@ current and true. If the code and the docs disagree, fix one of them in the same
 
 ## Map
 
+**Where are we?** See [STATUS.md](STATUS.md): current milestone, what is done, feature status, open decisions.
+
 | Folder | Answers | Files |
 | --- | --- | --- |
 | [product/](product/overview.md) | **What** are we building, and for whom? | [overview.md](product/overview.md) · [mockups/](product/mockups/) |
@@ -21,7 +23,7 @@ current and true. If the code and the docs disagree, fix one of them in the same
 | **An agent building a feature** | product/overview → engineering/rules → your one brief in features/ → decisions/questions (search your feature ID) |
 | **An agent building backend work** | the above + engineering/architecture + the ADRs your brief names |
 | **Reviewing a PR** | the brief → workflow/how-we-work (review checklist) → engineering/rules |
-| **Planning the next step** | workflow/how-we-work (milestones) → features/README (status) → decisions/questions (open items) |
+| **Planning the next step** | STATUS.md → decisions/questions (open items) → workflow/how-we-work (milestones) |
 
 ## Ground rules for these docs
 
