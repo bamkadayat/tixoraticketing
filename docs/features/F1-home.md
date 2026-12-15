@@ -25,7 +25,7 @@ Visitors understand Tixora in seconds and start searching or browsing right away
 
 ## What to build
 
-1. **Hero:** full-width photo with a solid `primary` overlay and the floating pill nav.
+1. **Hero:** full-width solid `primary` background (no photo yet, Q-036) and the floating pill nav.
    - Badge: "Discover 148 events in Oslo this month"
    - Headline: "Find what's / happening in Norway" with "happening in Norway" in `amber` (Q-012)
    - Subline
