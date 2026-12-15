@@ -10,6 +10,8 @@ type AccentHeadingProps = {
   onDark?: boolean;
   /* Puts the accent on its own line, like "Find what's / happening in Norway" (mockup 01). */
   stacked?: boolean;
+  /* Lets a section name itself after its heading with aria-labelledby. */
+  id?: string;
   className?: string;
 };
 
@@ -20,10 +22,12 @@ export function AccentHeading({
   accent,
   onDark = false,
   stacked = false,
+  id,
   className,
 }: AccentHeadingProps) {
   return (
     <Tag
+      id={id}
       className={cn("font-heading text-4xl md:text-5xl", onDark ? "text-white" : "text-primary", className)}
     >
       {light === undefined ? null : <span className="font-light">{light} </span>}
