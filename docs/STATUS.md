@@ -7,7 +7,7 @@ Last updated: 2026-12-15
 ## Now
 
 **Milestone: M3 – Purchase journey UI.** M2 is done: F0 is live at `billett.bamtechs.com` (tag `v0.2.0`).
-**Next step:** F1 – Home: parent issue and slice issues, then the web-agent builds the first slice.
+**Next step:** F1 – Home (#78): the web-agent builds slice #79 (hero and search form), then #80 and #81.
 
 ## Milestones
 
