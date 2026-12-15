@@ -2,6 +2,39 @@ import js from "@eslint/js";
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
+/* Feature folders from the briefs (docs/features). */
+const features = [
+  "home",
+  "explore",
+  "event-details",
+  "checkout",
+  "my-tickets",
+  "organizer-dashboard",
+  "event-editor",
+  "check-in",
+  "operations",
+  "sign-in",
+];
+const mock = {
+  regex: "(^@/lib/api/mock|/api/mock)(/|$)",
+  message: "Use @/lib/api, never the mock or its fixtures.",
+};
+const noFeatures = [
+  { regex: "(^@/|/)features(/|$)", message: "Shared code never imports a feature (R-OWN-3)." },
+];
+/** @param {string} name */
+const otherFeatures = (name) => [
+  {
+    regex: `^@/features/(?!${name}(/|$))`,
+    message: "Features never import other features; link by URL (R-OWN-3).",
+  },
+];
+/** @param {string} name */
+const leaveFolder = (name) => ({
+  regex: "^\\.\\./",
+  message: `Use @/features/${name}/… instead of ../, so imports stay inside the feature.`,
+});
+
 export default defineConfig(
   globalIgnores([
     "**/node_modules/",
@@ -29,6 +62,20 @@ export default defineConfig(
       "@typescript-eslint/no-unused-vars": ["error", { ignoreRestSiblings: true }],
     },
   },
+  /* Import boundaries (R-OWN-3, R-OWN-5): no feature imports another, shared code never imports features,
+     and only lib/api itself may touch the mock. Later blocks replace this rule for their files. */
+  {
+    files: ["apps/web-app/src/**"],
+    ignores: ["apps/web-app/src/lib/api/**"],
+    rules: { "no-restricted-imports": ["error", { patterns: [mock, ...noFeatures] }] },
+  },
+  { files: ["apps/web-app/src/app/**"], rules: { "no-restricted-imports": ["error", { patterns: [mock] }] } },
+  ...features.map((name) => ({
+    files: [`apps/web-app/src/features/${name}/**`],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: [mock, ...otherFeatures(name), leaveFolder(name)] }],
+    },
+  })),
   {
     /* shadcn/ui files are kept whole so later shadcn updates apply cleanly (owner decision, #28). */
     files: ["apps/web-app/src/components/ui/**"],

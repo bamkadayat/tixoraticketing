@@ -45,7 +45,8 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 2. Never edit `components/*`, `lib/*`, `packages/shared`, `package.json`, Tailwind or other config in a
    feature task. These belong to F0.
 3. Features never import from other features. Allowed imports: `@/components/*`, `@/lib/*`,
-   `@tixora/shared` and your own feature folder. Link to other features with URLs only.
+   `@tixora/shared` and your own feature folder. Link to other features with URLs only. Inside a feature,
+   import from parent folders as `@/features/<name>/…`, not `../`. `pnpm lint` enforces all of this.
 4. Need a shared component, type, API method or dependency? Don't add it. List it under
    "Requests for shared changes" in your PR and use a local version in your feature meanwhile.
 5. Route files stay thin: read params, fetch data, render the feature's top component.
