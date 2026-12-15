@@ -21,7 +21,7 @@ export function MaxPriceSelect({ value }: MaxPriceSelectProps) {
         id={id}
         name="maxPrice"
         defaultValue={value === undefined ? "" : String(value)}
-        className="h-11 rounded-control border border-gray-400 bg-white px-3 text-base text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="h-11 rounded-control border border-gray-400 bg-white px-3 text-base text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
         <option value="">Any price</option>
         {amounts.map((amount) => (

@@ -35,7 +35,7 @@ export function ViewSwitcher({ filters }: ViewSwitcherProps) {
             name="view"
             value={value}
             aria-pressed={view === value}
-            className="inline-flex h-full items-center gap-2 rounded-control px-3 font-semibold text-primary outline-none hover:aria-[pressed=false]:bg-gray-50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-white"
+            className="inline-flex h-full items-center gap-2 rounded-control px-3 font-semibold text-primary outline-none hover:aria-[pressed=false]:bg-gray-50 focus-visible:ring-3 focus-visible:ring-ring aria-pressed:bg-primary aria-pressed:text-white"
           >
             <Icon aria-hidden className="size-4" />
             {label}

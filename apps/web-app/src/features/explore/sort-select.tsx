@@ -23,7 +23,7 @@ export function SortSelect({ value }: SortSelectProps) {
         name="sort"
         defaultValue={value}
         onChange={(event) => event.currentTarget.form?.requestSubmit()}
-        className="h-12 w-full rounded-card border border-gray-400 bg-white pr-3 pl-9 text-base font-semibold text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-56"
+        className="h-12 w-full rounded-card border border-gray-400 bg-white pr-3 pl-9 text-base font-semibold text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring sm:w-56"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

@@ -38,7 +38,7 @@ export function SearchSortForm({ filters }: SearchSortFormProps) {
       {filterEntries(rest).map(([key, value]) => (
         <input key={key} type="hidden" name={key} value={value} />
       ))}
-      <div className="flex flex-1 items-center gap-2 rounded-card border border-gray-400 bg-white p-1.5 pl-3 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50">
+      <div className="flex flex-1 items-center gap-2 rounded-card border border-gray-400 bg-white p-1.5 pl-3 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring">
         <label htmlFor="explore-q" className="sr-only">
           Search events
         </label>

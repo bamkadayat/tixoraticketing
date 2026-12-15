@@ -17,7 +17,7 @@ export function LocationSelect({ disabled }: LocationSelectProps) {
         id="hero-city"
         name="city"
         disabled={disabled}
-        className="h-11 w-full rounded-control bg-white pr-3 pl-9 text-base font-medium text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="h-11 w-full rounded-control bg-white pr-3 pl-9 text-base font-medium text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
         <option value="" data-near="">
           Near me
