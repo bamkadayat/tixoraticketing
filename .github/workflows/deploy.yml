@@ -1,0 +1,91 @@
+name: Deploy
+
+# Runs after CI passes on main (ADR-006). Manual runs redeploy the latest main.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+  REGISTRY: ghcr.io/bamkadayat
+  RESOURCE_GROUP: rg-tixora
+
+jobs:
+  images:
+    name: Push images
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SHA }}
+          persist-credentials: false
+      - name: Log in to ghcr.io
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
+      - name: Build and push
+        run: |
+          for app in api-server web-app; do
+            image="$REGISTRY/tixora-${app%%-*}:$SHA"
+            docker build --file "apps/$app/Dockerfile" \
+              --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+              --tag "$image" .
+            docker push "$image"
+          done
+
+  deploy:
+    name: Deploy to Azure
+    needs: images
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy API, then web
+        run: |
+          # The old container serves until the new one is ready, so wait for this commit's version.
+          deploy() {
+            app="$1" url="$2" expect="$3"
+            image="$REGISTRY/tixora-${app#tixora-}:$SHA"
+            previous=$(az webapp config show -g "$RESOURCE_GROUP" -n "$app" --query linuxFxVersion -o tsv | sed 's/^DOCKER|//')
+            previous_version=$(az webapp config appsettings list -g "$RESOURCE_GROUP" -n "$app" --query "[?name=='APP_VERSION'].value" -o tsv)
+            echo "$app: $previous -> $image"
+            az webapp config appsettings set -g "$RESOURCE_GROUP" -n "$app" --settings "APP_VERSION=$SHA" -o none
+            az webapp config container set -g "$RESOURCE_GROUP" -n "$app" --container-image-name "$image" -o none
+            for attempt in $(seq 1 30); do
+              body=$(curl --silent --max-time 10 "$url" | sed 's/<!-- -->//g' || true)
+              if grep --quiet -- "$expect" <<<"$body" && grep --quiet -- "$SHA" <<<"$body"; then
+                echo "$app is healthy on $SHA (attempt $attempt)"
+                return 0
+              fi
+              sleep 10
+            done
+            echo "::error::$app failed its smoke test; rolling back to $previous"
+            az webapp config appsettings set -g "$RESOURCE_GROUP" -n "$app" --settings "APP_VERSION=${previous_version:-unknown}" -o none
+            az webapp config container set -g "$RESOURCE_GROUP" -n "$app" --container-image-name "$previous" -o none
+            return 1
+          }
+          deploy tixora-api https://tixora-api.azurewebsites.net/api/v1/health '"database":"ok"'
+          deploy tixora-web https://tixora-web.azurewebsites.net/health 'API: ok'

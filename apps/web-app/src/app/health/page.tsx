@@ -4,6 +4,7 @@ import { connection } from "next/server";
 export const metadata: Metadata = { title: "Health – Tixora" };
 
 const apiUrl = process.env["API_URL"] ?? "http://localhost:4000";
+const version = process.env["APP_VERSION"] ?? "dev";
 
 type Health = { api: string; database: string };
 
@@ -27,6 +28,7 @@ export default async function HealthPage() {
       <h1>Health</h1>
       <p>API: {health.api}</p>
       <p>Database: {health.database}</p>
+      <p>Version: {version}</p>
     </main>
   );
 }
