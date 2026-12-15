@@ -2,12 +2,12 @@
 
 > **Where the project is right now, and what is done.** The only place status is kept: update it in the PR that changes it.
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 ## Now
 
-**Milestone: M2 – Foundation UI.** M1 is live at `billett.bamtechs.com` (tag `v0.1.0`).
-**Next step:** Close F0 (#21): check its acceptance criteria, then start M2 features.
+**Milestone: M3 – Purchase journey UI.** M2 is done: F0 is live at `billett.bamtechs.com` (tag `v0.2.0`).
+**Next step:** F1 – Home: parent issue and slice issues, then the web-agent builds the first slice.
 
 ## Milestones
 
@@ -15,8 +15,8 @@ Last updated: 2026-12-14
 | --- | --- | --- | --- |
 | **M0 – Foundations** | Contract decisions, ADRs, briefs aligned with mockups | – | **In progress** |
 | M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | Done |
-| M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | **In progress** |
-| M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` | Not started |
+| M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | Done |
+| **M3 – Purchase journey UI** | F1–F5 against the mock | `v0.3.0` | **In progress** |
 | M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | Not started |
 | M5 – Authentication | F10 + backend: email links, then Google | `v0.5.0` | Not started |
 | M6 – Organizer and owner | F6–F9 on the real API, live updates (SSE) | `v0.6.0` | Not started |
@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – M2 done: F0 complete (#21 closed after checking every task and acceptance criterion); tag `v0.2.0`
 - 2026-12-15 – F0: import-boundary lint rules (features, shared code, mock), proven with illegal and legal samples (#74)
 - 2026-12-15 – F0: bundle report with the built-in `next analyze` (`pnpm analyze`, port 3005), no dependency (#72)
 - 2026-12-15 – F0: component tests (`*.test.tsx`) run in jsdom with React Testing Library and user-event (#70)
