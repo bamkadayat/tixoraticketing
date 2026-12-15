@@ -11,7 +11,7 @@ export function OrganizerNav() {
       <OrganizerContainer>
         <nav
           aria-label="Organizer"
-          className="box-border flex w-full flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5"
+          className="relative box-border flex w-full flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5"
         >
           <div className="flex items-center gap-3">
             <Logo />
@@ -20,7 +20,7 @@ export function OrganizerNav() {
             </span>
           </div>
           <NavMenu>
-            <div className="flex flex-col gap-1 pt-3 pb-1 sm:flex-row sm:items-center sm:pt-0 sm:pb-0">
+            <div className="flex flex-col gap-1 py-2 sm:flex-row sm:items-center sm:py-0">
               <NavLink href="/organizer" exact>
                 My events
               </NavLink>

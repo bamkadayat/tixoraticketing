@@ -6,12 +6,14 @@ import { cn } from "@/lib/utils";
 
 type NavMenuProps = { children: React.ReactNode; className?: string };
 
-/* Below 640 px the nav items sit in a panel that slides open under a Menu button; from 640 px they
-   are always shown in the bar. The closed panel is `invisible`, so it leaves the tab order only
-   after it has slid shut. Escape closes it and gives focus back to the button. */
+/* Below 640 px the nav items sit in a dropdown card that slides open over the page under a Menu
+   button, so the content below does not move; from 640 px they are always shown in the bar. The
+   closed panel is `invisible`, so it leaves the tab order only after it has slid shut. Escape and a
+   tap outside close it; Escape gives focus back to the button. The parent nav must be `relative`. */
 export function NavMenu({ children, className }: NavMenuProps) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const id = useId();
 
   useEffect(() => {
@@ -21,9 +23,17 @@ export function NavMenu({ children, className }: NavMenuProps) {
       setOpen(false);
       button.current?.focus();
     };
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node) || panel.current?.contains(target) || button.current?.contains(target))
+        return;
+      setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
     return () => {
       document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
     };
   }, [open]);
 
@@ -44,13 +54,14 @@ export function NavMenu({ children, className }: NavMenuProps) {
       </button>
       <div
         id={id}
+        ref={panel}
         onClickCapture={(event) => {
           if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
         }}
         className={cn(
-          "grid w-full basis-full transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
+          "absolute inset-x-0 top-full z-40 mt-2 grid rounded-card border border-gray-200 bg-white px-4 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
           open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
-          "sm:visible sm:w-auto sm:basis-auto sm:grid-rows-[1fr] sm:opacity-100",
+          "sm:visible sm:static sm:z-auto sm:mt-0 sm:grid-rows-[1fr] sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:opacity-100",
           className,
         )}
       >

@@ -9,11 +9,11 @@ export function AttendeeNav() {
     <header className="px-4 pt-4">
       <nav
         aria-label="Main"
-        className="mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5"
+        className="relative mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5"
       >
         <Logo />
         <NavMenu className="sm:flex-1">
-          <div className="flex flex-col gap-1 pt-3 pb-1 sm:flex-row sm:items-center sm:pt-0 sm:pb-0">
+          <div className="flex flex-col gap-1 py-2 sm:flex-row sm:items-center sm:py-0">
             <div className="flex flex-col gap-1 sm:mx-auto sm:flex-row">
               <NavLink href="/events">Explore</NavLink>
               <NavLink href="/events?view=calendar">Calendar</NavLink>
