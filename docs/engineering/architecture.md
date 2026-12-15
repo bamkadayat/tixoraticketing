@@ -33,7 +33,7 @@ apps/
         ui/                 shadcn primitives (F0 only)
         layout/             pill navs, owner sidebar, footer, OrganizerContainer (F0 only)
         common/             TicketCard, Perforation, StatusTag, DateBox, AccentHeading, QrCode,
-                            EmptyState, ErrorState, LoadingGrid, Stepper, VerifiedBadge (F0 only)
+                            EmptyState, ErrorState, LoadingGrid, QuantityStepper, StepList, VerifiedBadge (F0 only)
       lib/
         api/                TicketingApi interface + mock (F0 only)
         format/             money, date and status label helpers (F0 only)

@@ -23,7 +23,7 @@ Organizers create and publish an event in under 10 minutes, one short step at a 
 
 - API: `getEventDraft`, `saveEventDraft`, `publishEvent`
 - Shared Zod schemas from `@tixora/shared`
-- Components: `OrganizerContainer`, `Stepper`, `ErrorState`
+- Components: `OrganizerContainer`, `StepList`, `ErrorState`
 
 ## What to build
 
