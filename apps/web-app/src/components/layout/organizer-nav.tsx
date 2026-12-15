@@ -1,5 +1,7 @@
 import { Logo } from "./logo";
 import { NavLink } from "./nav-link";
+import { cn } from "@/lib/utils";
+import { openNavCard } from "./nav-card";
 import { NavMenu } from "./nav-menu";
 import { OrganizerContainer } from "./organizer-container";
 
@@ -11,7 +13,10 @@ export function OrganizerNav() {
       <OrganizerContainer>
         <nav
           aria-label="Organizer"
-          className="relative box-border flex w-full flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5"
+          className={cn(
+            "relative box-border flex w-full flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5",
+            openNavCard,
+          )}
         >
           <div className="flex items-center gap-3">
             <Logo />
