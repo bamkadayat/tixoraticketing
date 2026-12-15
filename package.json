@@ -7,6 +7,7 @@
     "node": ">=26"
   },
   "scripts": {
+    "dev": "pnpm --parallel --filter @tixora/web-app --filter @tixora/api-server dev",
     "build": "pnpm -r --if-present build",
     "typecheck": "tsc --noEmit && pnpm -r --if-present typecheck",
     "lint": "eslint .",

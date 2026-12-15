@@ -24,7 +24,7 @@ async function checkHealth(): Promise<Health> {
 export default async function HealthPage() {
   const health = await checkHealth();
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       <h1>Health</h1>
       <p>API: {health.api}</p>
       <p>Database: {health.database}</p>
