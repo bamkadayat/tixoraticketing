@@ -14,7 +14,7 @@ export function OrganizerNav() {
         <nav
           aria-label="Organizer"
           className={cn(
-            "relative box-border flex w-full flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5",
+            "relative box-border flex w-full flex-wrap items-center justify-between gap-x-4 rounded-card bg-white px-4 py-2.5",
             openNavCard,
           )}
         >

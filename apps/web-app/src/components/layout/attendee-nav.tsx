@@ -12,7 +12,7 @@ export function AttendeeNav() {
       <nav
         aria-label="Main"
         className={cn(
-          "relative mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5",
+          "relative mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-x-4 rounded-card bg-white px-4 py-2.5",
           openNavCard,
         )}
       >
