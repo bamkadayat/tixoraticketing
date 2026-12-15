@@ -49,6 +49,17 @@ export const webhookEventSchema = z.object({
 });
 export type WebhookEvent = z.infer<typeof webhookEventSchema>;
 
+export const checkInOutcomeSchema = z.enum(["valid", "already_used", "not_valid", "wrong_event"]);
+export type CheckInOutcome = z.infer<typeof checkInOutcomeSchema>;
+
+/* Shown before the first scan: progress and the last 5 check-ins (F8, mockup 11, Q-032). */
+export const checkInSummarySchema = z.object({
+  checkedIn: z.int().nonnegative(),
+  total: z.int().nonnegative(),
+  recent: z.array(z.object({ code: z.string(), outcome: checkInOutcomeSchema, at: isoDateTime })).max(5),
+});
+export type CheckInSummary = z.infer<typeof checkInSummarySchema>;
+
 /* The result of checkInTicket, for the four F8 outcomes, plus the event's running count (mockup 11). */
 const checkInBase = {
   code: z.string(),

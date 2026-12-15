@@ -1,5 +1,7 @@
 import { checkoutApi, ticketsApi } from "./mock/checkout.ts";
 import { eventsApi } from "./mock/events.ts";
+import { operationsApi } from "./mock/operations.ts";
+import { organizerApi } from "./mock/organizer.ts";
 import { sessionApi } from "./mock/session.ts";
 import type { TicketingApi } from "./types.ts";
 
@@ -16,4 +18,11 @@ export type {
 } from "./types.ts";
 
 /* Features import only from "@/lib/api". The mock follows the API contract, so the real API can replace it. */
-export const api: TicketingApi = { ...sessionApi, ...eventsApi, ...checkoutApi, ...ticketsApi };
+export const api: TicketingApi = {
+  ...sessionApi,
+  ...eventsApi,
+  ...checkoutApi,
+  ...ticketsApi,
+  ...organizerApi,
+  ...operationsApi,
+};

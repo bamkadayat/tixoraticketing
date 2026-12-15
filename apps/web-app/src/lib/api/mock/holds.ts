@@ -10,6 +10,8 @@ const holds = new Map<string, Hold>();
 const expired = new Set<string>();
 let lastId = 0;
 
+export const expiredHoldCount = () => expired.size;
+
 export const ticketCount = (lines: OrderLine[]) => lines.reduce((sum, l) => sum + l.quantity, 0);
 
 export function findEvent(eventId: string): Event {

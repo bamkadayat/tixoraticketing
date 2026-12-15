@@ -1,14 +1,20 @@
 import type {
   Attendee,
+  CheckInResult,
+  CheckInSummary,
   Event,
   EventFilters,
+  FailedJob,
   Hold,
   Order,
   OrderLine,
+  OrganizerStats,
   Page,
   PageQuery,
+  QueueStats,
   Ticket,
   User,
+  WebhookEvent,
 } from "@tixora/shared";
 
 export type Session = { user: User };
@@ -50,4 +56,21 @@ export interface TicketsApi {
   listMyTickets(tab: MyTicketsTab): Promise<MyTickets>;
 }
 
-export type TicketingApi = SessionApi & EventsApi & CheckoutApi & TicketsApi;
+/* The signed-in organizer's own data (F6, F8). */
+export interface OrganizerApi {
+  getOrganizerStats(): Promise<OrganizerStats>;
+  listOrganizerEvents(): Promise<Event[]>;
+  checkInTicket(eventId: string, code: string, idempotencyKey: string): Promise<CheckInResult>;
+  getCheckInSummary(eventId: string): Promise<CheckInSummary>;
+}
+
+/* The owner's Operations page (F9). */
+export interface OperationsApi {
+  getQueueStats(): Promise<QueueStats>;
+  listFailedJobs(): Promise<FailedJob[]>;
+  retryFailedJob(id: string, idempotencyKey: string): Promise<void>;
+  listWebhookEvents(): Promise<WebhookEvent[]>;
+  listRecentOrders(): Promise<Order[]>;
+}
+
+export type TicketingApi = SessionApi & EventsApi & CheckoutApi & TicketsApi & OrganizerApi & OperationsApi;
