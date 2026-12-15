@@ -6,16 +6,16 @@ Last updated: 2026-12-14
 
 ## Now
 
-**Milestone: M1 – Walking skeleton.** M0's decisions are done; its remaining items (below) don't block M1.
-**Next step:** M1 deploy: Azure App Service, Key Vault, Neon and the deploy workflow (ADR-006). Needs your Azure and Neon accounts.
+**Milestone: M2 – Foundation UI.** M1 is live at `billett.bamtechs.com` (tag `v0.1.0`).
+**Next step:** F0 slice 2, shadcn/ui components mapped to the design tokens (#21).
 
 ## Milestones
 
 | Milestone | Goal | Tag | Status |
 | --- | --- | --- | --- |
 | **M0 – Foundations** | Contract decisions, ADRs, briefs aligned with mockups | – | **In progress** |
-| M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | **In progress** |
-| M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | Not started |
+| M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | Done |
+| M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | **In progress** |
 | M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` | Not started |
 | M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | Not started |
 | M5 – Authentication | F10 + backend: email links, then Google, then BankID | `v0.5.0` | Not started |
@@ -61,9 +61,9 @@ Status values: Not started · In progress · Done (release tag pushed).
 - [x] Docker images for web and API, built in CI (#17)
 - [x] Neon database for the deployed app (ADR-005); connection strings in Key Vault
 - [x] Azure resources: plan, two apps, Key Vault, deploy identity (Germany West Central)
-- [ ] Deploy workflow, first deploy to `*.azurewebsites.net` (#19)
-- [ ] Custom domains and HTTPS certificates (Cloudflare DNS)
-- [ ] Live on `billett.bamtechs.com`, tag `v0.1.0`
+- [x] Deploy workflow: after CI on `main`, smoke test and rollback (#19)
+- [x] Custom domains and HTTPS certificates (Cloudflare DNS)
+- [x] Live on `billett.bamtechs.com`, tag `v0.1.0`
 
 ## Features
 
