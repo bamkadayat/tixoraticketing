@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { EventFilters } from "@tixora/shared";
 import { LoadingGrid } from "@/components/common/loading-grid";
 import { ExploreResults } from "@/features/explore/explore-results";
+import { exploreHref } from "@/features/explore/explore-url";
 import { ResultsBoundary } from "@/features/explore/results-boundary";
 
 type ResultsSectionProps = { filters: EventFilters };
@@ -14,7 +15,7 @@ export function ResultsSection({ filters }: ResultsSectionProps) {
       <h2 id="results-heading" className="sr-only">
         Results
       </h2>
-      <ResultsBoundary>
+      <ResultsBoundary url={exploreHref(filters)}>
         <Suspense fallback={<LoadingGrid label="Loading events" />}>
           <ExploreResults filters={filters} />
         </Suspense>

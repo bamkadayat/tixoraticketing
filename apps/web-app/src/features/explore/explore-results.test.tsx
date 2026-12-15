@@ -21,7 +21,7 @@ describe("Explore results", () => {
     /* React logs every caught render error; keep the test output clean. */
     const logError = vi.spyOn(console, "error").mockImplementation(() => undefined);
     render(
-      <ResultsBoundary>
+      <ResultsBoundary url="/events">
         <FailingResults />
       </ResultsBoundary>,
     );
