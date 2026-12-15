@@ -33,16 +33,26 @@ export const pageSchema = <T extends z.ZodType>(item: T) =>
 export type Page<T> = { items: T[]; nextCursor: string | null };
 
 /* Explore filters as URL query parameters (Q-005, Q-013). `maxPrice` is in øre, like Money. */
-export const eventFiltersSchema = z.object({
-  q: z.string().trim().min(1).optional(),
-  category: categorySchema.optional(),
-  city: citySchema.optional(),
-  from: z.iso.date().optional(),
-  to: z.iso.date().optional(),
-  maxPrice: z.coerce.number().pipe(z.int().nonnegative()).optional(),
-  stepFree: z.stringbool().optional(),
-  hearingLoop: z.stringbool().optional(),
-  quiet: z.stringbool().optional(),
-  sort: z.enum(["date", "price", "popularity"]).default("date"),
-});
+/* Q-037: an empty or blank query parameter means "not set". A plain GET form (F1 search without
+   JavaScript) always sends every field, e.g. `?q=&city=`. */
+const dropBlank = (value: unknown) =>
+  typeof value === "object" && value !== null
+    ? Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v !== "string" || v.trim() !== ""))
+    : value;
+
+export const eventFiltersSchema = z.preprocess(
+  dropBlank,
+  z.object({
+    q: z.string().trim().min(1).optional(),
+    category: categorySchema.optional(),
+    city: citySchema.optional(),
+    from: z.iso.date().optional(),
+    to: z.iso.date().optional(),
+    maxPrice: z.coerce.number().pipe(z.int().nonnegative()).optional(),
+    stepFree: z.stringbool().optional(),
+    hearingLoop: z.stringbool().optional(),
+    quiet: z.stringbool().optional(),
+    sort: z.enum(["date", "price", "popularity"]).default("date"),
+  }),
+);
 export type EventFilters = z.infer<typeof eventFiltersSchema>;
