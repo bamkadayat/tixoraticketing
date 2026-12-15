@@ -11,6 +11,7 @@ export async function PopularCards() {
     return (
       <div className="col-span-full">
         <EmptyState
+          headingLevel="h3"
           title="No popular events right now"
           action={
             <Link href="/events" className="font-semibold text-blue-dark underline underline-offset-4">

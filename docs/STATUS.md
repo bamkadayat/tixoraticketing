@@ -7,7 +7,7 @@ Last updated: 2026-12-15
 ## Now
 
 **Milestone: M3 – Purchase journey UI.** M2 is done: F0 is live at `billett.bamtechs.com` (tag `v0.2.0`).
-**Next step:** F1 – Home (#78): the web-agent builds the last slice, #81 (how it works steps).
+**Next step:** F2 – Explore: parent issue and slices, then the web-agent builds the first slice.
 
 ## Milestones
 
@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F1 – Home done (#78): hero, popular events, steps. Shared: heading level for empty/error states, LoadingGrid columns (#96)
 - 2026-12-15 – F0: `?mockError=1` also fails mock calls made on the server, in development (#88)
 - 2026-12-15 – F1: hero and search form (#79). Shared fixes: AccentHeading `id`, blank filters mean "not set" (Q-037), knip tidy (#86)
 - 2026-12-15 – F0: home layout with the navbar floating over a full-width main, for the F1 hero (#83)
