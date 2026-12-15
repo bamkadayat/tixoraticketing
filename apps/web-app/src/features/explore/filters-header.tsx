@@ -17,7 +17,7 @@ export function FiltersHeader({ filters, inSheet = false }: FiltersHeaderProps) 
       </Heading>
       <Link
         href={exploreHref(withoutFilterFields(filters))}
-        className="rounded-control font-semibold text-blue-dark underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="rounded-control font-semibold text-blue-dark underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
       >
         Clear all
       </Link>
