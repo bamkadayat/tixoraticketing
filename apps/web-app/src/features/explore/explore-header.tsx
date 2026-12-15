@@ -1,6 +1,6 @@
 import { AccentHeading } from "@/components/common/accent-heading";
 
-/* Mockup 02. Also shown by the route's loading.tsx. */
+/* Mockup 02. */
 export function ExploreHeader() {
   return (
     <div className="text-center">
