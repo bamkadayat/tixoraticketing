@@ -7,7 +7,8 @@
         "src/lib/api/index.ts",
         "src/lib/format/index.ts",
         "src/components/common/*.tsx"
-      ]
+      ],
+      "ignoreDependencies": ["@testing-library/user-event"]
     }
   }
 }
