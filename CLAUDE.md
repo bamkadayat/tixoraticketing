@@ -24,7 +24,7 @@ The docs are the source of truth. If they don't answer something, ask; don't gue
 - No `any`. Components ≤ 100 lines, files ≤ 150 lines. (R-CODE)
 - Money is `{ amount, currency }`, amount in øre (integer). Times stored as UTC, shown in Europe/Oslo.
 - WCAG 2.1 AA is part of done: keyboard, labels, contrast, loading/empty/error states. (R-A11Y)
-- Do not add pages, or later-milestone tech (Express, Prisma, Stripe, BankID, …), without asking.
+- Do not add pages, or later-milestone tech (Express, Prisma, Stripe, Google OIDC, …), without asking.
 
 ## Code quality (details in docs/engineering/rules.md)
 

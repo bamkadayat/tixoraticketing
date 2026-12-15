@@ -17,7 +17,7 @@ Which one is current, and what is done: [../STATUS.md](../STATUS.md).
 | M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` |
 | M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` |
 | M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` |
-| M5 – Authentication | F10 + backend: email links, then Google, then BankID | `v0.5.0` |
+| M5 – Authentication | F10 + backend: email links, then Google | `v0.5.0` |
 | M6 – Organizer and owner | F6–F9 on the real API, live updates (SSE) | `v0.6.0` |
 | M7 – AI features | Smart search and event assistant, with evaluation sets | `v0.7.0` |
 | M8 – Hardening and launch | Accessibility audit, security review, monitoring, demo | `v1.0.0` |

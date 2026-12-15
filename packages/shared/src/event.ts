@@ -70,6 +70,7 @@ export type Event = z.infer<typeof eventSchema>;
 export const organizerSchema = z.object({
   id: z.string(),
   name: z.string(),
-  verifiedWithBankId: z.boolean(),
+  /* Switched on by the owner after a review: the "Verified organizer" badge (Q-035). */
+  verified: z.boolean(),
 });
 export type Organizer = z.infer<typeof organizerSchema>;

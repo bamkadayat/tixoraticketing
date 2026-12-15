@@ -12,7 +12,7 @@ Lucide icons, Zod (in `packages/shared`), Vitest + React Testing Library, pnpm w
 **From M1 (infrastructure, not feature work):** GitHub Actions, Docker, Azure App Service, Neon PostgreSQL.
 
 **Later milestones (never added in a UI feature task):** Express API, background worker, Prisma,
-Azure Service Bus, Stripe Checkout (test mode), Signicat BankID, Google OIDC, email magic links,
+Azure Service Bus, Stripe Checkout (test mode), Google OIDC, email magic links,
 Azure OpenAI, Playwright + axe, k6.
 
 ## Repository layout

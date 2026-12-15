@@ -7,7 +7,7 @@ Last updated: 2026-12-14
 ## Now
 
 **Milestone: M2 – Foundation UI.** M1 is live at `billett.bamtechs.com` (tag `v0.1.0`).
-**Next step:** Q-035: drop BankID; Google or email link for everyone; owner by email allowlist; owner-granted Verified organizer (#21).
+**Next step:** F0 testing setup (Vitest + RTL + jsdom; needs dependency approval) (#21).
 
 ## Milestones
 
@@ -18,7 +18,7 @@ Last updated: 2026-12-14
 | M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | **In progress** |
 | M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` | Not started |
 | M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | Not started |
-| M5 – Authentication | F10 + backend: email links, then Google, then BankID | `v0.5.0` | Not started |
+| M5 – Authentication | F10 + backend: email links, then Google | `v0.5.0` | Not started |
 | M6 – Organizer and owner | F6–F9 on the real API, live updates (SSE) | `v0.6.0` | Not started |
 | M7 – AI features | Smart search and event assistant, with evaluation sets | `v0.7.0` | Not started |
 | M8 – Hardening and launch | Accessibility audit, security review, monitoring, demo | `v1.0.0` | Not started |
@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – Q-035: BankID dropped; Google or email link for every role; owner by allowlist; owner-granted Verified organizer (#68)
 - 2026-12-15 – F0: no generated AGENTS.md (`agentRules` and `experimental.agentUpgrade` off); Q-034 lean-qr for F5 (#66)
 - 2026-12-15 – F0: phone menu as a full-width sheet from the right, with Menu and Close labels; nav links 16px (#64)
 - 2026-12-15 – F0: navbar and mobile menu without border (#62)

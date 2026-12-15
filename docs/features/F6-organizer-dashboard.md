@@ -26,8 +26,8 @@ Organizers see at a glance how sales are going and where to act.
 
 ## What to build
 
-1. **Header:** "My Events" with a welcome line, `VerifiedBadge` for BankID-verified organizers
-   (otherwise a "Verify with BankID" link), period filter (All, Upcoming, Past), and a **Create event** link.
+1. **Header:** "My Events" with a welcome line, `VerifiedBadge` for verified organizers
+   (otherwise the note "Not verified yet: the Tixora team reviews new organizers", Q-035), period filter (All, Upcoming, Past), and a **Create event** link.
 2. **Four KPI tiles:** total revenue, tickets sold, active events, check-in rate. Each shows the change
    vs the last period.
 3. **Revenue** line chart for the selected week, with an Export (CSV) button.
