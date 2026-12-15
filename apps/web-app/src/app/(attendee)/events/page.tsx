@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { ExplorePage } from "@/features/explore/explore-page";
+import { parseExploreUrl } from "@/features/explore/explore-url";
 
 export const metadata: Metadata = { title: "Explore – Tixora" };
 
-/* Route stub (F0 task 10). F2 replaces it. */
-export default function Page() {
-  return <h1 className="font-heading text-4xl font-bold">Explore</h1>;
+export default async function Page({ searchParams }: PageProps<"/events">) {
+  return <ExplorePage filters={parseExploreUrl(await searchParams)} />;
 }
