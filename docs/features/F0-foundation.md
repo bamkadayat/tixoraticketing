@@ -25,8 +25,8 @@ Commit after each numbered task.
 1. **Monorepo:** the root tooling already exists (M1, #7): TypeScript strict, ESLint (`no-explicit-any`,
    `max-lines` 150, `max-depth` 3), Prettier, Vitest, knip and the scripts `typecheck`, `lint`, `format`,
    `format:check`, `test`, `knip`. F0 adds the `apps/web-app` and `packages/shared` packages (package name
-   `@tixora/shared`, import alias `@/`), the `dev` and `build` scripts, `@next/bundle-analyzer` for a bundle
-   report, and import-boundary lint rules. Check every new version per R-DEP.
+   `@tixora/shared`, import alias `@/`), the `dev` and `build` scripts, a bundle report (`pnpm analyze`:
+   the analyzer built into Next.js for Turbopack; `@next/bundle-analyzer` is webpack-only), and import-boundary lint rules. Check every new version per R-DEP.
 2. **Next.js app** on port 3004 with Tailwind and shadcn/ui.
 3. **Design tokens** with `@theme` in `globals.css` (Tailwind 4 has no config file), exactly as in [R-DESIGN](../engineering/rules.md#r-design--design-system)
    (colors, radius). Load Outfit and Inter with `next/font`. Turn off shadcn shadows. No gradients anywhere.

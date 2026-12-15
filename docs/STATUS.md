@@ -7,7 +7,7 @@ Last updated: 2026-12-14
 ## Now
 
 **Milestone: M2 – Foundation UI.** M1 is live at `billett.bamtechs.com` (tag `v0.1.0`).
-**Next step:** F0 bundle report (`@next/bundle-analyzer`, needs approval), then close F0 (#21).
+**Next step:** Close F0 (#21): check its acceptance criteria, then start M2 features.
 
 ## Milestones
 
@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: bundle report with the built-in `next analyze` (`pnpm analyze`, port 3005), no dependency (#72)
 - 2026-12-15 – F0: component tests (`*.test.tsx`) run in jsdom with React Testing Library and user-event (#70)
 - 2026-12-15 – Q-035: BankID dropped; Google or email link for every role; owner by allowlist; owner-granted Verified organizer (#68)
 - 2026-12-15 – F0: no generated AGENTS.md (`agentRules` and `experimental.agentUpgrade` off); Q-034 lean-qr for F5 (#66)

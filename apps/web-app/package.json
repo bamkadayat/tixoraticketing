@@ -6,7 +6,8 @@
     "dev": "next dev --port 3004",
     "build": "next build",
     "start": "next start --port 3004",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "analyze": "next analyze --port 3005"
   },
   "dependencies": {
     "@tixora/shared": "workspace:*",
