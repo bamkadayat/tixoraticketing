@@ -55,7 +55,7 @@ All built in F0. If a component changes, check every feature in its row.
 | `QrCode` | F4, F5 |
 | `QuantityStepper` | F4 |
 | `StepList` | F7 |
-| `VerifiedBadge` | F3, F6, F10 |
+| `VerifiedBadge` | F3, F6 |
 | `EmptyState` | F1, F2, F3, F5, F6 |
 | `ErrorState` | F1, F2, F3, F5, F6, F7, F10 |
 | `LoadingGrid` | F2 |

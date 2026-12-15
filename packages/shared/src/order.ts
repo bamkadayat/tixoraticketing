@@ -6,7 +6,7 @@ export const userSchema = z.object({
   name: z.string(),
   email: z.email(),
   role: roleSchema,
-  loginMethods: z.array(z.enum(["bankid", "google", "email"])),
+  loginMethods: z.array(z.enum(["google", "email"])),
 });
 export type User = z.infer<typeof userSchema>;
 

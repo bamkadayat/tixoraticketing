@@ -18,13 +18,13 @@ even when many people buy at the same time.
 - **Organizers:** step-by-step event creation, ticket tiers, sales dashboard, door check-in
 - **Owner:** operations view of orders, queues, failed jobs and payment events
 - **Reliable sales:** no overselling, no double charges, no lost orders (holds, row locking, idempotency, retries)
-- **Login:** BankID (test), Google or email link
+- **Login:** Google or email link
 - **Accessible:** built to WCAG 2.1 AA
 
 ## Tech stack
 
 Next.js · React · TypeScript · Tailwind CSS · Node.js · Express · PostgreSQL (Neon) · Prisma ·
-Azure Service Bus · Stripe · Signicat BankID · Docker · Azure App Service · GitHub Actions
+Azure Service Bus · Stripe · Docker · Azure App Service · GitHub Actions
 
 ## Project structure
 
@@ -69,8 +69,6 @@ pnpm knip
 | Attendee | attendee@demo.tixora.no |
 | Organizer | organizer@demo.tixora.no |
 | Owner | owner@demo.tixora.no |
-
-BankID test users are listed in `docs/demo-logins.md`.
 
 ## Status
 

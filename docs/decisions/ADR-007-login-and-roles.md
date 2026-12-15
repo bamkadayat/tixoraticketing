@@ -1,38 +1,41 @@
 # ADR-007: Login methods are separate from roles
 
-Status: Accepted (2026-12-14)
+Status: Accepted (2026-12-14), amended 2026-12-15 by Q-035 (BankID dropped)
 Date: 2026-12-14
 
 ## Context
 
-Tixora has exactly three roles (attendee, organizer, owner) and three login methods (BankID via Signicat,
-Google, email magic link). Recruiters must always be able to try the demo. Organizers who verify with BankID
-get a "Verified with BankID" badge. Norwegian national ID numbers are sensitive personal data.
+Tixora has exactly three roles (attendee, organizer, owner) and two login methods: Google and email magic
+link. Sign-in must be easy, and recruiters must always be able to try the demo. BankID was planned as a third
+method and dropped (Q-035): it needs a broker contract and works only for people with a Norwegian bank ID.
 
 ## Decision
 
 - **The account decides the role, not the login method.** Any method signs you in to the same account.
 - **One account, several login methods,** linked only when the email is verified.
-- **Methods:** email magic link first, then Google (OIDC), then BankID through Signicat (OIDC), in that
-  build order (M5).
-- **National ID numbers are never stored.** From BankID we keep only the provider's stable subject ID and a
-  `verifiedWithBankId` flag.
+- **Methods:** email magic link first, then Google (OIDC), in that build order (M5).
+- **Verified organizer:** the owner switches on `Organizer.verified` after reviewing an organizer; it shows
+  the "Verified organizer" badge. No national ID numbers are ever handled.
 - **Sessions:** server-side sessions in the database, referenced by an `httpOnly`, `Secure`, `SameSite` cookie.
   CSRF protection on every write, rate limits on login.
-- **Owner:** BankID, or email plus a one-time code from an authenticator app (TOTP).
-  The demo owner account is the one exception and signs in by email only, so recruiters can try it. This is
-  acceptable because the site sells no real tickets (Stripe test mode) and holds only demo data.
-- **Demo accounts** for all three roles use email, so they work without BankID test users.
+- **Owner:** the same methods, no extra step. The owner role is given only to emails on a server allowlist
+  (`OWNER_EMAILS`); signing in with Google lets the Google account's 2-step verification protect it. The demo
+  owner account signs in by email, so recruiters can try it. This is acceptable because the site sells no
+  real tickets (Stripe test mode) and holds only demo data.
+- **Demo accounts** for all three roles use email.
 - Guests can buy tickets before accounts exist; orders are linked to an account by verified email (Q-010).
 
 ## Alternatives considered
 
-- **A role per login method** (e.g. BankID = organizer): simpler at first, but breaks as soon as one person uses two methods.
+- **A role per login method** (e.g. Google = organizer): simpler at first, but breaks as soon as one person uses two methods.
 - **JWTs in local storage:** no session table, but tokens can't be revoked and are exposed to XSS.
+- **BankID through Signicat** (first plan): strong identity, but a broker contract, a test environment and
+  Norwegian users only. Dropped (Q-035).
+- **Owner second factor from an authenticator app (TOTP):** stronger, but an extra setup screen and codes
+  for a one-person demo. Dropped for the allowlist plus Google 2-step (Q-035).
 
 ## Consequences
 
 - One `User` with many `LoginMethod` rows; roles live on the user.
 - Linking needs a verified email, so unverified Google or email accounts can't take over another account.
-- BankID is the slowest to set up (external test environment), so it is built last and can be cut to a
-  documented stub (plan: cut order).
+- Owner access depends on the allowlist and the owner's own Google security, not on a factor we build.

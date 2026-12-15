@@ -21,9 +21,9 @@ It is a portfolio project, so code quality, accessibility and readability matter
 
 | Role | What they do | How they log in (from M5) |
 | --- | --- | --- |
-| `attendee` | Finds events, books tickets, shows QR passes at the door | BankID (optional), Google or email link |
-| `organizer` | Creates and publishes events, follows sales, checks in tickets | BankID (recommended, gives a "Verified with BankID" badge), Google or email |
-| `owner` | Runs the platform: orders, queues, payments, organizers | BankID, or email plus a second factor |
+| `attendee` | Finds events, books tickets, shows QR passes at the door | Google or email link |
+| `organizer` | Creates and publishes events, follows sales, checks in tickets | Google or email link; the owner can mark them "Verified organizer" |
+| `owner` | Runs the platform: orders, queues, payments, organizers | Google or email link, only for allowlisted owner emails |
 
 - Login method and role are separate. Any method signs you in; the account decides the role.
 - One account can link several login methods, but only with a verified email.
@@ -35,7 +35,7 @@ Do not add pages without asking. Mockups are in [mockups/](mockups/), one folder
 
 | Route | Screen | Feature | Mockup | Who |
 | --- | --- | --- | --- | --- |
-| `/sign-in` | Sign in (BankID, Google, email link) | F10 | [00](mockups/attendee/00-sign-in.png) | everyone |
+| `/sign-in` | Sign in (Google, email link) | F10 | [00](mockups/attendee/00-sign-in.png) | everyone |
 | `/` | Home | F1 | [01](mockups/attendee/01-home.png) | everyone |
 | `/events` | Explore: grid, list, calendar (`?view=calendar`) | F2 | [02](mockups/attendee/02-explore.png), [03](mockups/attendee/03-calendar.png) | everyone |
 | `/events/[slug]` | Event details | F3 | [04](mockups/attendee/04-event-details.png) | everyone |
@@ -71,5 +71,5 @@ Agents design these from the existing tokens and components, and show them in th
 | Ticket | One admission inside an order, with a code shown as a QR. Valid until used once. |
 | Idempotency key | One ID per attempt at a write, so a double click creates only one order. |
 | Magic link | A one-time sign-in link sent by email. |
-| Verified organizer | An organizer who signed in with BankID. Shown with the `VerifiedBadge`. |
+| Verified organizer | An organizer the owner has reviewed and approved. Shown with the `VerifiedBadge`. |
 | Failed job / webhook event | Backend items the owner sees in Operations (F9). Mocked until M6. |

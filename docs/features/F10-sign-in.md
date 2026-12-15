@@ -11,7 +11,7 @@
 
 ## Goal
 
-Every role signs in quickly with the method they prefer: BankID, Google or an email link.
+Every role signs in quickly and without hassle: Google or an email link (Q-035).
 
 ## Owns
 
@@ -21,11 +21,12 @@ Every role signs in quickly with the method they prefer: BankID, Google or an em
 ## Uses (from F0)
 
 - API: `signIn(method)`, `requestMagicLink(email)`, `getSession()`
-- Components: `VerifiedBadge`, `ErrorState`
+- Components: `ErrorState`
 
 ## What to build
 
-1. I choose **Continue with BankID**, **Continue with Google**, or enter my email to get a one-time link.
+1. I choose **Continue with Google**, or enter my email to get a one-time link. (Mockup 00 also shows a
+   BankID button: leave it out, Q-035.)
 2. After sending the link I see "Check your inbox" with my address and a "Use another method" button.
 3. After signing in I go back to the page I came from (`?next=/events/123/checkout`), or to my role's home:
 
@@ -35,16 +36,14 @@ Every role signs in quickly with the method they prefer: BankID, Google or an em
    | organizer | `/organizer` |
    | owner | `/owner/operations` |
 
-4. As an organizer I see that BankID gives a "Verified with BankID" badge on my events.
-
 ## Acceptance criteria
 
-- **F10-AC1** Until M5 the buttons call the mock (`signIn("bankid" | "google")`). Real OIDC redirects come in M5.
+- **F10-AC1** Until M5 the buttons call the mock (`signIn("google")`). The real Google redirect comes in M5.
 - **F10-AC2** Email is validated on submit with a linked error. The send button is disabled while
   pending and can't send twice. A resend link appears after 30 seconds.
 - **F10-AC3** Errors from `?error=cancelled|expired|unavailable` show a clear message in `role="alert"` above the options.
 - **F10-AC4** `next` accepts only relative paths on this site (no open redirects).
-- **F10-AC5** The page says the national ID number is never stored, and links to terms and privacy.
+- **F10-AC5** The page links to terms and privacy.
 - **F10-AC6** Works at 360 px with full-width buttons. No gradients or shadows.
 
 ## Tests
@@ -56,8 +55,8 @@ Every role signs in quickly with the method they prefer: BankID, Google or an em
 
 ## Related work
 
-The real sign-in backend (OIDC, magic links, sessions) is a `B#` brief for the api-agent (M5).
+The real sign-in backend (Google OIDC, magic links, sessions, owner allowlist) is a `B#` brief for the api-agent (M5).
 
 ## Out of scope
 
-Real OIDC and magic-link backend (M5), owner second-factor setup screen (M5).
+Real Google OIDC and magic-link backend (M5).
