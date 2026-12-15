@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EmptyState } from "@/components/common/empty-state";
 import { api } from "@/lib/api";
+import { CalendarResults } from "@/features/explore/calendar-results";
 import { exploreHref, filterEntries, type ExploreQuery } from "@/features/explore/explore-url";
 import { ResultsItems } from "@/features/explore/results-items";
 
@@ -19,6 +20,7 @@ function countText(count: number, more: boolean): string {
 /* The count is a polite live region (F2-AC5). It stays the same element when the URL changes, because
    navigations keep the old results on screen until the new ones arrive, so the new text is announced. */
 export async function ExploreResults({ filters }: ExploreResultsProps) {
+  if (filters.view === "calendar") return <CalendarResults filters={filters} />;
   const { view, ...apiFilters } = filters;
   const { items, nextCursor } = await api.listEvents({ ...apiFilters, limit: PAGE_SIZE });
   const { sort, ...rest } = apiFilters;

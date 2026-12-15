@@ -24,8 +24,14 @@ export function parseExploreUrl(raw: SearchParams): ExploreQuery {
     const first = Array.isArray(value) ? value[0] : value;
     if (first !== undefined) params[key] = first;
   }
-  const filters = parseFilters(params);
   const view = params.view;
+  /* `from` and `to` are the calendar's month (F2-AC1). Grid and list have no date control, so switching
+     to them drops the dates; the other filters stay. */
+  if (view !== "calendar") {
+    delete params.from;
+    delete params.to;
+  }
+  const filters = parseFilters(params);
   return view === "list" || view === "calendar" ? { ...filters, view } : filters;
 }
 

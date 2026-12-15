@@ -10,7 +10,6 @@ type ResultsItemsProps = { items: Event[]; view: ExploreQuery["view"] };
    three columns. */
 export const gridColumns = "sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3";
 
-/* The calendar is #102; until then view=calendar shows the grid and says so. */
 export function ResultsItems({ items, view }: ResultsItemsProps) {
   if (view === "list") {
     return (
@@ -24,17 +23,12 @@ export function ResultsItems({ items, view }: ResultsItemsProps) {
     );
   }
   return (
-    <>
-      {view === "calendar" ? (
-        <p className="mb-4 text-muted">The calendar view is coming soon. Showing events as a grid.</p>
-      ) : null}
-      <ul className={`grid gap-6 ${gridColumns}`}>
-        {items.map((event) => (
-          <li key={event.id} className="grid">
-            <TicketCard event={event} />
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul className={`grid gap-6 ${gridColumns}`}>
+      {items.map((event) => (
+        <li key={event.id} className="grid">
+          <TicketCard event={event} />
+        </li>
+      ))}
+    </ul>
   );
 }
