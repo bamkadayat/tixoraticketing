@@ -53,7 +53,8 @@ All built in F0. If a component changes, check every feature in its row.
 | `DateBox` | F1 |
 | `Perforation` | F4 |
 | `QrCode` | F4, F5 |
-| `Stepper` | F4, F7 |
+| `QuantityStepper` | F4 |
+| `StepList` | F7 |
 | `VerifiedBadge` | F3, F6, F10 |
 | `EmptyState` | F1, F2, F3, F5, F6 |
 | `ErrorState` | F1, F2, F3, F5, F6, F7, F10 |

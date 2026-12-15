@@ -50,7 +50,7 @@ Commit after each numbered task.
      or height, so its items can wrap on small screens.
 9. **Common components:** `TicketCard`, `Perforation`, `StatusTag`, `DateBox`, `AccentHeading`
    (light + bold words with an accent word), `QrCode` (deterministic SVG from a code, placeholder pattern),
-   `EmptyState`, `ErrorState`, `LoadingGrid`, `Stepper`, `VerifiedBadge` ("Verified with BankID").
+   `EmptyState`, `ErrorState`, `LoadingGrid`, `QuantityStepper` (− 2 + for ticket tiers), `StepList` (step sidebar), `VerifiedBadge` ("Verified with BankID").
 10. **Route stubs** for every route in [the product overview](../product/overview.md#screens), each rendering its `h1`.
 11. **Testing setup** (Vitest + RTL + jsdom) and **CI** (GitHub Actions: install, typecheck, lint, test).
 12. **Repo docs:** `CLAUDE.md`, `docs/` and the PR template are in the repo.

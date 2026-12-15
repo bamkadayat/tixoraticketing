@@ -22,7 +22,7 @@ Booking takes two focused steps and under two minutes, and never loses or double
 ## Uses (from F0)
 
 - API: `getEvent`, `createHold`, `getHold`, `releaseHold`, `createOrder`, `getOrder`, `getSession` (see Q-014)
-- Components: `Stepper`, `Perforation`, `QrCode`
+- Components: `QuantityStepper`, `Perforation`, `QrCode`
 
 ## What to build
 
