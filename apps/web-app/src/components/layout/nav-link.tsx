@@ -17,7 +17,7 @@ export function NavLink({ href, children, exact = false }: NavLinkProps) {
       href={href}
       aria-current={current ? "page" : undefined}
       className={cn(
-        "rounded-control px-3 py-2.5 text-sm text-primary transition-colors duration-200 hover:bg-gray-50 motion-reduce:transition-none sm:py-2",
+        "rounded-control px-3 py-3 text-base text-primary transition-colors duration-200 hover:bg-gray-50 motion-reduce:transition-none sm:py-2",
         current ? "font-semibold text-blue-dark" : "font-medium",
       )}
     >

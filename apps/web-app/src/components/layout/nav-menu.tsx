@@ -1,73 +1,63 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 type NavMenuProps = { children: React.ReactNode; className?: string };
 
-/* Below 640 px the nav items slide open under a Menu button as the lower part of the nav card. It
-   floats over the page, so the content below does not move; the parent nav squares its bottom
-   corners while open (see `openNavCard` in nav-card.ts), so bar and panel read as one card; from 640 px they are always shown in the bar. The
-   closed panel is `invisible`, so it leaves the tab order only after it has slid shut. Escape and a
-   tap outside close it; Escape gives focus back to the button. The parent nav must be `relative`. */
+const wide = "(min-width: 40rem)";
+
+/* Menu and Close look the same: icon plus a visible word. */
+const toggle =
+  "flex h-11 items-center gap-2 rounded-control px-3 text-base font-semibold text-primary transition-colors hover:bg-gray-50";
+
+/* From 640 px the nav items sit in the bar. Below it a Menu button opens them in a full-width sheet
+   that slides in from the right. The sheet is a dialog (Radix): focus stays inside, the page behind
+   does not scroll, Escape and the Close button shut it and focus returns to Menu. Choosing a link closes it. */
 export function NavMenu({ children, className }: NavMenuProps) {
   const [open, setOpen] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const id = useId();
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      button.current?.focus();
+    const query = window.matchMedia(wide);
+    const onChange = () => {
+      if (query.matches) setOpen(false);
     };
-    const onPointer = (event: PointerEvent) => {
-      const target = event.target;
-      if (!(target instanceof Node) || panel.current?.contains(target) || button.current?.contains(target))
-        return;
-      setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
+    query.addEventListener("change", onChange);
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
+      query.removeEventListener("change", onChange);
     };
   }, [open]);
 
   return (
     <>
-      <button
-        ref={button}
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => {
-          setOpen(!open);
-        }}
-        className="grid size-10 place-items-center rounded-control text-primary transition-colors hover:bg-gray-50 sm:hidden"
-      >
-        {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
-        <span className="sr-only">Menu</span>
-      </button>
-      <div
-        id={id}
-        ref={panel}
-        onClickCapture={(event) => {
-          if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
-        }}
-        className={cn(
-          "absolute inset-x-0 top-full z-40 grid rounded-b-card bg-white px-4 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
-          open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
-          "sm:visible sm:static sm:z-auto sm:mt-0 sm:grid-rows-[1fr] sm:rounded-none sm:bg-transparent sm:px-0 sm:opacity-100",
-          className,
-        )}
-      >
-        <div className="min-h-0 overflow-hidden sm:overflow-visible">{children}</div>
-      </div>
+      <div className={cn("hidden sm:block", className)}>{children}</div>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger className={cn(toggle, "sm:hidden")}>
+          <Menu className="size-6" aria-hidden="true" />
+          Menu
+        </SheetTrigger>
+        <SheetContent
+          side="right"
+          showCloseButton={false}
+          aria-describedby={undefined}
+          className="w-full border-0 px-3 pt-4 duration-300 data-[side=right]:w-full data-[side=right]:border-0 data-[side=right]:data-open:slide-in-from-right data-[side=right]:data-closed:slide-out-to-right motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none sm:hidden"
+          onClickCapture={(event) => {
+            if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+          }}
+        >
+          <div className="flex items-center justify-between">
+            <SheetTitle className="px-3 font-heading text-lg font-bold">Menu</SheetTitle>
+            <SheetClose className={toggle}>
+              <X className="size-6" aria-hidden="true" />
+              Close
+            </SheetClose>
+          </div>
+          {children}
+        </SheetContent>
+      </Sheet>
     </>
   );
 }

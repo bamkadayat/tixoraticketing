@@ -2,11 +2,16 @@ import Link from "next/link";
 import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-type LogoProps = { onDark?: boolean; className?: string };
+type LogoProps = {
+  onDark?: boolean;
+  /* Below 640 px show only the mark, for bars with little room; the link keeps its name. */
+  compact?: boolean;
+  className?: string;
+};
 
 /* Ticket-shaped mark in `action` with a `primary` "T", "Tixora" in Outfit 800 and "TICKETING" below
    (R-DESIGN-7, Q-024). The notches are cut with an SVG mask, so they work on any background. */
-export function Logo({ onDark = false, className }: LogoProps) {
+export function Logo({ onDark = false, compact = false, className }: LogoProps) {
   const maskId = useId();
   return (
     <Link
@@ -30,7 +35,7 @@ export function Logo({ onDark = false, className }: LogoProps) {
           T
         </text>
       </svg>
-      <span className="flex flex-col leading-none">
+      <span className={cn("flex flex-col leading-none", compact && "max-sm:hidden")}>
         <span className={cn("font-heading text-xl font-extrabold", onDark ? "text-white" : "text-primary")}>
           Tixora
         </span>
