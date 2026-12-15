@@ -14,7 +14,7 @@ type NavLinkProps = { href: string; children: React.ReactNode; exact?: boolean; 
    link not current (Explore is not current on the calendar). */
 export function NavLink({ href, children, exact = false, notWhen }: NavLinkProps) {
   const pathname = usePathname();
-  const [path, query] = href.split("?");
+  const [path = href, query] = href.split("?");
   const onPath = pathname === path || (!exact && pathname.startsWith(`${path}/`));
   if (!query && !notWhen)
     return (
