@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { categorySchema, citySchema, type EventFilters } from "@tixora/shared";
+import { categorySchema, citySchema } from "@tixora/shared";
 import { categoryLabel } from "@/lib/format";
 import { AccessibilityGroup } from "@/features/explore/accessibility-group";
 import { ChoiceGroup } from "@/features/explore/choice-group";
-import { exploreHref, filterEntries, withoutFilterFields } from "@/features/explore/explore-url";
+import {
+  exploreHref,
+  filterEntries,
+  withoutFilterFields,
+  type ExploreQuery,
+} from "@/features/explore/explore-url";
 import { MaxPriceSelect } from "@/features/explore/max-price-select";
 import { useExploreSubmit } from "@/features/explore/use-explore-submit";
 
 type FiltersFormProps = {
-  filters: EventFilters;
+  filters: ExploreQuery;
   /* "change" applies every change at once (desktop sidebar); "submit" waits for the submit button. */
   apply: "change" | "submit";
   onApplied?: () => void;

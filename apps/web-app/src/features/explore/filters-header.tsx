@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ListFilter } from "lucide-react";
-import type { EventFilters } from "@tixora/shared";
 import { SheetTitle } from "@/components/ui/sheet";
-import { exploreHref, withoutFilterFields } from "@/features/explore/explore-url";
+import { exploreHref, withoutFilterFields, type ExploreQuery } from "@/features/explore/explore-url";
 
-type FiltersHeaderProps = { filters: EventFilters; inSheet?: boolean };
+type FiltersHeaderProps = { filters: ExploreQuery; inSheet?: boolean };
 
 /* Mockup 02: "Filters" and "Clear all". Clear all is a link, so it works without JavaScript; it keeps
    the search, sort and view. In the sheet the heading is the dialog's title. */

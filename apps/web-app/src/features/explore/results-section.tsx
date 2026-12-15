@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import type { EventFilters } from "@tixora/shared";
 import { LoadingGrid } from "@/components/common/loading-grid";
 import { ExploreResults } from "@/features/explore/explore-results";
-import { exploreHref } from "@/features/explore/explore-url";
+import { exploreHref, type ExploreQuery } from "@/features/explore/explore-url";
 import { ResultsBoundary } from "@/features/explore/results-boundary";
+import { gridColumns } from "@/features/explore/results-items";
 
-type ResultsSectionProps = { filters: EventFilters };
+type ResultsSectionProps = { filters: ExploreQuery };
 
 /* Only the results load and fail; the page above them stays. The Suspense has no key on purpose: a new
    URL keeps the old results (and the count's live region) until the new ones are ready (F2-AC5). */
@@ -16,7 +16,14 @@ export function ResultsSection({ filters }: ResultsSectionProps) {
         Results
       </h2>
       <ResultsBoundary url={exploreHref(filters)}>
-        <Suspense fallback={<LoadingGrid label="Loading events" />}>
+        <Suspense
+          fallback={
+            <LoadingGrid
+              label="Loading events"
+              className={filters.view === "list" ? "sm:grid-cols-1 lg:grid-cols-1" : gridColumns}
+            />
+          }
+        >
           <ExploreResults filters={filters} />
         </Suspense>
       </ResultsBoundary>
