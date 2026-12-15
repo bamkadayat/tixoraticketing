@@ -13,6 +13,8 @@ WORKDIR /app
 # Files stay owned by root: the node user can read the code but not change it.
 COPY --from=build /repo/apps/web-app/.next/standalone ./
 COPY --from=build /repo/apps/web-app/.next/static ./apps/web-app/.next/static
+# Standalone output leaves out public/ (the hero video).
+COPY --from=build /repo/apps/web-app/public ./apps/web-app/public
 # The one writable folder: Next.js caches optimized images here. Without it every image is re-encoded.
 RUN mkdir -p apps/web-app/.next/cache && chown node:node apps/web-app/.next/cache
 USER node
