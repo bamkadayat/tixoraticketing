@@ -9,6 +9,7 @@ function CardsError(_props: object, { retry }: ErrorInfo) {
   return (
     <div className="col-span-full">
       <ErrorState
+        headingLevel="h3"
         title="Could not load popular events"
         description="Check your connection and try again."
         onRetry={retry}

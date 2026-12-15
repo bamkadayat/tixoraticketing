@@ -19,7 +19,7 @@ export function PopularEvents() {
           <Suspense
             fallback={
               <div className="col-span-full">
-                <LoadingGrid count={3} label="Loading popular events" />
+                <LoadingGrid count={4} label="Loading popular events" className="lg:grid-cols-4" />
               </div>
             }
           >
