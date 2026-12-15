@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: not found page with HTTP 404 (#49)
 - 2026-12-15 – F0: organizer and owner layouts, `OrganizerContainer`, their route stubs; footer stays at the bottom on short pages (#47)
 - 2026-12-15 – F0: attendee layout, footer, skip link, dev role switcher, attendee route stubs, root `pnpm dev` (#45)
 - 2026-12-15 – F0: format helpers for money, Oslo dates, status labels, badges and tier accents (#43)
