@@ -7,7 +7,7 @@ Last updated: 2026-12-14
 ## Now
 
 **Milestone: M2 – Foundation UI.** M1 is live at `billett.bamtechs.com` (tag `v0.1.0`).
-**Next step:** F0 slice 7, the last of the mock API: organizer, check-in and operations (#21).
+**Next step:** F0 slice 8, the mock event draft and publish methods for the editor (#21).
 
 ## Milestones
 
@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: mock API organizer stats, check-in (with `getCheckInSummary`, Q-032) and operations (#39)
 - 2026-12-15 – F0: mock API checkout (holds, orders, idempotency) and My tickets (#37)
 - 2026-12-15 – F0: required cover alt text on events; cover upload limits decided (Q-030, Q-031) (#34)
 - 2026-12-15 – F0: mock API core, 12 event fixtures, session and events methods (#32)

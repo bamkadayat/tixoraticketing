@@ -21,7 +21,7 @@ Door staff check tickets fast on a phone, and each ticket works only once.
 
 ## Uses (from F0)
 
-- API: `listOrganizerEvents`, `checkInTicket` (result type: see Q-017)
+- API: `listOrganizerEvents`, `checkInTicket` (result type: see Q-017), `getCheckInSummary` (Q-032)
 
 ## What to build
 
