@@ -14,7 +14,7 @@ export function CalendarCell({ day, active }: CalendarCellProps) {
       tabIndex={active ? 0 : -1}
       aria-label={day.label}
       aria-current={day.today ? "date" : undefined}
-      className="h-28 border border-gray-200 p-2 align-top outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-blue-dark"
+      className="h-28 border border-gray-200 p-2 align-top outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-blue-dark"
     >
       <div className="flex items-center gap-2">
         <span
@@ -28,7 +28,7 @@ export function CalendarCell({ day, active }: CalendarCellProps) {
         </span>
         {day.today ? <span className="text-sm font-semibold text-primary">Today</span> : null}
       </div>
-      <ul className="mt-1 grid gap-1">
+      <ul className="mt-1 space-y-1">
         {day.chips.map((chip) => (
           <li key={chip.key}>
             <Link

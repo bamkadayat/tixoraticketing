@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { LoadingGrid } from "@/components/common/loading-grid";
+import { CalendarHeader } from "@/features/explore/calendar-header";
+import { visibleMonth } from "@/features/explore/calendar-month";
 import { ExploreResults } from "@/features/explore/explore-results";
 import { exploreHref, type ExploreQuery } from "@/features/explore/explore-url";
 import { ResultsBoundary } from "@/features/explore/results-boundary";
@@ -8,13 +10,17 @@ import { gridColumns } from "@/features/explore/results-items";
 type ResultsSectionProps = { filters: ExploreQuery };
 
 /* Only the results load and fail; the page above them stays. The Suspense has no key on purpose: a new
-   URL keeps the old results (and the count's live region) until the new ones are ready (F2-AC5). */
+   URL keeps the old results (and the count's live region) until the new ones are ready (F2-AC5). The
+   calendar's month links need no data, so they stay outside the boundary and in the first HTML. */
 export function ResultsSection({ filters }: ResultsSectionProps) {
   return (
     <section aria-labelledby="results-heading">
       <h2 id="results-heading" className="sr-only">
         Results
       </h2>
+      {filters.view === "calendar" ? (
+        <CalendarHeader filters={filters} month={visibleMonth(filters.from, new Date())} />
+      ) : null}
       <ResultsBoundary url={exploreHref(filters)}>
         <Suspense
           fallback={

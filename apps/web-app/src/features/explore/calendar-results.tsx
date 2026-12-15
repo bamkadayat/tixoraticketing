@@ -2,7 +2,6 @@ import { api } from "@/lib/api";
 import { CalendarAgenda } from "@/features/explore/calendar-agenda";
 import { CalendarEmpty } from "@/features/explore/calendar-empty";
 import { CalendarGrid } from "@/features/explore/calendar-grid";
-import { CalendarHeader } from "@/features/explore/calendar-header";
 import {
   buildMonth,
   monthLabel,
@@ -22,7 +21,7 @@ function countText(count: number, more: boolean, month: string): string {
   return `Showing ${more ? "the first " : ""}${String(count)} ${count === 1 ? "event" : "events"} in ${month}`;
 }
 
-/* The month view (mockup 03): a table from 768px, an agenda on phones. The count stays one polite live
+/* The month view (mockup 03), below its header (in ResultsSection): a table from 768px, an agenda on phones. The count stays one polite live
    region while the month changes (F2-AC5). */
 export async function CalendarResults({ filters }: CalendarResultsProps) {
   const now = new Date();
@@ -35,7 +34,6 @@ export async function CalendarResults({ filters }: CalendarResultsProps) {
   const name = `${monthLabel(month).month} ${monthLabel(month).year}`;
   return (
     <>
-      <CalendarHeader filters={filters} month={month} />
       <p role="status" className="mb-4 font-heading text-xl font-bold">
         {countText(items.length, nextCursor !== null, name)}
       </p>
