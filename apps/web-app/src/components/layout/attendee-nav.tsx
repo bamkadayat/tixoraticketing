@@ -1,5 +1,7 @@
 import { Logo } from "./logo";
 import { NavLink } from "./nav-link";
+import { cn } from "@/lib/utils";
+import { openNavCard } from "./nav-card";
 import { NavMenu } from "./nav-menu";
 import { SessionButton } from "./session-button";
 
@@ -9,7 +11,10 @@ export function AttendeeNav() {
     <header className="px-4 pt-4">
       <nav
         aria-label="Main"
-        className="relative mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5"
+        className={cn(
+          "relative mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-x-4 rounded-card border border-gray-200 bg-white px-4 py-2.5",
+          openNavCard,
+        )}
       >
         <Logo />
         <NavMenu className="sm:flex-1">

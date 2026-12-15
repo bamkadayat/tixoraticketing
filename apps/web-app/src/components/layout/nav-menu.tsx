@@ -6,8 +6,9 @@ import { cn } from "@/lib/utils";
 
 type NavMenuProps = { children: React.ReactNode; className?: string };
 
-/* Below 640 px the nav items sit in a dropdown card that slides open over the page under a Menu
-   button, so the content below does not move; from 640 px they are always shown in the bar. The
+/* Below 640 px the nav items slide open under a Menu button as the lower part of the nav card. It
+   floats over the page, so the content below does not move; the parent nav squares its bottom
+   corners while open (see `openNavCard` in nav-card.ts), so bar and panel read as one card; from 640 px they are always shown in the bar. The
    closed panel is `invisible`, so it leaves the tab order only after it has slid shut. Escape and a
    tap outside close it; Escape gives focus back to the button. The parent nav must be `relative`. */
 export function NavMenu({ children, className }: NavMenuProps) {
@@ -59,7 +60,7 @@ export function NavMenu({ children, className }: NavMenuProps) {
           if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
         }}
         className={cn(
-          "absolute inset-x-0 top-full z-40 mt-2 grid rounded-card border border-gray-200 bg-white px-4 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
+          "absolute -inset-x-px top-full z-40 grid rounded-b-card border border-t-0 border-gray-200 bg-white px-4 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
           open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
           "sm:visible sm:static sm:z-auto sm:mt-0 sm:grid-rows-[1fr] sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:opacity-100",
           className,
