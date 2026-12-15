@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import type { Event } from "@tixora/shared";
-import { categoryLabel, eventBadges } from "@/lib/format";
+import { categoryLabel, eventBadges, formatPriceFrom } from "@/lib/format";
 import { CoverImage } from "./cover-image";
 import { DateBox } from "./date-box";
 import { Perforation } from "./perforation";
@@ -49,9 +49,12 @@ export function TicketCard({ event, action }: TicketCardProps) {
             {event.title}
           </Link>
         </h3>
-        <p className="flex items-center gap-1.5 text-sm text-mist-light">
-          <MapPin className="size-4 shrink-0" aria-hidden="true" />
-          {event.venue.name}, {event.venue.city}
+        <p className="flex items-start gap-1.5 text-sm text-mist-light">
+          <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <span>
+            {event.venue.name}, {event.venue.city}
+            {event.tiers.length > 0 ? ` · ${formatPriceFrom(event)}` : null}
+          </span>
         </p>
       </div>
       <Perforation />
