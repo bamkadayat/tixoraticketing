@@ -13,6 +13,8 @@ WORKDIR /app
 # Files stay owned by root: the node user can read the code but not change it.
 COPY --from=build /repo/apps/web-app/.next/standalone ./
 COPY --from=build /repo/apps/web-app/.next/static ./apps/web-app/.next/static
+# The one writable folder: Next.js caches optimized images here. Without it every image is re-encoded.
+RUN mkdir -p apps/web-app/.next/cache && chown node:node apps/web-app/.next/cache
 USER node
 EXPOSE 3004
 CMD ["node", "apps/web-app/server.js"]
