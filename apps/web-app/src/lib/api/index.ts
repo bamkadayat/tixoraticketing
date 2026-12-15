@@ -1,0 +1,9 @@
+import { eventsApi } from "./mock/events.ts";
+import { sessionApi } from "./mock/session.ts";
+import type { TicketingApi } from "./types.ts";
+
+export { ApiRequestError } from "./mock/respond.ts";
+export type { EventQuery, Session, SignInMethod, TicketingApi } from "./types.ts";
+
+/* Features import only from "@/lib/api". The mock follows the API contract, so the real API can replace it. */
+export const api: TicketingApi = { ...sessionApi, ...eventsApi };
