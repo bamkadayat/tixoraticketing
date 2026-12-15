@@ -32,3 +32,13 @@ export function exploreHref(filters: Partial<EventFilters>): string {
   const query = new URLSearchParams(filterEntries(filters)).toString();
   return query === "" ? "/events" : `/events?${query}`;
 }
+
+/* The six fields of the filter form (F2-AC2). Search, sort, view and the calendar's dates are not
+   among them, so Clear all and the form's hidden fields keep those. */
+const filterFields = ["category", "city", "maxPrice", "stepFree", "hearingLoop", "quiet"] as const;
+
+export function withoutFilterFields(filters: Partial<EventFilters>): Partial<EventFilters> {
+  return Object.fromEntries(
+    Object.entries(filters).filter(([key]) => !(filterFields as readonly string[]).includes(key)),
+  );
+}

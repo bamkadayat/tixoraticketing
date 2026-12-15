@@ -1,29 +1,20 @@
 "use client";
 
-import type { SubmitEvent } from "react";
-import { useRouter } from "next/navigation";
 import { SearchIcon } from "lucide-react";
 import type { EventFilters } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { exploreHref, filterEntries, parseExploreUrl } from "@/features/explore/explore-url";
+import { filterEntries } from "@/features/explore/explore-url";
 import { SortSelect } from "@/features/explore/sort-select";
+import { useExploreSubmit } from "@/features/explore/use-explore-submit";
 
 type SearchSortFormProps = { filters: EventFilters };
 
 /* A real GET form, so search and sort work without JavaScript. The other filters ride along as hidden
    fields, so a new search keeps them. With JavaScript the URL leaves out empty values. */
 export function SearchSortForm({ filters }: SearchSortFormProps) {
-  const router = useRouter();
+  const handleSubmit = useExploreSubmit("push");
   const { q, sort, ...rest } = filters;
-
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const values = [...new FormData(event.currentTarget)].filter(
-      (entry): entry is [string, string] => typeof entry[1] === "string",
-    );
-    router.push(exploreHref(parseExploreUrl(Object.fromEntries(values))));
-  }
 
   return (
     <form
