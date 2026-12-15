@@ -35,7 +35,7 @@ Seven steps:
 2. **Date and time:** one or more dates, door time, start and end time.
 3. **Venue:** pick a venue or add a new one (name, address, city from the shared `City` list – Q-016).
 4. **Tickets:** tiers with name, price (entered in kroner, stored as `Money` in øre), quantity and sales window.
-5. **Media:** cover image upload with alt text (required) and a preview. JPEG, PNG or WebP, at most 5 MB (Q-030, Q-031).
+5. **Media:** cover image upload with alt text (required) and a preview. JPEG, PNG or WebP; compressed in the browser to at most 500 KB before upload, and the API refuses files over 2 MB (Q-030, Q-031).
 6. **Accessibility:** step-free, hearing loop, accessible toilet, quiet zone, notes.
 7. **Review and publish:** summary of all steps with Edit links, a preview of the event card, and
    publish now or at a chosen time.
