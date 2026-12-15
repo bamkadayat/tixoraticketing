@@ -7,7 +7,7 @@ Last updated: 2026-12-14
 ## Now
 
 **Milestone: M2 – Foundation UI.** M1 is live at `billett.bamtechs.com` (tag `v0.1.0`).
-**Next step:** F0 slice 9, format helpers in `lib/format` (#21).
+**Next step:** F0 slice 10, layouts: attendee, organizer and owner, footer, skip link, role switcher (#21).
 
 ## Milestones
 
@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: format helpers for money, Oslo dates, status labels, badges and tier accents (#43)
 - 2026-12-15 – F0: editor step schemas, event drafts and publishing in the mock API (Q-033) (#41)
 - 2026-12-15 – F0: mock API organizer stats, check-in (with `getCheckInSummary`, Q-032) and operations (#39)
 - 2026-12-15 – F0: mock API checkout (holds, orders, idempotency) and My tickets (#37)
