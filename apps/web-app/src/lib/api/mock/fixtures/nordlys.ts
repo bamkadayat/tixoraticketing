@@ -47,6 +47,7 @@ export const nordlysEvents: EventRow[] = [
   },
   {
     slug: "spring-jazz-weekend",
+    publishedAt: "2027-02-01T08:00:00Z",
     coverAlt: "A saxophonist playing under a spotlight",
     title: "Spring Jazz Weekend",
     category: "festival",

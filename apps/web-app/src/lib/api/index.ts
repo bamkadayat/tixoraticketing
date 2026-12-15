@@ -2,6 +2,7 @@ import { checkoutApi, ticketsApi } from "./mock/checkout.ts";
 import { eventsApi } from "./mock/events.ts";
 import { operationsApi } from "./mock/operations.ts";
 import { organizerApi } from "./mock/organizer.ts";
+import { editorApi } from "./mock/publish.ts";
 import { sessionApi } from "./mock/session.ts";
 import type { TicketingApi } from "./types.ts";
 
@@ -24,5 +25,6 @@ export const api: TicketingApi = {
   ...checkoutApi,
   ...ticketsApi,
   ...organizerApi,
+  ...editorApi,
   ...operationsApi,
 };

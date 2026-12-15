@@ -33,6 +33,7 @@ export type TicketTier = z.infer<typeof ticketTierSchema>;
 /* One evening of an event; a multi-day festival has several. */
 export const eventDateSchema = z.object({
   id: z.string(),
+  doorsAt: isoDateTime.optional(),
   startsAt: isoDateTime,
   endsAt: isoDateTime,
   remaining: z.int().nonnegative(),
@@ -58,6 +59,8 @@ export const eventSchema = z.object({
   tiers: z.array(ticketTierSchema).min(1),
   organizerId: z.string(),
   status: eventStatusSchema,
+  /* When the event went public, or will (status "scheduled"). Drives "New" (Q-026) and F7-AC8 (Q-033). */
+  publishedAt: isoDateTime.optional(),
   ageLimit: z.int().nonnegative().optional(),
   timeZone: z.literal("Europe/Oslo"),
   currency: z.literal("NOK"),

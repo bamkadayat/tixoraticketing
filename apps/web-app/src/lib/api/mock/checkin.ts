@@ -24,7 +24,7 @@ const log = new Map<string, Recent[]>([
   ],
 ]);
 
-function ownEvent(eventId: string) {
+export function ownEvent(eventId: string) {
   const event = findEvent(eventId);
   if (event.organizerId !== ORGANIZER_ID) throw failure("FORBIDDEN", "This is not your event");
   return event;

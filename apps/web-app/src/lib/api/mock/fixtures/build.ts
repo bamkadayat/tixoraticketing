@@ -6,6 +6,8 @@ type TierRow = [string, number, number, number];
 export type EventRow = Pick<Event, "slug" | "title" | "category" | "venue" | "status" | "organizerId"> & {
   genre?: string;
   coverAlt: string;
+  /* Defaults to 1 October 2026 for published events; drafts have none. */
+  publishedAt?: string;
   ageLimit?: number;
   /* UTC start times; each date lasts three hours. */
   starts: string[];
@@ -44,6 +46,7 @@ export function event(row: EventRow, index: number): Event {
     tiers,
     organizerId: row.organizerId,
     status: row.status,
+    ...(row.status === "draft" ? {} : { publishedAt: row.publishedAt ?? "2026-10-01T09:00:00Z" }),
     ...(row.ageLimit === undefined ? {} : { ageLimit: row.ageLimit }),
     timeZone: "Europe/Oslo",
     currency: "NOK",
