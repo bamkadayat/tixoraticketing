@@ -19,7 +19,7 @@ export function ResultsSection({ filters }: ResultsSectionProps) {
         <Suspense
           fallback={
             <LoadingGrid
-              label="Loading events"
+              label={filters.view === "calendar" ? "Loading calendar" : "Loading events"}
               className={filters.view === "list" ? "sm:grid-cols-1 lg:grid-cols-1" : gridColumns}
             />
           }
