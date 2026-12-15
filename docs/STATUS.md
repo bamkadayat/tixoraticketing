@@ -7,7 +7,7 @@ Last updated: 2026-12-15
 ## Now
 
 **Milestone: M3 – Purchase journey UI.** M2 is done: F0 is live at `billett.bamtechs.com` (tag `v0.2.0`).
-**Next step:** F1 – Home (#78): the web-agent builds slice #80 (popular events row), then #81.
+**Next step:** F1 – Home (#78): the web-agent builds the last slice, #81 (how it works steps).
 
 ## Milestones
 

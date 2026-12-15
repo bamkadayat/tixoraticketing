@@ -33,8 +33,7 @@ Visitors understand Tixora in seconds and start searching or browsing right away
    - 4 quick-search tags and a scroll hint
 2. **Popular events:** "POPULAR EVENTS" heading, previous/next buttons, 8 ticket cards (so the row scrolls on desktop too) with a save
    (heart) button, and a "Discover more events" link to `/events`.
-3. **Browse by category:** 8 category links with event counts, each to `/events?category=…`.
-4. **Discover. Book. Experience.:** three numbered steps.
+3. **Discover. Book. Experience.:** three numbered steps.
 
 ## Acceptance criteria
 
