@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: `?mockError=1` also fails mock calls made on the server, in development (#88)
 - 2026-12-15 – F1: hero and search form (#79). Shared fixes: AccentHeading `id`, blank filters mean "not set" (Q-037), knip tidy (#86)
 - 2026-12-15 – F0: home layout with the navbar floating over a full-width main, for the F1 hero (#83)
 - 2026-12-15 – M2 done: F0 complete (#21 closed after checking every task and acceptance criterion); tag `v0.2.0`
