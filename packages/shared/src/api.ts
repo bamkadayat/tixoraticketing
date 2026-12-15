@@ -1,0 +1,48 @@
+import { z } from "zod";
+import { categorySchema, citySchema } from "./common.ts";
+
+/* Every API error has this shape (Q-002). */
+export const errorCodeSchema = z.enum([
+  "VALIDATION_FAILED",
+  "NOT_AUTHENTICATED",
+  "FORBIDDEN",
+  "NOT_FOUND",
+  "SOLD_OUT",
+  "HOLD_EXPIRED",
+  "RATE_LIMITED",
+  "CONFLICT",
+]);
+export type ErrorCode = z.infer<typeof errorCodeSchema>;
+
+export const apiErrorSchema = z.object({
+  code: errorCodeSchema,
+  message: z.string(),
+  details: z.unknown().optional(),
+});
+export type ApiError = z.infer<typeof apiErrorSchema>;
+
+/* Cursor pagination: `?limit=20&cursor=…` in, `{ items, nextCursor }` out (Q-004). */
+export const pageQuerySchema = z.object({
+  limit: z.coerce.number().pipe(z.int().min(1).max(100)).default(20),
+  cursor: z.string().optional(),
+});
+export type PageQuery = z.infer<typeof pageQuerySchema>;
+
+export const pageSchema = <T extends z.ZodType>(item: T) =>
+  z.object({ items: z.array(item), nextCursor: z.string().nullable() });
+export type Page<T> = { items: T[]; nextCursor: string | null };
+
+/* Explore filters as URL query parameters (Q-005, Q-013). `maxPrice` is in øre, like Money. */
+export const eventFiltersSchema = z.object({
+  q: z.string().trim().min(1).optional(),
+  category: categorySchema.optional(),
+  city: citySchema.optional(),
+  from: z.iso.date().optional(),
+  to: z.iso.date().optional(),
+  maxPrice: z.coerce.number().pipe(z.int().nonnegative()).optional(),
+  stepFree: z.stringbool().optional(),
+  hearingLoop: z.stringbool().optional(),
+  quiet: z.stringbool().optional(),
+  sort: z.enum(["date", "price", "popularity"]).default("date"),
+});
+export type EventFilters = z.infer<typeof eventFiltersSchema>;
