@@ -31,7 +31,11 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 6. Ticket-style card: dark `primary` card, photo on top, category tag, date box, title, venue, and a
    perforated bottom edge (a row of punched circles made from plain elements, not gradients).
 7. Logo: ticket-shaped mark in `action` with a `primary` "T" (Q-024), "Tixora" in Outfit 800, a small uppercase "TICKETING" line below.
-8. Organizer pages: navbar and content share one container (max 1180px, 24px side padding), so they
+8. shadcn/ui components live in `apps/web-app/src/components/ui` (added with `pnpm dlx shadcn@<version> add`, then
+   adjusted). Their color names map onto these tokens in `globals.css`. `primary` and `muted` keep their R-DESIGN
+   meaning, so replace shadcn's `bg-muted` with `bg-gray-50`, make the default button `bg-action text-primary`,
+   and remove every `dark:` class (no dark mode).
+9. Organizer pages: navbar and content share one container (max 1180px, 24px side padding), so they
    are exactly the same width on desktop. Use `OrganizerContainer` from `components/layout`.
 
 ## R-OWN – Ownership (prevents conflicts between agents)
