@@ -91,7 +91,8 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 4. `next/image` for images, `next/font` for fonts, dynamic import for heavy, rarely used UI.
 5. API: no queries in loops (N+1), select only the columns you need, index what you filter on, paginate every list.
 6. Memoize only when a measurement shows a problem, not by default.
-7. For UI changes, check the bundle report and explain any page that grew noticeably.
+7. For UI changes, check the bundle report (`pnpm analyze`, the analyzer built into Next.js, on port 3005)
+   and explain any page that grew noticeably.
 
 ## R-A11Y – Accessibility (WCAG 2.1 AA, part of done)
 
