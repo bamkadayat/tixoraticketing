@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: home layout with the navbar floating over a full-width main, for the F1 hero (#83)
 - 2026-12-15 – M2 done: F0 complete (#21 closed after checking every task and acceptance criterion); tag `v0.2.0`
 - 2026-12-15 – F0: import-boundary lint rules (features, shared code, mock), proven with illegal and legal samples (#74)
 - 2026-12-15 – F0: bundle report with the built-in `next analyze` (`pnpm analyze`, port 3005), no dependency (#72)
