@@ -14,7 +14,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "knip": "knip",
-    "design:check": "! grep -rniE 'gradient|shadow|bg-(linear|radial|conic)' apps/web-app/src --include='*.ts' --include='*.tsx'"
+    "design:check": "! grep -rniE 'gradient|shadow|bg-(linear|radial|conic)' apps/web-app/src --include='*.ts' --include='*.tsx' | grep -viE 'shadow-none'"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

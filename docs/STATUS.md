@@ -7,7 +7,7 @@ Last updated: 2026-12-14
 ## Now
 
 **Milestone: M2 – Foundation UI.** M1 is live at `billett.bamtechs.com` (tag `v0.1.0`).
-**Next step:** F0 slice 3, the remaining shadcn components (#21).
+**Next step:** F0 slice 4, shared types and Zod schemas in `packages/shared` (#21).
 
 ## Milestones
 
@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: the remaining 16 shadcn components on the design tokens; `gray-400` for form-field borders (#28)
 - 2026-12-15 – F0: shadcn/ui set up on the design tokens, Button (#26)
 - 2026-12-15 – Live on Azure: `billett.bamtechs.com/health` reaches the API and Neon (#19)
 - 2026-12-15 – F0: Tailwind 4, design tokens and fonts (#22)
