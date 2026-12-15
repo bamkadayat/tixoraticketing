@@ -50,6 +50,7 @@ export const fjordEvents: EventRow[] = [
   },
   {
     slug: "stavanger-matfest",
+    publishedAt: "2026-12-10T09:00:00Z",
     coverAlt: "Food stalls with long tables of people eating outdoors",
     title: "Stavanger Matfest",
     category: "food_drink",
@@ -64,6 +65,7 @@ export const fjordEvents: EventRow[] = [
   },
   {
     slug: "folk-paa-tou",
+    publishedAt: "2026-12-12T09:00:00Z",
     coverAlt: "A fiddler and a guitarist playing in a former brewery hall",
     title: "Folk på Tou",
     category: "concert",

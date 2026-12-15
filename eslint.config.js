@@ -25,6 +25,8 @@ export default defineConfig(
       "@typescript-eslint/no-explicit-any": "error",
       "max-lines": ["error", { max: 150, skipBlankLines: false, skipComments: false }],
       "max-depth": ["error", 3],
+      /* Allows `const { remaining, ...date } = d` to drop a field. */
+      "@typescript-eslint/no-unused-vars": ["error", { ignoreRestSiblings: true }],
     },
   },
   {

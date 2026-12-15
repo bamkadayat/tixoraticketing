@@ -2,7 +2,10 @@ import type {
   Attendee,
   CheckInResult,
   CheckInSummary,
+  DraftStep,
+  DraftStepData,
   Event,
+  EventDraft,
   EventFilters,
   FailedJob,
   Hold,
@@ -11,6 +14,7 @@ import type {
   OrganizerStats,
   Page,
   PageQuery,
+  PublishWhen,
   QueueStats,
   Ticket,
   User,
@@ -64,6 +68,18 @@ export interface OrganizerApi {
   getCheckInSummary(eventId: string): Promise<CheckInSummary>;
 }
 
+/* The event editor (F7, Q-033). A null draft id creates a new draft. */
+export interface EditorApi {
+  getEventDraft(id: string): Promise<EventDraft>;
+  saveEventDraft<S extends DraftStep>(
+    draftId: string | null,
+    step: S,
+    data: DraftStepData[S],
+    idempotencyKey: string,
+  ): Promise<EventDraft>;
+  publishEvent(id: string, when: PublishWhen, idempotencyKey: string): Promise<Event>;
+}
+
 /* The owner's Operations page (F9). */
 export interface OperationsApi {
   getQueueStats(): Promise<QueueStats>;
@@ -73,4 +89,10 @@ export interface OperationsApi {
   listRecentOrders(): Promise<Order[]>;
 }
 
-export type TicketingApi = SessionApi & EventsApi & CheckoutApi & TicketsApi & OrganizerApi & OperationsApi;
+export type TicketingApi = SessionApi &
+  EventsApi &
+  CheckoutApi &
+  TicketsApi &
+  OrganizerApi &
+  EditorApi &
+  OperationsApi;
