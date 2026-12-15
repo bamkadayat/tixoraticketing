@@ -7,7 +7,7 @@ const attendee: User = {
   name: "Ingrid Solberg",
   email: "ingrid@example.com",
   role: "attendee",
-  loginMethods: ["bankid", "email"],
+  loginMethods: ["google", "email"],
 };
 
 /* In-memory session; resets on reload. Real sign-in arrives in M5. */

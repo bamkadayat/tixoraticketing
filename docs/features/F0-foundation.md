@@ -25,8 +25,8 @@ Commit after each numbered task.
 1. **Monorepo:** the root tooling already exists (M1, #7): TypeScript strict, ESLint (`no-explicit-any`,
    `max-lines` 150, `max-depth` 3), Prettier, Vitest, knip and the scripts `typecheck`, `lint`, `format`,
    `format:check`, `test`, `knip`. F0 adds the `apps/web-app` and `packages/shared` packages (package name
-   `@tixora/shared`, import alias `@/`), the `dev` and `build` scripts, `@next/bundle-analyzer` for a bundle
-   report, and import-boundary lint rules. Check every new version per R-DEP.
+   `@tixora/shared`, import alias `@/`), the `dev` and `build` scripts, a bundle report (`pnpm analyze`:
+   the analyzer built into Next.js for Turbopack; `@next/bundle-analyzer` is webpack-only), and import-boundary lint rules. Check every new version per R-DEP.
 2. **Next.js app** on port 3004 with Tailwind and shadcn/ui.
 3. **Design tokens** with `@theme` in `globals.css` (Tailwind 4 has no config file), exactly as in [R-DESIGN](../engineering/rules.md#r-design--design-system)
    (colors, radius). Load Outfit and Inter with `next/font`. Turn off shadcn shadows. No gradients anywhere.
@@ -50,7 +50,7 @@ Commit after each numbered task.
      or height, so its items can wrap on small screens.
 9. **Common components:** `TicketCard`, `Perforation`, `StatusTag`, `DateBox`, `AccentHeading`
    (light + bold words with an accent word), `QrCode` (deterministic SVG from a code, placeholder pattern),
-   `EmptyState`, `ErrorState`, `LoadingGrid`, `QuantityStepper` (− 2 + for ticket tiers), `StepList` (step sidebar), `VerifiedBadge` ("Verified with BankID").
+   `EmptyState`, `ErrorState`, `LoadingGrid`, `QuantityStepper` (− 2 + for ticket tiers), `StepList` (step sidebar), `VerifiedBadge` ("Verified organizer", Q-035).
 10. **Route stubs** for every route in [the product overview](../product/overview.md#screens), each rendering its `h1`.
 11. **Testing setup** (Vitest + RTL + jsdom) and **CI** (GitHub Actions: install, typecheck, lint, test).
 12. **Repo docs:** `CLAUDE.md`, `docs/` and the PR template are in the repo.
@@ -70,8 +70,8 @@ Times are UTC ISO strings. Money is a `Money` object with an integer amount in m
 | `City` | `"Oslo" \| "Bergen" \| "Trondheim" \| "Stavanger" \| "Tromsø"` (Q-016) |
 | `Category` | `"concert" \| "club_night" \| "festival" \| "conference" \| "arts_culture" \| "food_drink"` (Q-023). `genre` is free text, e.g. "Jazz" |
 | `EventStatus` | `"draft" \| "scheduled" \| "on_sale" \| "paused" \| "sold_out" \| "ended"` |
-| `Organizer` | `id, name, verifiedWithBankId` |
-| `User` | `id, name, email, role, loginMethods: ("bankid" \| "google" \| "email")[]` |
+| `Organizer` | `id, name, verified` |
+| `User` | `id, name, email, role, loginMethods: ("google" \| "email")[]` |
 | `Order` | `id, eventId, dateId, lines: { tierId, quantity }[], total: Money, fee: Money, status, createdAt` |
 | `OrderStatus` | `"pending_payment" \| "paid" \| "confirmed" \| "failed" \| "expired"` |
 | `Ticket` | `id, orderId, code, tierName, holderName, status: "valid" \| "used", usedAt?` |

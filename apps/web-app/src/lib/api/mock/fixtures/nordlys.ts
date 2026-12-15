@@ -1,7 +1,7 @@
 import type { EventRow } from "./build.ts";
 import { venues } from "./venues.ts";
 
-/* Events by Nordlys Events (verified with BankID): the dashboard in mockup 09. */
+/* Events by Nordlys Events (a Verified organizer): the dashboard in mockup 09. */
 export const nordlysEvents: EventRow[] = [
   {
     slug: "nattlys-trio-winter-session",

@@ -22,7 +22,8 @@ import type {
 } from "@tixora/shared";
 
 export type Session = { user: User };
-export type SignInMethod = "bankid" | "google";
+/* The email link has its own method, requestMagicLink (Q-035). */
+export type SignInMethod = "google";
 export type EventQuery = Partial<EventFilters> & Partial<PageQuery>;
 
 /* The API contract the UI is built against (Q-001–Q-010). The real API replaces the mock in M4. */

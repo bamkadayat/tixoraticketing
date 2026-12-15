@@ -30,8 +30,8 @@ Attendees get everything they need to decide, and start booking with one clear b
    an accent second line, date range and venue.
 2. **Price card:** "Starting from NOK …", save and share buttons, tickets left with a progress bar and
    "% sold", a perforated divider, a **Get tickets** link to `/events/[slug]/checkout`, and trust lines.
-3. **About**, **Highlights** (icon tiles), **Organizer** card (with `VerifiedBadge` if the organizer
-   verified with BankID), **Accessibility** list (✓ / ✗ with text).
+3. **About**, **Highlights** (icon tiles), **Organizer** card (with `VerifiedBadge` if the owner has
+   verified the organizer, Q-035), **Accessibility** list (✓ / ✗ with text).
 4. **Ask about this event:** UI only until M7. A static example answer with a source line; the input
    is disabled with the note "Coming soon".
 

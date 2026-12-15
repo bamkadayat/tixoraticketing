@@ -6,7 +6,8 @@
     "dev": "next dev --port 3004",
     "build": "next build",
     "start": "next start --port 3004",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "analyze": "next analyze --port 3005"
   },
   "dependencies": {
     "@tixora/shared": "workspace:*",
@@ -22,6 +23,9 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "shadcn": "4.24.1",

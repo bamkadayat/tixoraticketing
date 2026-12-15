@@ -23,6 +23,7 @@ Attendees find their tickets in seconds and show a scannable QR pass at the door
 
 - API: `listMyTickets(tab)`, `toggleSaved`
 - Components: `QrCode`, `AccentHeading`, `TicketCard`, `EmptyState`, `ErrorState`
+- Dependency to request in the PR: `lean-qr`, so `QrCode` draws a real, scannable code (Q-034)
 
 ## What to build
 

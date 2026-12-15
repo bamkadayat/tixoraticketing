@@ -15,12 +15,14 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "knip": "knip",
-    "design:check": "! grep -rniE 'gradient|shadow|bg-(linear|radial|conic)' apps/web-app/src --include='*.ts' --include='*.tsx' | grep -viE 'shadow-none'"
+    "design:check": "! grep -rniE 'gradient|shadow|bg-(linear|radial|conic)' apps/web-app/src --include='*.ts' --include='*.tsx' | grep -viE 'shadow-none'",
+    "analyze": "pnpm --filter @tixora/web-app analyze"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "^26.6.12",
     "eslint": "10.17.0",
+    "jsdom": "31.3.0",
     "knip": "6.55.0",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
