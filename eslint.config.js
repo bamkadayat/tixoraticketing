@@ -27,4 +27,9 @@ export default defineConfig(
       "max-depth": ["error", 3],
     },
   },
+  {
+    /* shadcn/ui files are kept whole so later shadcn updates apply cleanly (owner decision, #28). */
+    files: ["apps/web-app/src/components/ui/**"],
+    rules: { "max-lines": "off" },
+  },
 );

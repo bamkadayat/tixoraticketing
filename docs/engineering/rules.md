@@ -18,6 +18,7 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 | `action` | `#F77F27` | Primary actions (Get tickets, Continue, Pay), always with `primary` text |
 | `white` | `#FFFFFF` | Page and card backgrounds |
 | `gray-50` / `gray-200` / `muted` | `#F5F7FA` / `#E1E6EC` / `#4F5B66` | Section tints, borders, secondary text |
+| `gray-400` | `#808C99` | Borders of form fields only (input, select, checkbox, radio): 3:1 on white, `gray-50` and `mist-light` (WCAG 1.4.11) |
 | `success` / `warning` / `danger` | `#166534` / `#92400E` / `#B91C1C` | Status text, always with a word |
 | `success-soft` / `warning-soft` / `danger-soft` | `#DCFCE7` / `#FEF3C7` / `#FEE2E2` | Backgrounds of status badges and result cards, always with the matching status color as text (Q-025) |
 
