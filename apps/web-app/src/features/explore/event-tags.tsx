@@ -18,7 +18,7 @@ export function EventTags({ event }: EventTagsProps) {
           {days} days
         </span>
       ) : null}
-      {event.status === "sold_out" ? <StatusTag status="sold_out" /> : null}
+      {event.status === "sold_out" ? <StatusTag status="sold_out" className="border border-mist" /> : null}
       {eventBadges(event).map((badge) => (
         <StatusTag key={badge} status={badge} />
       ))}
