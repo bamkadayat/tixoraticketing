@@ -7,7 +7,7 @@ Last updated: 2026-12-14
 ## Now
 
 **Milestone: M2 – Foundation UI.** M1 is live at `billett.bamtechs.com` (tag `v0.1.0`).
-**Next step:** F0 config: switch off the generated AGENTS.md; record lean-qr for F5 (#21).
+**Next step:** Q-035: drop BankID; Google or email link for everyone; owner by email allowlist; owner-granted Verified organizer (#21).
 
 ## Milestones
 
@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: no generated AGENTS.md (`agentRules` and `experimental.agentUpgrade` off); Q-034 lean-qr for F5 (#66)
 - 2026-12-15 – F0: phone menu as a full-width sheet from the right, with Menu and Close labels; nav links 16px (#64)
 - 2026-12-15 – F0: navbar and mobile menu without border (#62)
 - 2026-12-15 – F0: mobile menu with a smooth slide for both navbars (#59)
