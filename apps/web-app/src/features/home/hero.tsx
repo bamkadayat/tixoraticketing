@@ -21,9 +21,6 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-primary/85" />
       <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-6 px-6 pt-32 pb-12 text-center sm:pt-36">
-        <p className="rounded-control border border-sky px-3 py-1 text-sm text-sky">
-          Discover 148 events in Oslo this month
-        </p>
         <AccentHeading
           as="h1"
           light="Find what's"

@@ -26,13 +26,12 @@ Visitors understand Tixora in seconds and start searching or browsing right away
 ## What to build
 
 1. **Hero:** full-width photo (`features/home/hero.jpg`, Q-036) with a solid `primary` overlay and the floating pill nav.
-   - Badge: "Discover 148 events in Oslo this month"
    - Headline: "Find what's / happening in Norway" with "happening in Norway" in `amber` (Q-012)
    - Subline
    - Search form: text field, location select (Near me, All of Norway, Oslo, Bergen, Trondheim,
      Stavanger, Tromsø) and a Search button
    - 4 quick-search tags and a scroll hint
-2. **Popular events:** "POPULAR EVENTS" heading, previous/next buttons, 4 ticket cards with a save
+2. **Popular events:** "POPULAR EVENTS" heading, previous/next buttons, 8 ticket cards (so the row scrolls on desktop too) with a save
    (heart) button, and a "Discover more events" link to `/events`.
 3. **Browse by category:** 8 category links with event counts, each to `/events?category=…`.
 4. **Discover. Book. Experience.:** three numbered steps.
