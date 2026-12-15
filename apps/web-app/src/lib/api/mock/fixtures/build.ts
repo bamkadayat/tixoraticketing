@@ -5,6 +5,7 @@ type TierRow = [string, number, number, number];
 
 export type EventRow = Pick<Event, "slug" | "title" | "category" | "venue" | "status" | "organizerId"> & {
   genre?: string;
+  coverAlt: string;
   ageLimit?: number;
   /* UTC start times; each date lasts three hours. */
   starts: string[];
@@ -32,6 +33,7 @@ export function event(row: EventRow, index: number): Event {
     ...(row.genre === undefined ? {} : { genre: row.genre }),
     highlights: ["Doors open one hour before start", "Tickets on your phone"],
     coverImage: `/covers/${row.slug}.jpg`,
+    coverAlt: row.coverAlt,
     venue: row.venue,
     dates: row.starts.map((startsAt, i) => ({
       id: `${row.slug}-d${String(i + 1)}`,

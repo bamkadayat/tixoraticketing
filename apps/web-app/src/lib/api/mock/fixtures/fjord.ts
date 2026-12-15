@@ -5,6 +5,7 @@ import { venues } from "./venues.ts";
 export const fjordEvents: EventRow[] = [
   {
     slug: "blaa-late-techno-all-night",
+    coverAlt: "A DJ behind decks in a dark club with green lasers",
     title: "Blå Late: Techno All Night",
     category: "club_night",
     genre: "Techno",
@@ -20,6 +21,7 @@ export const fjordEvents: EventRow[] = [
   },
   {
     slug: "fjordklang-grieg-in-winter",
+    coverAlt: "An orchestra on a concert hall stage, seen from the balcony",
     title: "Fjordklang – Grieg in Winter",
     category: "arts_culture",
     genre: "Classical",
@@ -34,6 +36,7 @@ export const fjordEvents: EventRow[] = [
   },
   {
     slug: "trondheim-product-day",
+    coverAlt: "A speaker presenting to a full auditorium",
     title: "Trondheim Product Day",
     category: "conference",
     venue: venues.olavshallen,
@@ -47,6 +50,7 @@ export const fjordEvents: EventRow[] = [
   },
   {
     slug: "stavanger-matfest",
+    coverAlt: "Food stalls with long tables of people eating outdoors",
     title: "Stavanger Matfest",
     category: "food_drink",
     venue: venues.tou,
@@ -60,6 +64,7 @@ export const fjordEvents: EventRow[] = [
   },
   {
     slug: "folk-paa-tou",
+    coverAlt: "A fiddler and a guitarist playing in a former brewery hall",
     title: "Folk på Tou",
     category: "concert",
     genre: "Folk",

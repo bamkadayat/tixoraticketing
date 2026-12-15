@@ -66,7 +66,7 @@ Times are UTC ISO strings. Money is a `Money` object with an integer amount in m
 | `Money` | `{ amount, currency }`: `amount` is an integer in minor units (øre for NOK), e.g. `{ amount: 39500, currency: "NOK" }` (Q-006) |
 | `TicketTier` | `id, name, price: Money, quantity, sold, salesStart?, salesEnd?` |
 | `EventDate` | `id, startsAt, endsAt, remaining` (multi-day events have several) |
-| `Event` | `id, slug, title, description, category, genre?, highlights, coverImage, venue, dates, tiers, organizerId, status, ageLimit?, timeZone, currency` (`timeZone` = `"Europe/Oslo"`, `currency` = `"NOK"` for now) |
+| `Event` | `id, slug, title, description, category, genre?, highlights, coverImage, coverAlt (Q-030), venue, dates, tiers, organizerId, status, ageLimit?, timeZone, currency` (`timeZone` = `"Europe/Oslo"`, `currency` = `"NOK"` for now) |
 | `City` | `"Oslo" \| "Bergen" \| "Trondheim" \| "Stavanger" \| "Tromsø"` (Q-016) |
 | `Category` | `"concert" \| "club_night" \| "festival" \| "conference" \| "arts_culture" \| "food_drink"` (Q-023). `genre` is free text, e.g. "Jazz" |
 | `EventStatus` | `"draft" \| "scheduled" \| "on_sale" \| "paused" \| "sold_out" \| "ended"` |

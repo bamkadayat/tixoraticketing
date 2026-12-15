@@ -5,6 +5,7 @@ import { venues } from "./venues.ts";
 export const nordlysEvents: EventRow[] = [
   {
     slug: "nattlys-trio-winter-session",
+    coverAlt: "Piano, double bass and drums on a small stage in warm blue light",
     title: "Nattlys Trio – Winter Session",
     category: "concert",
     genre: "Jazz",
@@ -19,6 +20,7 @@ export const nordlysEvents: EventRow[] = [
   },
   {
     slug: "havsalt-lavvann-release-show",
+    coverAlt: "A four-piece indie band playing to a packed basement crowd",
     title: "Havsalt – Lavvann release show",
     category: "concert",
     genre: "Indie",
@@ -30,6 +32,7 @@ export const nordlysEvents: EventRow[] = [
   },
   {
     slug: "winter-light-festival",
+    coverAlt: "Northern lights over a snowy harbour, with a crowd in front of an outdoor stage",
     title: "Winter Light Festival",
     category: "festival",
     venue: venues.kulturhus,
@@ -44,6 +47,7 @@ export const nordlysEvents: EventRow[] = [
   },
   {
     slug: "spring-jazz-weekend",
+    coverAlt: "A saxophonist playing under a spotlight",
     title: "Spring Jazz Weekend",
     category: "festival",
     genre: "Jazz",
@@ -55,6 +59,7 @@ export const nordlysEvents: EventRow[] = [
   },
   {
     slug: "midsummer-rooftop",
+    coverAlt: "People dancing on a rooftop terrace at sunset over Oslo",
     title: "Midsummer Rooftop",
     category: "club_night",
     venue: venues.blaa,
@@ -65,6 +70,7 @@ export const nordlysEvents: EventRow[] = [
   },
   {
     slug: "northern-lights-choir",
+    coverAlt: "A choir in dark clothes singing in a concert hall",
     title: "Northern Lights Choir",
     category: "concert",
     genre: "Choir",
@@ -76,6 +82,7 @@ export const nordlysEvents: EventRow[] = [
   },
   {
     slug: "autumn-readings",
+    coverAlt: "An author reading from a book at a lectern",
     title: "Autumn Readings",
     category: "arts_culture",
     genre: "Literature",
