@@ -20,16 +20,21 @@ function errorForced(): boolean {
   return new URLSearchParams(window.location.search).get("mockError") === "1";
 }
 
-/* Waits like a network call, then fails if forced or returns the result of `make`. */
+/* Waits like a network call, then fails if forced or returns a copy of the result of `make`, so callers
+   never change the mock's data by accident. */
 export async function respond<T>(make: () => T): Promise<T> {
   const delay = MIN_DELAY_MS + Math.random() * (MAX_DELAY_MS - MIN_DELAY_MS);
   await new Promise((resolve) => setTimeout(resolve, delay));
   if (errorForced()) {
     throw new ApiRequestError({ code: "CONFLICT", message: "Forced error (mockError=1)" });
   }
-  return make();
+  return structuredClone(make());
 }
 
 export function notFound(what: string): ApiRequestError {
   return new ApiRequestError({ code: "NOT_FOUND", message: `${what} not found` });
+}
+
+export function failure(code: ApiError["code"], message: string): ApiRequestError {
+  return new ApiRequestError({ code, message });
 }

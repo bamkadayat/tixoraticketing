@@ -10,6 +10,14 @@ export const userSchema = z.object({
 });
 export type User = z.infer<typeof userSchema>;
 
+/* The buyer's details at checkout. Guests can buy; the order belongs to this email (Q-010). */
+export const attendeeSchema = z.object({
+  name: z.string().trim().min(1),
+  email: z.email(),
+  phone: z.string().trim().min(1).optional(),
+});
+export type Attendee = z.infer<typeof attendeeSchema>;
+
 export const orderLineSchema = z.object({
   tierId: z.string(),
   quantity: z.int().positive(),

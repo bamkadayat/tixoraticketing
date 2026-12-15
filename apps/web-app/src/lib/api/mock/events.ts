@@ -5,7 +5,7 @@ import { notFound, respond } from "./respond.ts";
 
 /* Explore shows only events people can buy or have just sold out. */
 const listed: EventStatus[] = ["on_sale", "sold_out"];
-const saved = new Set<string>();
+export const saved = new Set<string>();
 const osloDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo" });
 
 const cheapest = (e: Event) => Math.min(...e.tiers.map((t) => t.price.amount));

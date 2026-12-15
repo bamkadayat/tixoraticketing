@@ -1,4 +1,15 @@
-import type { Event, EventFilters, Page, PageQuery, User } from "@tixora/shared";
+import type {
+  Attendee,
+  Event,
+  EventFilters,
+  Hold,
+  Order,
+  OrderLine,
+  Page,
+  PageQuery,
+  Ticket,
+  User,
+} from "@tixora/shared";
 
 export type Session = { user: User };
 export type SignInMethod = "bankid" | "google";
@@ -18,4 +29,25 @@ export interface EventsApi {
   toggleSaved(eventId: string): Promise<{ saved: boolean }>;
 }
 
-export type TicketingApi = SessionApi & EventsApi;
+/* Q-001: the order starts as pending_payment; the buyer pays at checkoutUrl. */
+export type CreatedOrder = { order: Order; checkoutUrl: string };
+
+/* Write calls take an idempotency key: the same key returns the first result (Q-003). */
+export interface CheckoutApi {
+  createHold(eventId: string, dateId: string, lines: OrderLine[], idempotencyKey: string): Promise<Hold>;
+  getHold(id: string): Promise<Hold>;
+  releaseHold(id: string): Promise<void>;
+  createOrder(holdId: string, attendee: Attendee, idempotencyKey: string): Promise<CreatedOrder>;
+  getOrder(id: string): Promise<Order>;
+}
+
+export type TicketOrder = { order: Order; event: Event; tickets: Ticket[] };
+export type MyTicketsTab = "upcoming" | "past" | "saved";
+export type MyTickets =
+  { tab: "upcoming" | "past"; orders: TicketOrder[] } | { tab: "saved"; events: Event[] };
+
+export interface TicketsApi {
+  listMyTickets(tab: MyTicketsTab): Promise<MyTickets>;
+}
+
+export type TicketingApi = SessionApi & EventsApi & CheckoutApi & TicketsApi;
