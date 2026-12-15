@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { ListFilter } from "lucide-react";
-import type { EventFilters } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { FiltersForm } from "@/features/explore/filters-form";
 import { FiltersHeader } from "@/features/explore/filters-header";
+import type { ExploreQuery } from "@/features/explore/explore-url";
 
-type FiltersSheetProps = { filters: EventFilters };
+type FiltersSheetProps = { filters: ExploreQuery };
 
 /* Mobile: a Radix dialog (focus stays inside, Escape closes it, focus returns to the button). Changes
    are a draft until "Show results"; closing throws it away, as the form unmounts and restarts from the

@@ -1,29 +1,31 @@
-import type { EventFilters } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
 import { ExploreHeader } from "@/features/explore/explore-header";
-import { exploreHref } from "@/features/explore/explore-url";
+import type { ExploreQuery } from "@/features/explore/explore-url";
 import { FiltersForm } from "@/features/explore/filters-form";
 import { FiltersHeader } from "@/features/explore/filters-header";
 import { FiltersSheet } from "@/features/explore/filters-sheet";
 import { FiltersSidebar } from "@/features/explore/filters-sidebar";
 import { ResultsSection } from "@/features/explore/results-section";
 import { SearchSortForm } from "@/features/explore/search-sort-form";
+import { ViewSwitcher } from "@/features/explore/view-switcher";
 
-type ExplorePageProps = { filters: EventFilters };
+type ExplorePageProps = { filters: ExploreQuery };
 
-/* Mockup 02: heading, then a toolbar row, then the filters sidebar next to the results. The search form
-   is keyed on the URL so its fields follow back and forward navigation (the filter form resets itself).
-   Without JavaScript the mobile sheet
+/* Mockup 02: heading, then a toolbar row, then the filters sidebar next to the results. Below 1024px
+   the Filters button and the view switcher get their own row. Without JavaScript the mobile sheet
    can't open, so the filter form is shown above the results instead. */
 export function ExplorePage({ filters }: ExplorePageProps) {
   return (
     <div className="pb-16">
       <ExploreHeader />
-      <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-10 flex flex-col gap-3 lg:flex-row">
         <div className="flex-1">
-          <SearchSortForm key={exploreHref(filters)} filters={filters} />
+          <SearchSortForm filters={filters} />
         </div>
-        <FiltersSheet filters={filters} />
+        <div className="flex flex-wrap justify-between gap-3">
+          <FiltersSheet filters={filters} />
+          <ViewSwitcher filters={filters} />
+        </div>
       </div>
       <noscript>
         <div className="mt-10 lg:hidden">

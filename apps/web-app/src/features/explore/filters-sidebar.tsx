@@ -1,9 +1,9 @@
-import type { EventFilters } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
 import { FiltersForm } from "@/features/explore/filters-form";
 import { FiltersHeader } from "@/features/explore/filters-header";
+import type { ExploreQuery } from "@/features/explore/explore-url";
 
-type FiltersSidebarProps = { filters: EventFilters };
+type FiltersSidebarProps = { filters: ExploreQuery };
 
 /* Desktop: every change applies at once. Without JavaScript that can't happen, so an Apply button
    is shown instead. */
