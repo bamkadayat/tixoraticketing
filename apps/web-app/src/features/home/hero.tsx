@@ -9,11 +9,12 @@ import heroPhoto from "@/features/home/hero.jpg";
    overlay keeps every text at 4.5:1 or more, even over the brightest pixel of the photo (F1-AC6). */
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-primary">
+    <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-primary">
       <Image
         src={heroPhoto}
         alt=""
         fill
+        placeholder="blur"
         sizes="100vw"
         loading="eager"
         fetchPriority="high"
@@ -23,6 +24,7 @@ export function Hero() {
       <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-6 px-6 pt-32 pb-12 text-center sm:pt-36">
         <AccentHeading
           as="h1"
+          id="hero-heading"
           light="Find what's"
           accent="happening in Norway"
           onDark
