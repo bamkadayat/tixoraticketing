@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: mobile menu with a smooth slide for both navbars (#59)
 - 2026-12-15 – F0: QuantityStepper and StepList; Stepper split in the docs (#57)
 - 2026-12-15 – F0: QrCode placeholder pattern from the ticket code (#55)
 - 2026-12-15 – F0: TicketCard, Perforation, CoverImage with a fallback, `categoryLabel` (#53)
