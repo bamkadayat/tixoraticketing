@@ -16,7 +16,7 @@ Visitors understand Tixora in seconds and start searching or browsing right away
 ## Owns
 
 - `apps/web-app/src/features/home/**`
-- `apps/web-app/src/app/(attendee)/page.tsx`, `loading.tsx`, `error.tsx`
+- `apps/web-app/src/app/(home)/page.tsx`, `loading.tsx`, `error.tsx` (the `(home)` layout itself is F0's)
 
 ## Uses (from F0)
 
