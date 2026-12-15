@@ -10,7 +10,9 @@ within about 150 kr a month. Three apps need hosting: web, API and worker.
 
 ## Decision
 
-- **One Azure App Service plan, Linux B1**, running three apps as Docker containers (web, API, worker).
+- **One Azure App Service plan, Linux B1**, running three apps as Docker containers (web, API, worker), in
+  **Germany West Central** (Frankfurt, next to Neon; the trial subscription was refused in Norway East).
+- **Domains:** web at `billett.bamtechs.com`, API at `api.billett.bamtechs.com` (DNS at Cloudflare, "DNS only").
 - Images are built in GitHub Actions, tagged with the commit SHA and pushed to GitHub Container Registry.
 - GitHub logs in to Azure with **OpenID Connect**, so no long-lived Azure secrets are stored in GitHub.
 - Secrets live in **Azure Key Vault** and GitHub environment secrets, never in the repository.

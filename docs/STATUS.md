@@ -59,8 +59,10 @@ Status values: Not started · In progress · Done (release tag pushed).
 - [x] Next.js web app with a `/health` page that calls the API (#13)
 - [x] The API health check reaches the database: PostgreSQL 18 in Docker, Prisma in `packages/db` (#15)
 - [x] Docker images for web and API, built in CI (#17)
-- [ ] Neon database for the deployed app (ADR-005) – needs your Neon account, with the deploy
-- [ ] Azure App Service, Key Vault and the deploy workflow (ADR-006) – needs your Azure account
+- [x] Neon database for the deployed app (ADR-005); connection strings in Key Vault
+- [x] Azure resources: plan, two apps, Key Vault, deploy identity (Germany West Central)
+- [ ] Deploy workflow, first deploy to `*.azurewebsites.net` (#19)
+- [ ] Custom domains and HTTPS certificates (Cloudflare DNS)
 - [ ] Live on `billett.bamtechs.com`, tag `v0.1.0`
 
 ## Features

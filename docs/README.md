@@ -10,7 +10,7 @@ current and true. If the code and the docs disagree, fix one of them in the same
 | Folder | Answers | Files |
 | --- | --- | --- |
 | [product/](product/overview.md) | **What** are we building, and for whom? | [overview.md](product/overview.md) · [mockups/](product/mockups/) |
-| [engineering/](engineering/architecture.md) | **How** must the code look? | [architecture.md](engineering/architecture.md) · [rules.md](engineering/rules.md) |
+| [engineering/](engineering/architecture.md) | **How** must the code look? | [architecture.md](engineering/architecture.md) · [rules.md](engineering/rules.md) · [deploy.md](engineering/deploy.md) |
 | [features/](features/README.md) | **What** do we build next, and when is it done? | [README.md](features/README.md) (index) · one brief per feature |
 | [decisions/](decisions/README.md) | **Why** is it this way? What is still open? | [questions.md](decisions/questions.md) · ADRs |
 | [workflow/](workflow/how-we-work.md) | **How** do we work, and which agent does what? | [how-we-work.md](workflow/how-we-work.md) · [agents.md](workflow/agents.md) |
