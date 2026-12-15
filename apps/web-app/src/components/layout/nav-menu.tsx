@@ -60,9 +60,9 @@ export function NavMenu({ children, className }: NavMenuProps) {
           if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
         }}
         className={cn(
-          "absolute -inset-x-px top-full z-40 grid rounded-b-card border border-t-0 border-gray-200 bg-white px-4 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
+          "absolute inset-x-0 top-full z-40 grid rounded-b-card bg-white px-4 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
           open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
-          "sm:visible sm:static sm:z-auto sm:mt-0 sm:grid-rows-[1fr] sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:opacity-100",
+          "sm:visible sm:static sm:z-auto sm:mt-0 sm:grid-rows-[1fr] sm:rounded-none sm:bg-transparent sm:px-0 sm:opacity-100",
           className,
         )}
       >
