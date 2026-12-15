@@ -28,7 +28,7 @@ Commit after each numbered task.
    `@tixora/shared`, import alias `@/`), the `dev` and `build` scripts, `@next/bundle-analyzer` for a bundle
    report, and import-boundary lint rules. Check every new version per R-DEP.
 2. **Next.js app** on port 3004 with Tailwind and shadcn/ui.
-3. **Design tokens** in the Tailwind config, exactly as in [R-DESIGN](../engineering/rules.md#r-design--design-system)
+3. **Design tokens** with `@theme` in `globals.css` (Tailwind 4 has no config file), exactly as in [R-DESIGN](../engineering/rules.md#r-design--design-system)
    (colors, radius). Load Outfit and Inter with `next/font`. Turn off shadcn shadows. No gradients anywhere.
 4. **shadcn components:** button, input, label, select, textarea, checkbox, radio-group, dialog, sheet,
    tabs, table, skeleton, alert, progress, dropdown-menu, sonner, toggle-group.

@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "knip": "knip"
+    "knip": "knip",
+    "design:check": "! grep -rniE 'gradient|shadow|bg-(linear|radial|conic)' apps/web-app/src --include='*.ts' --include='*.tsx'"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
