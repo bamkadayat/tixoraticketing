@@ -15,7 +15,9 @@ export function AttendeeNav() {
         <NavMenu className="sm:flex-1">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center">
             <div className="flex flex-col gap-1 sm:mx-auto sm:flex-row">
-              <NavLink href="/events">Explore</NavLink>
+              <NavLink href="/events" notWhen="view=calendar">
+                Explore
+              </NavLink>
               <NavLink href="/events?view=calendar">Calendar</NavLink>
               <NavLink href="/tickets">My tickets</NavLink>
             </div>
