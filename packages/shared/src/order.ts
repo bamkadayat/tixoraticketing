@@ -1,0 +1,54 @@
+import { z } from "zod";
+import { isoDateTime, moneySchema, roleSchema } from "./common.ts";
+
+export const userSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  email: z.email(),
+  role: roleSchema,
+  loginMethods: z.array(z.enum(["bankid", "google", "email"])),
+});
+export type User = z.infer<typeof userSchema>;
+
+export const orderLineSchema = z.object({
+  tierId: z.string(),
+  quantity: z.int().positive(),
+});
+export type OrderLine = z.infer<typeof orderLineSchema>;
+
+/* Tickets reserved for one buyer for 30 minutes; the fee comes from the API (Q-007, Q-022). */
+export const holdSchema = z.object({
+  id: z.string(),
+  eventId: z.string(),
+  dateId: z.string(),
+  lines: z.array(orderLineSchema).min(1),
+  fee: moneySchema,
+  expiresAt: isoDateTime,
+});
+export type Hold = z.infer<typeof holdSchema>;
+
+export const orderStatusSchema = z.enum(["pending_payment", "paid", "confirmed", "failed", "expired"]);
+export type OrderStatus = z.infer<typeof orderStatusSchema>;
+
+export const orderSchema = z.object({
+  id: z.string(),
+  eventId: z.string(),
+  dateId: z.string(),
+  lines: z.array(orderLineSchema).min(1),
+  total: moneySchema,
+  fee: moneySchema,
+  status: orderStatusSchema,
+  createdAt: isoDateTime,
+});
+export type Order = z.infer<typeof orderSchema>;
+
+export const ticketSchema = z.object({
+  id: z.string(),
+  orderId: z.string(),
+  code: z.string(),
+  tierName: z.string(),
+  holderName: z.string(),
+  status: z.enum(["valid", "used"]),
+  usedAt: isoDateTime.optional(),
+});
+export type Ticket = z.infer<typeof ticketSchema>;
