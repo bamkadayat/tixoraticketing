@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: import-boundary lint rules (features, shared code, mock), proven with illegal and legal samples (#74)
 - 2026-12-15 – F0: bundle report with the built-in `next analyze` (`pnpm analyze`, port 3005), no dependency (#72)
 - 2026-12-15 – F0: component tests (`*.test.tsx`) run in jsdom with React Testing Library and user-event (#70)
 - 2026-12-15 – Q-035: BankID dropped; Google or email link for every role; owner by allowlist; owner-granted Verified organizer (#68)
