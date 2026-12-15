@@ -100,6 +100,8 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – Live on Azure: `billett.bamtechs.com/health` reaches the API and Neon (#19)
+- 2026-12-15 – F0: Tailwind 4, design tokens and fonts (#22)
 - 2026-12-14 – Docker images for web (215 MB) and API (351 MB), non-root, built on every PR (#17)
 - 2026-12-14 – Local PostgreSQL 18 in Docker and Prisma; `/api/v1/health` and `/health` report the database (#15); comments are `/* … */` (R-CODE-15)
 - 2026-12-14 – Web app with a `/health` page that calls the API (#13); CI also runs `pnpm build`

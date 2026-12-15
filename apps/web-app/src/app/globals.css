@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* R-DESIGN: only the design tokens exist. Tailwind's own colors, radii and shadows are removed. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+
+  --color-primary: #05203b;
+  --color-leaf: #0a2a3e;
+  --color-blue: #2192b4;
+  --color-blue-dark: #1a7896;
+  --color-sky: #86c3e0;
+  --color-mist: #b9dcec;
+  --color-mist-light: #e6f3f9;
+  --color-amber: #fbb03b;
+  --color-action: #f77f27;
+  --color-white: #ffffff;
+  --color-gray-50: #f5f7fa;
+  --color-gray-200: #e1e6ec;
+  --color-muted: #4f5b66;
+  --color-success: #166534;
+  --color-warning: #92400e;
+  --color-danger: #b91c1c;
+  --color-success-soft: #dcfce7;
+  --color-warning-soft: #fef3c7;
+  --color-danger-soft: #fee2e2;
+
+  /* 12px for controls, 18–24px for cards and dialogs. */
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-dialog: 24px;
+}
+
+/* Fonts come from next/font in the root layout. */
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-outfit);
+}

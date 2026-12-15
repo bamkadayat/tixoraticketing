@@ -13,7 +13,7 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 | `blue` | `#2192B4` | Large text, icons, chart fills |
 | `blue-dark` | `#1A7896` | Links, secondary buttons (white text), active states, accent words on white |
 | `sky` | `#86C3E0` | Tags, chips, chart fills, light text on dark |
-| `mist` | `#B9DCEC` / `#E6F3F9` | Light text on dark, soft badges |
+| `mist` / `mist-light` | `#B9DCEC` / `#E6F3F9` | Light text on dark, soft badges |
 | `amber` | `#FBB03B` | Category tags, highlights, accent words on dark, chart fills |
 | `action` | `#F77F27` | Primary actions (Get tickets, Continue, Pay), always with `primary` text |
 | `white` | `#FFFFFF` | Page and card backgrounds |
@@ -22,9 +22,11 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 | `success-soft` / `warning-soft` / `danger-soft` | `#DCFCE7` / `#FEF3C7` / `#FEE2E2` | Backgrounds of status badges and result cards, always with the matching status color as text (Q-025) |
 
 1. Never invent colors in a feature. Use the tokens.
-2. Fonts: **Outfit** for headings (mix light and bold in big headlines), **Inter** for body and UI.
+2. Fonts: **Outfit** for headings (`font-heading`; mix light and bold in big headlines), **Inter** for body and UI (`font-sans`).
 3. White backgrounds everywhere. Big headlines put one accent word in `blue-dark` (on white) or `amber` (on dark).
-4. Radius: 12px for controls, 18–24px for cards and dialogs.
+4. Radius: 12px for controls (`rounded-control`), 18px for cards (`rounded-card`), 24px for dialogs (`rounded-dialog`).
+   Tokens live in `apps/web-app/src/app/globals.css` (`@theme`); Tailwind's default colors, radii and shadows are
+   removed, and `pnpm design:check` fails on any gradient or shadow class.
 5. Navigation is a floating white pill bar.
 6. Ticket-style card: dark `primary` card, photo on top, category tag, date box, title, venue, and a
    perforated bottom edge (a row of punched circles made from plain elements, not gradients).
