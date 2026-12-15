@@ -100,6 +100,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-15 – F0: required cover alt text on events; cover upload limits decided (Q-030, Q-031) (#34)
 - 2026-12-15 – F0: mock API core, 12 event fixtures, session and events methods (#32)
 - 2026-12-15 – F0: shared types and Zod schemas in `@tixora/shared` (#30)
 - 2026-12-15 – F0: the remaining 16 shadcn components on the design tokens; `gray-400` for form-field borders (#28)

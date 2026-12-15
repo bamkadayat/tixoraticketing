@@ -51,6 +51,8 @@ export const eventSchema = z.object({
   genre: z.string().optional(),
   highlights: z.array(z.string()),
   coverImage: z.string(),
+  /* Required alt text for the one cover image (Q-030). */
+  coverAlt: z.string().trim().min(1),
   venue: venueSchema,
   dates: z.array(eventDateSchema).min(1),
   tiers: z.array(ticketTierSchema).min(1),
