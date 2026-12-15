@@ -1,23 +1,34 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { SearchIcon } from "lucide-react";
-import type { EventFilters } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { filterEntries } from "@/features/explore/explore-url";
+import { exploreHref, filterEntries, type ExploreQuery } from "@/features/explore/explore-url";
 import { SortSelect } from "@/features/explore/sort-select";
 import { useExploreSubmit } from "@/features/explore/use-explore-submit";
 
-type SearchSortFormProps = { filters: EventFilters };
+type SearchSortFormProps = { filters: ExploreQuery };
 
 /* A real GET form, so search and sort work without JavaScript. The other filters ride along as hidden
    fields, so a new search keeps them. With JavaScript the URL leaves out empty values. */
 export function SearchSortForm({ filters }: SearchSortFormProps) {
   const handleSubmit = useExploreSubmit("push");
+  const form = useRef<HTMLFormElement>(null);
   const { q, sort, ...rest } = filters;
+  const url = exploreHref(filters);
+  /* Back, forward and links change the URL from outside the form. reset() shows the new search
+     text; React never moves a select's default, so the sort is set here. Remounting instead would
+     lose focus after every search and sort. */
+  useEffect(() => {
+    form.current?.reset();
+    const select = form.current?.elements.namedItem("sort");
+    if (select instanceof HTMLSelectElement) select.value = sort;
+  }, [url, sort]);
 
   return (
     <form
+      ref={form}
       action="/events"
       method="get"
       role="search"
