@@ -1,14 +1,15 @@
 import { CoverImage } from "@/components/common/cover-image";
 import type { TicketOrder } from "@/lib/api";
 import { StubChips } from "@/features/my-tickets/stub-chips";
+import { StubActions } from "@/features/my-tickets/stub-actions";
 import { StubSide } from "@/features/my-tickets/stub-side";
 import { UsageBadge } from "@/features/my-tickets/usage-badge";
 
 type OrderStubProps = { ticketOrder: TicketOrder; past: boolean };
 
 /* One order as a ticket stub (mockup 08): photo, title, date chips and venue, then the order side
-   behind a dashed tear line. Stacks on phones. Calendar, directions, share (#179) and View tickets
-   (#180) come with their slices. */
+   behind a dashed tear line. Stacks on phones. Upcoming orders get calendar, directions and share;
+   past ones their usage badge. View tickets (#180) comes with its slice. */
 export function OrderStub({ ticketOrder: { order, event, tickets }, past }: OrderStubProps) {
   const date = event.dates.find((d) => d.id === order.dateId) ?? event.dates[0];
   return (
@@ -26,7 +27,11 @@ export function OrderStub({ ticketOrder: { order, event, tickets }, past }: Orde
         <p className="text-muted">
           {event.venue.name}, {event.venue.city}
         </p>
-        {past ? <UsageBadge tickets={tickets} /> : null}
+        {past ? (
+          <UsageBadge tickets={tickets} />
+        ) : (
+          <StubActions orderId={order.id} event={event} date={date} />
+        )}
       </div>
       <StubSide orderId={order.id} tickets={tickets} />
     </article>
