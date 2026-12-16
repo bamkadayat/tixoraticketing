@@ -5,8 +5,8 @@
 | **Agent** | web-agent (slice issues labelled `area:web`) |
 | **Branch** | `feat/F4-<issue>-<slug>`, one per slice |
 | **Route** | `/events/[slug]/checkout` |
-| **Mockup** | [05](../product/mockups/attendee/05-checkout-tickets.png) step 1, [06](../product/mockups/attendee/06-checkout-review-pay.png) step 2 (ignore its "Step 3 of 3"), [07](../product/mockups/attendee/07-purchase-confirmed.png) confirmation. Content reference only: the overlay framing is replaced by Q-042 |
-| **Mockup questions** | Q-021, Q-022, Q-025, Q-026 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
+| **Mockup** | [05](../product/mockups/attendee/05-checkout-tickets.png) step 1, [06b](../product/mockups/attendee/06b-review-pay-desktop.png) and [06c](../product/mockups/attendee/06c-review-pay-mobile.png) step 2 (Q-043; they replace [06](../product/mockups/attendee/06-checkout-review-pay.png)), [07](../product/mockups/attendee/07-purchase-confirmed.png) confirmation. Content reference only: the overlay framing is replaced by Q-042 |
+| **Mockup questions** | Q-021, Q-022, Q-043, Q-025, Q-026 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | attendee (guests: see Q-010) |
 | **Depends on** | F0 |
 
@@ -26,8 +26,8 @@ Booking takes two focused steps and under two minutes, and never loses or double
 
 ## What to build
 
-Checkout is a normal page with a slim header: the logo, "Back to event", and "Step N of 2" with a progress bar
-(Q-021, Q-042). No site navbar or footer. Each step has a centred heading.
+Checkout is a normal page with a slim header: the logo and "Back to event" (Q-042). No site navbar or footer.
+Steps 1 and 2 show an in-page stepper of three steps and a left-aligned heading (Q-043).
 
 1. **Tickets:** choose an evening (for multi-day events), add tickets from several tiers with
    steppers, a live cart with the fee and total from the API (Q-022), and "Continue with N tickets".

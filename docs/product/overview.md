@@ -39,7 +39,7 @@ Do not add pages without asking. Mockups are in [mockups/](mockups/), one folder
 | `/` | Home | F1 | [01](mockups/attendee/01-home.png) | everyone |
 | `/events` | Explore: grid, list, calendar (`?view=calendar`) | F2 | [02](mockups/attendee/02-explore.png), [03](mockups/attendee/03-calendar.png) | everyone |
 | `/events/[slug]` | Event details | F3 | [04](mockups/attendee/04-event-details.png) | everyone |
-| `/events/[slug]/checkout` | Checkout: 2 steps + confirmation (Q-021) | F4 | [05](mockups/attendee/05-checkout-tickets.png), [06](mockups/attendee/06-checkout-review-pay.png), [07](mockups/attendee/07-purchase-confirmed.png) | attendee |
+| `/events/[slug]/checkout` | Checkout: 2 steps + confirmation (Q-021, Q-043) | F4 | [05](mockups/attendee/05-checkout-tickets.png), [06b](mockups/attendee/06b-review-pay-desktop.png), [06c](mockups/attendee/06c-review-pay-mobile.png), [07](mockups/attendee/07-purchase-confirmed.png) | attendee |
 | `/tickets` | My tickets | F5 | [08](mockups/attendee/08-my-tickets.png) | attendee |
 | `/organizer` | My events dashboard | F6 | [09](mockups/organizer/09-dashboard.png) | organizer |
 | `/organizer/events/new`, `/organizer/events/[slug]/edit` | Create or edit event | F7 | [10](mockups/organizer/10-create-event-step-1.png) | organizer |
