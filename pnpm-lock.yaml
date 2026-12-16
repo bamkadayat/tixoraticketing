@@ -237,6 +237,9 @@ importers:
       cn:
         specifier: 0.5.2
         version: 0.5.2
+      lean-qr:
+        specifier: 2.7.4
+        version: 2.7.4
       lucide-react:
         specifier: 1.91.0
         version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
@@ -3319,6 +3322,10 @@ packages:
   knip@6.55.0:
     resolution: {integrity: sha512-in9W70/o85y4Ogy060DARmwvzVkvqfurrVX0yOyOFyMV2qlqVXIAt9GumiG5pIH1WfK5ZjUZllLNQ253N5HxXQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+
+  lean-qr@2.7.4:
+    resolution: {integrity: sha512-tlMPFfqhAAZN7+j/djRSvl/2+AYT2+7RRuyq8bvcbV8gMiENiscquQ9WTfCSyeEdxsVaEB+tU7e9nFZC63BFnQ==}
     hasBin: true
 
   levn@0.4.1:
@@ -7411,6 +7418,8 @@ snapshots:
       yaml: 2.9.1
     transitivePeerDependencies:
       - '@clack/prompts'
+
+  lean-qr@2.7.4: {}
 
   levn@0.4.1:
     dependencies:

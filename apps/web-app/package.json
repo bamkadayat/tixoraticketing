@@ -13,6 +13,7 @@
     "@tixora/shared": "workspace:*",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
+    "lean-qr": "2.7.4",
     "lucide-react": "1.91.0",
     "next": "16.5.1",
     "radix-ui": "1.8.4",
