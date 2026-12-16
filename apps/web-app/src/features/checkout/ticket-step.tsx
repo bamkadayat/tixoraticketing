@@ -3,8 +3,11 @@
 import { useState } from "react";
 import { MAX_TICKETS_PER_ORDER, type Event, type OrderLine } from "@tixora/shared";
 import { CartPanel } from "@/features/checkout/cart-panel";
+import { ContinueButton } from "@/features/checkout/continue-button";
 import { EveningPicker } from "@/features/checkout/evening-picker";
+import { NotOnSale } from "@/features/checkout/not-on-sale";
 import { TierRow } from "@/features/checkout/tier-row";
+import { useHold } from "@/features/checkout/use-hold";
 import { useQuote } from "@/features/checkout/use-quote";
 import { unavailableReason } from "@/lib/format";
 
@@ -26,10 +29,12 @@ export function TicketStep({ event }: { event: Event }) {
   );
   const [counts, setCounts] = useState<Counts>({});
   const { quote, request } = useQuote(event.id);
+  const lines = toLines(counts);
+  const hold = useHold({ eventId: event.id, slug: event.slug, dateId, lines });
   const date = event.dates.find((d) => d.id === dateId);
   const reason = unavailableReason(event);
   if (date === undefined || reason !== null) {
-    return <p className="mt-8 font-semibold">{reason ?? "Sold out"}</p>;
+    return <NotOnSale reason={reason ?? "Sold out"} eventHref={`/events/${event.slug}`} />;
   }
 
   const count = sum(counts);
@@ -75,13 +80,15 @@ export function TicketStep({ event }: { event: Event }) {
         tiers={event.tiers}
         date={date}
         timeZone={event.timeZone}
-        lines={toLines(counts)}
+        lines={lines}
         count={count}
         quote={quote}
         onRetry={() => {
-          request(dateId, toLines(counts));
+          request(dateId, lines);
         }}
-      />
+      >
+        <ContinueButton count={count} {...hold} />
+      </CartPanel>
     </div>
   );
 }

@@ -1,7 +1,6 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { ShoppingCart } from "lucide-react";
 import type { EventDate, OrderLine, TicketTier } from "@tixora/shared";
-import { Button } from "@/components/ui/button";
 import { AccentBar } from "@/features/checkout/accent-bar";
 import { QuoteRows } from "@/features/checkout/quote-rows";
 import type { QuoteState } from "@/features/checkout/use-quote";
@@ -15,17 +14,17 @@ type CartPanelProps = {
   count: number;
   quote: QuoteState;
   onRetry: () => void;
+  children: ReactNode;
 };
 
 const tickets = (n: number) => `${String(n)} ${n === 1 ? "ticket" : "tickets"}`;
 
-/* The live cart (mockup 05). Continue stays aria-disabled until holds arrive (#157): it keeps focus and
-   has no handler. At 0 tickets the visible hint says why. */
-export function CartPanel({ tiers, date, timeZone, lines, count, quote, onRetry }: CartPanelProps) {
-  const hintId = useId();
+/* The live cart (mockup 05), with Continue as its children. */
+export function CartPanel({ tiers, date, timeZone, lines, count, quote, onRetry, children }: CartPanelProps) {
+  const headingId = useId();
   return (
-    <section aria-labelledby={`${hintId}-cart`} className="flex flex-col gap-4 rounded-card bg-gray-50 p-6">
-      <h2 id={`${hintId}-cart`} className="flex items-center gap-2 font-heading text-xl font-bold">
+    <section aria-labelledby={headingId} className="flex flex-col gap-4 rounded-card bg-gray-50 p-6">
+      <h2 id={headingId} className="flex items-center gap-2 font-heading text-xl font-bold">
         <ShoppingCart className="size-5 text-action" aria-hidden="true" />
         Your cart ({tickets(count)})
       </h2>
@@ -54,20 +53,7 @@ export function CartPanel({ tiers, date, timeZone, lines, count, quote, onRetry 
         </>
       )}
       <QuoteRows quote={quote} onRetry={onRetry} />
-      <div className="mt-auto flex flex-col gap-2 pt-4">
-        <Button
-          aria-disabled="true"
-          aria-describedby={count === 0 ? hintId : undefined}
-          className="h-12 w-full cursor-not-allowed bg-gray-200 font-heading text-lg font-bold text-muted hover:bg-gray-200"
-        >
-          {count === 0 ? "Continue" : `Continue with ${tickets(count)}`}
-        </Button>
-        {count === 0 ? (
-          <p id={hintId} className="text-center text-sm font-semibold">
-            Choose at least one ticket
-          </p>
-        ) : null}
-      </div>
+      {children}
     </section>
   );
 }
