@@ -15,12 +15,7 @@ export function QuoteRows({ quote, onRetry }: QuoteRowsProps) {
         <p role="alert" className="font-semibold text-danger">
           We could not work out the total.
         </p>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={onRetry}
-          className="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-dark focus-visible:outline-solid"
-        >
+        <Button variant="outline" size="lg" onClick={onRetry}>
           Try again
         </Button>
       </div>

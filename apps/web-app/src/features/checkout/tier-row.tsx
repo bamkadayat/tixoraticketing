@@ -13,16 +13,12 @@ type TierRowProps = {
   onChange: (value: number) => void;
 };
 
-/* One tier with its price, what is left and a stepper. A sold-out tier is disabled and says so. The
-   stepper's buttons show no focus in Chrome, so this row adds the outline until the shared fix lands. */
-const focus =
-  "[&_button:focus-visible]:outline-3 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-blue-dark [&_button:focus-visible]:outline-solid";
-
+/* One tier with its price, what is left and a stepper. A sold-out tier is disabled and says so. */
 export function TierRow({ tier, index, left, value, max, onChange }: TierRowProps) {
   const soldOut = left <= 0;
   return (
     <li
-      className={`${focus} flex items-center gap-3 rounded-card border px-4 py-4 ${value > 0 ? "border-action" : "border-gray-200"} ${soldOut ? "bg-gray-50" : ""}`}
+      className={`flex items-center gap-3 rounded-card border px-4 py-4 ${value > 0 ? "border-action" : "border-gray-200"} ${soldOut ? "bg-gray-50" : ""}`}
     >
       <AccentBar index={index} />
       <div className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-4">
