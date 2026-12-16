@@ -47,12 +47,12 @@ export function HeroVideo() {
         <button
           type="button"
           onClick={toggle}
-          className="absolute right-6 bottom-6 inline-flex size-11 items-center justify-center rounded-control border border-amber bg-primary text-white outline-none hover:bg-amber hover:text-primary focus-visible:ring-3 focus-visible:ring-amber"
+          className="absolute right-6 bottom-6 inline-flex size-11 items-center justify-center rounded-full text-mist-light outline-none hover:text-white focus-visible:ring-3 focus-visible:ring-amber"
         >
           {playing ? (
-            <Pause aria-hidden="true" className="size-5" />
+            <Pause aria-hidden="true" className="size-4" />
           ) : (
-            <Play aria-hidden="true" className="size-5" />
+            <Play aria-hidden="true" className="size-4" />
           )}
           <span className="sr-only">{playing ? "Pause background video" : "Play background video"}</span>
         </button>
