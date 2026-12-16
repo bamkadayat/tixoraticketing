@@ -6,8 +6,8 @@ Last updated: 2026-12-16
 
 ## Now
 
-**Milestone: M3 – Purchase journey UI.** Every M3 feature (F1–F5) is merged and its GitHub milestone is closed.
-**Next step:** tag `v0.3.0` to mark M3 done, then plan M4 – Real purchase path. Unscheduled: F2 week/day views (#113).
+**M3 – Purchase journey UI is done** (tag `v0.3.0`): F1–F5 run against the mock at `billett.bamtechs.com`.
+**Next step:** plan M4 – Real purchase path.
 
 ## Milestones
 
@@ -16,7 +16,7 @@ Last updated: 2026-12-16
 | **M0 – Foundations** | Contract decisions, ADRs, briefs aligned with mockups | – | **In progress** |
 | M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | Done |
 | M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | Done |
-| **M3 – Purchase journey UI** | F1–F5 against the mock | `v0.3.0` | **In progress** |
+| M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` | Done |
 | M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | Not started |
 | M5 – Authentication | F10 + backend: email links, then Google | `v0.5.0` | Not started |
 | M6 – Organizer and owner | F6–F9 on the real API, live updates (SSE) | `v0.6.0` | Not started |
@@ -91,7 +91,6 @@ Q-029 (states without a mockup) applies to every feature.
 | What | IDs | Needed before |
 | --- | --- | --- |
 | Event link field in the editor, mockup extras, missing states | Q-027, Q-028, Q-029 | M6 |
-| Filters | Q-005, Q-013 | F2 week/day views (#113) |
 
 Details and the "default for now" for each: [decisions/questions.md](decisions/questions.md).
 
@@ -99,7 +98,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
-- 2026-12-16 – M3: all F1–F5 issues closed; GitHub milestone closed, tag `v0.3.0` not pushed yet
+- 2026-12-16 – M3 done: tag `v0.3.0`. F2 week/day views and category colours (#113) closed as not planned: the month view is enough
 - 2026-12-16 – F5 – My tickets done (#176): tabs, order stubs, empty states (#177), real QR codes with lean-qr (#178), Add to calendar `.ics`, directions, share (#179), ticket pass dialog (#180); mock seeds saved events and sorts by date (#190)
 - 2026-12-16 – F4: Review and pay redesign from mockups 06b/06c with a three-step stepper (Q-043): desktop (#183), mobile with a sticky Pay bar (#184)
 - 2026-12-16 – F4 – Checkout done (#149): checkout as a page (Q-042), tickets and live cart (#151, #166), hold on Continue (#157), details and Pay (#152), countdown and release (#170), waiting and confirmation (#153); `quoteCart` in the mock (#155)
