@@ -28,7 +28,9 @@ const released = (error: ApiError["code"] | null) => error === "HOLD_EXPIRED" ||
 /* The end of step 2's summary card (mockup 06b): the terms, then "Pay NOK …", which submits the details
    form. Pay is aria-disabled, not disabled, until the terms are accepted (F4-AC6), while pending
    (F4-AC3) and once the hold ran out (F4-AC4), so it keeps focus. The reason and errors show above it;
-   a hold that is gone links back to step 1. */
+   a hold that is gone links back to step 1. Below lg (mockup 06c) Pay and the total sit in a bar fixed
+   to the bottom of the screen; the terms, reason and errors stay in the page above it, and the bottom
+   padding keeps the last line clear of the bar. */
 export function PayFooter({
   form,
   total,
@@ -43,7 +45,12 @@ export function PayFooter({
   const reasonId = useId();
   const off = !terms || pending || locked;
   return (
-    <div className={cn("flex flex-col gap-3 rounded-card border border-gray-200 p-6", rest.className)}>
+    <div
+      className={cn(
+        "flex flex-col gap-3 max-lg:pb-24 lg:rounded-card lg:border lg:border-gray-200 lg:p-6",
+        rest.className,
+      )}
+    >
       <div className="flex items-start gap-3">
         <Checkbox
           id={termsId}
@@ -76,16 +83,22 @@ export function PayFooter({
           )}
         </p>
       )}
-      <Button
-        type="submit"
-        form={form}
-        aria-disabled={off}
-        aria-describedby={terms ? undefined : reasonId}
-        className={`h-12 w-full font-heading text-lg font-bold ${off ? "cursor-not-allowed bg-gray-200 text-muted hover:bg-gray-200" : ""}`}
-      >
-        {pending ? "Paying…" : `Pay ${formatMoney(total)}`}
-        {pending ? null : <ArrowRight className="size-5" aria-hidden="true" />}
-      </Button>
+      <div className="z-10 flex items-center gap-4 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:border-t max-lg:border-gray-200 max-lg:bg-white max-lg:px-4 max-lg:py-3">
+        <p className="flex shrink-0 flex-col lg:hidden">
+          <span className="text-sm text-muted">Total</span>
+          <span className="font-heading text-xl font-bold text-blue-dark">{formatMoney(total)}</span>
+        </p>
+        <Button
+          type="submit"
+          form={form}
+          aria-disabled={off}
+          aria-describedby={terms ? undefined : reasonId}
+          className={`h-12 w-full min-w-0 flex-1 font-heading text-lg font-bold ${off ? "cursor-not-allowed bg-gray-200 text-muted hover:bg-gray-200" : ""}`}
+        >
+          {pending ? "Paying…" : `Pay ${formatMoney(total)}`}
+          {pending ? null : <ArrowRight className="size-5" aria-hidden="true" />}
+        </Button>
+      </div>
       <p className="text-center text-sm text-muted">
         Your tickets show on the next page right after payment.
       </p>
