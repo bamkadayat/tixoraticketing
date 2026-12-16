@@ -94,7 +94,7 @@ Times are UTC ISO strings. Money is a `Money` object with an integer amount in m
 | Area | Methods | Used by |
 | --- | --- | --- |
 | Session | `signIn(method)`, `requestMagicLink(email)`, `signOut()`, `getSession()` | F10, F4 |
-| Events | `listEvents(filters)`, `getEvent(idOrSlug)`, `toggleSaved(eventId)` | F1, F2, F3, F5 |
+| Events | `listEvents(filters)`, `getEvent(idOrSlug)`, `getOrganizer(id)` (Q-040), `toggleSaved(eventId)` | F1, F2, F3, F5 |
 | Checkout | `createHold(eventId, dateId, lines)`, `getHold(id)`, `releaseHold(id)`, `createOrder(holdId, attendee)`, `getOrder(id)` | F4 |
 | Tickets | `listMyTickets(tab)` | F5 |
 | Organizer | `getOrganizerStats()`, `listOrganizerEvents()`, `getEventDraft(id)`, `saveEventDraft(draftId, step, data)`, `publishEvent(id, when)` (Q-033) | F6, F7, F8 |

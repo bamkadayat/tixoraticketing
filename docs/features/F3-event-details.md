@@ -21,7 +21,7 @@ Attendees get everything they need to decide, and start booking with one clear b
 
 ## Uses (from F0)
 
-- API: `getEvent`, `toggleSaved`
+- API: `getEvent`, `getOrganizer` (Q-040), `toggleSaved`
 - Components: `StatusTag`, `AccentHeading`, `EmptyState`, `ErrorState`, `VerifiedBadge` (see Q-014)
 
 ## What to build
