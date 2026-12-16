@@ -11,6 +11,7 @@ import type {
   Hold,
   Order,
   OrderLine,
+  Organizer,
   OrganizerStats,
   Page,
   PageQuery,
@@ -37,6 +38,8 @@ export interface SessionApi {
 export interface EventsApi {
   listEvents(query: EventQuery): Promise<Page<Event>>;
   getEvent(idOrSlug: string): Promise<Event>;
+  /* Public: the event page shows the organizer's name and Verified badge (Q-040). */
+  getOrganizer(id: string): Promise<Organizer>;
   toggleSaved(eventId: string): Promise<{ saved: boolean }>;
 }
 

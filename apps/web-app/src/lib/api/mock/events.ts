@@ -1,6 +1,7 @@
 import type { Event, EventStatus } from "@tixora/shared";
 import type { EventQuery, EventsApi } from "../types.ts";
 import { events } from "./fixtures/events.ts";
+import { organizers } from "./fixtures/organizers.ts";
 import { notFound, respond } from "./respond.ts";
 
 /* Explore shows only events people can buy or have just sold out. */
@@ -50,6 +51,12 @@ export const eventsApi: EventsApi = {
     respond(() => {
       const found = events.find((e) => e.id === idOrSlug || e.slug === idOrSlug);
       if (found === undefined) throw notFound("Event");
+      return found;
+    }),
+  getOrganizer: (id) =>
+    respond(() => {
+      const found = organizers.find((o) => o.id === id);
+      if (found === undefined) throw notFound("Organizer");
       return found;
     }),
   toggleSaved: (eventId) =>
