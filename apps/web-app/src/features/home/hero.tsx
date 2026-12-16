@@ -2,7 +2,6 @@ import Image from "next/image";
 import { AccentHeading } from "@/components/common/accent-heading";
 import { HeroVideo } from "@/features/home/hero-video";
 import { QuickSearch } from "@/features/home/quick-search";
-import { ScrollHint } from "@/features/home/scroll-hint";
 import { SearchForm } from "@/features/home/search-form";
 import heroPhoto from "@/features/home/hero.jpg";
 
@@ -24,7 +23,7 @@ export function Hero() {
         className="-z-20 object-cover"
       />
       <div className="absolute inset-0 -z-10 bg-primary/85" />
-      <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-6 px-6 pt-32 pb-12 text-center sm:pt-36">
+      <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-6 px-6 pt-32 pb-24 text-center sm:pt-36 md:pb-12">
         <AccentHeading
           as="h1"
           id="hero-heading"
@@ -39,9 +38,6 @@ export function Hero() {
         </p>
         <SearchForm />
         <QuickSearch />
-        <div className="pt-6">
-          <ScrollHint />
-        </div>
       </div>
       <HeroVideo />
     </section>

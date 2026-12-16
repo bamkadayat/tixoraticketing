@@ -23,7 +23,7 @@ export function HowItWorks() {
           accent="Experience."
           className="text-3xl md:text-4xl"
         />
-        <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid gap-6 md:grid-cols-3">
           {steps.map((step, i) => (
             <li key={step.title} className="rounded-card border border-gray-200 bg-white p-6">
               <span aria-hidden="true" className="font-heading text-4xl font-bold text-blue-dark">
