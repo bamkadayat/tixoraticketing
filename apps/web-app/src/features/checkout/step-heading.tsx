@@ -3,14 +3,16 @@
 import { useEffect, useRef } from "react";
 import { CircleCheck } from "lucide-react";
 import { AccentHeading } from "@/components/common/accent-heading";
+import { cn } from "@/lib/utils";
 
-type StepHeadingProps = { title: string; confirmed?: boolean };
+type StepHeadingProps = { title: string; confirmed?: boolean; centred?: boolean };
 
-/* The centred h1 of each step (Q-042), its last word as the accent. When the title changes (a new step,
-   or the order settling on the confirmation) focus moves to it, so screen readers hear it; on first load
-   focus stays at the top of the page. AccentHeading takes no ref or tabIndex, so both are set on the h1
+/* The h1 of each step (Q-042), its last word as the accent: left on steps 1 and 2 (mockup 06b), centred
+   on the confirmation. When the title changes (a new step, or the order settling on the confirmation)
+   focus moves to it, so screen readers hear it; on first load focus stays at the top of the page. So
+   the page keeps it in one place for every step. AccentHeading takes no ref or tabIndex, so both are set on the h1
    it renders. A confirmed order gets the check mark above it (mockup 07). */
-export function StepHeading({ title, confirmed = false }: StepHeadingProps) {
+export function StepHeading({ title, confirmed = false, centred = false }: StepHeadingProps) {
   const box = useRef<HTMLDivElement>(null);
   const shown = useRef(title);
   useEffect(() => {
@@ -24,13 +26,13 @@ export function StepHeading({ title, confirmed = false }: StepHeadingProps) {
 
   const words = title.split(" ");
   return (
-    <div ref={box} className="flex flex-col items-center gap-4">
+    <div ref={box} className={cn("flex flex-col gap-4", centred && "items-center")}>
       {confirmed ? <CircleCheck className="size-16 text-blue-dark" aria-hidden="true" /> : null}
       <AccentHeading
         as="h1"
         light={words.slice(0, -1).join(" ")}
         accent={words.at(-1) ?? ""}
-        className="text-center text-3xl focus:outline-none md:text-4xl"
+        className={cn("text-3xl focus:outline-none md:text-4xl", centred && "text-center")}
       />
     </div>
   );

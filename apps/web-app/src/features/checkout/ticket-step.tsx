@@ -47,7 +47,7 @@ export function TicketStep({ event, released = null, summary }: TicketStepProps)
   const reason = unavailableReason(event);
   if (date === undefined || reason !== null) {
     return (
-      <div className="mt-8 flex flex-col gap-8">
+      <div className="mt-2 flex flex-col gap-8">
         {summary}
         <NotOnSale reason={reason ?? "Sold out"} />
       </div>
@@ -68,7 +68,7 @@ export function TicketStep({ event, released = null, summary }: TicketStepProps)
   };
 
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+    <div className="mt-2 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       {notice ? (
         <ReleasedNotice pending={hold.pending} onRetry={cart === null ? null : hold.onContinue} />
       ) : null}

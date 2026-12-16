@@ -48,7 +48,7 @@ afterEach(() => {
 
 it("F4-T2 the countdown is announced only at 5:00, 2:00 and 0, then releases the hold and goes back to step 1", async () => {
   vi.useFakeTimers({ now });
-  render(<PayStep event={event} hold={hold} date={date} quote={quote} prefill={{ name: "", email: "" }} />);
+  render(<PayStep event={event} hold={hold} quote={quote} prefill={{ name: "", email: "" }} />);
   const status = screen.getByRole("status");
   screen.getByText("05:03");
   expect(status.textContent).toBe("");

@@ -16,7 +16,7 @@ beforeEach(() => {
 describe("Checkout header", () => {
   it("F4-T6 Back to event asks before releasing a hold; Stay or Escape keeps it", async () => {
     const user = userEvent.setup();
-    render(<CheckoutHeader step="pay" eventHref="/events/nattlys" holdId="h7" />);
+    render(<CheckoutHeader eventHref="/events/nattlys" holdId="h7" />);
     const back = screen.getByRole("link", { name: "Back to event" });
 
     await user.click(back);
@@ -47,7 +47,7 @@ describe("Checkout header", () => {
 
   it("F4-T6 without a hold Back to event leaves at once, and Escape on the page does nothing", async () => {
     const user = userEvent.setup();
-    render(<CheckoutHeader step="tickets" eventHref="/events/nattlys" holdId={null} />);
+    render(<CheckoutHeader eventHref="/events/nattlys" holdId={null} />);
     const back = screen.getByRole("link", { name: "Back to event" });
 
     back.focus();
