@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
+import { EventPage } from "@/features/event-details/event-page";
+import { loadEvent } from "@/features/event-details/load-event";
 
-export const metadata: Metadata = { title: "Event details – Tixora" };
+type Props = PageProps<"/events/[slug]">;
 
-/* Route stub (F0 task 10). F3 replaces it. */
-export default function Page() {
-  return (
-    <div className="mx-auto max-w-[1180px] px-6 pt-32">
-      <h1 className="font-heading text-4xl font-bold">Event details</h1>
-    </div>
-  );
+/* By slug or id (Q-018); both point search engines at the slug address. */
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const event = await loadEvent((await params).slug);
+  return {
+    title: `${event.title} – Tixora`,
+    description: event.description,
+    alternates: { canonical: `/events/${event.slug}` },
+  };
+}
+
+export default async function Page({ params }: Props) {
+  return <EventPage event={await loadEvent((await params).slug)} />;
 }
