@@ -1,5 +1,6 @@
 import { Inter, Outfit } from "next/font/google";
 import { RoleSwitcher } from "@/components/layout/role-switcher";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
@@ -18,6 +19,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <RoleSwitcher />
+        {/* One toast area for every page; bottom-center keeps it clear of the role switcher. */}
+        <Toaster position="bottom-center" />
       </body>
     </html>
   );
