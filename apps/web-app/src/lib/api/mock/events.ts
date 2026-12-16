@@ -6,7 +6,10 @@ import { notFound, respond } from "./respond.ts";
 
 /* Explore shows only events people can buy or have just sold out. */
 const listed: EventStatus[] = ["on_sale", "sold_out"];
-export const saved = new Set<string>();
+/* A few events start saved on the server, which renders My tickets, so the Saved tab shows cards
+   (mockup 08). The browser's copy starts empty: its hearts start unsaved, so a first click must save.
+   The two copies meet once a real session exists (M5). */
+export const saved = new Set<string>(typeof window === "undefined" ? ["e8", "e9", "e11", "e12"] : []);
 const osloDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo" });
 
 const cheapest = (e: Event) => Math.min(...e.tiers.map((t) => t.price.amount));
