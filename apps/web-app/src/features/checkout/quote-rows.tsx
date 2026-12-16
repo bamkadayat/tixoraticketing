@@ -1,14 +1,14 @@
+import type { Money, Quote } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
 import type { QuoteState } from "@/features/checkout/use-quote";
 import { formatMoney } from "@/lib/format";
 
 type QuoteRowsProps = { quote: QuoteState; onRetry: () => void };
 
-/* Subtotal, fee and total from the API (Q-022). While a newer cart is priced the old numbers are
-   hidden, so the total always matches the lines above it. */
+/* Subtotal, fee and total from the API (Q-022). While a newer cart is priced the old numbers give way
+   to "…", so the total always matches the lines above it; the rows stay, so the card keeps its height. */
 export function QuoteRows({ quote, onRetry }: QuoteRowsProps) {
   if (quote.status === "empty") return null;
-  if (quote.status === "updating") return <p className="text-muted">Updating total…</p>;
   if (quote.status === "failed") {
     return (
       <div className="flex flex-col items-start gap-2">
@@ -21,20 +21,25 @@ export function QuoteRows({ quote, onRetry }: QuoteRowsProps) {
       </div>
     );
   }
-  const { subtotal, fee, total } = quote.quote;
+  const ready = quote.status === "ready" ? quote.quote : null;
+  const updating = ready === null;
+  const show = (pick: (q: Quote) => Money) => (ready === null ? "…" : formatMoney(pick(ready)));
   return (
-    <dl className="flex flex-col gap-2">
+    <dl aria-busy={updating} className="flex flex-col gap-2">
       <div className="flex justify-between gap-4 text-muted">
         <dt>Subtotal</dt>
-        <dd>{formatMoney(subtotal)}</dd>
+        <dd>{show((q) => q.subtotal)}</dd>
       </div>
       <div className="flex justify-between gap-4 border-b-2 border-action pb-3 text-muted">
         <dt>Service fee</dt>
-        <dd>{formatMoney(fee)}</dd>
+        <dd>{show((q) => q.fee)}</dd>
       </div>
       <div className="flex items-baseline justify-between gap-4 pt-2">
         <dt className="text-lg font-bold">Total</dt>
-        <dd className="font-heading text-3xl font-bold text-blue-dark">{formatMoney(total)}</dd>
+        <dd className="font-heading text-3xl font-bold text-blue-dark">
+          {updating ? <span className="sr-only">Updating total</span> : null}
+          {show((q) => q.total)}
+        </dd>
       </div>
     </dl>
   );
