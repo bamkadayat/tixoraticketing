@@ -2,12 +2,12 @@
 
 > **Where the project is right now, and what is done.** The only place status is kept: update it in the PR that changes it.
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 ## Now
 
 **Milestone: M3 – Purchase journey UI.** M2 is done: F0 is live at `billett.bamtechs.com` (tag `v0.2.0`).
-**Next step:** F2 – Explore: parent issue and slices, then the web-agent builds the first slice.
+**Next step:** F3 – Event details (#123): slices #124, #125, #126; the web-agent builds #124 first.
 
 ## Milestones
 
@@ -67,14 +67,14 @@ Status values: Not started · In progress · Done (release tag pushed).
 
 ## Features
 
-All briefs are written. No feature has started: building begins with F0 in M2.
+All briefs are written. F0, F1 and F2 are merged; F3 is in progress.
 
 | ID | Feature | Milestone | Agent | Open questions | Parent issue | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| [F0](features/F0-foundation.md) | Foundation | M2 | foundation-agent | – | – | Not started |
-| [F1](features/F1-home.md) | Home | M3 | web-agent | – | – | Not started |
-| [F2](features/F2-explore.md) | Explore | M3 | web-agent | Q-005, Q-013, Q-028 | – | Not started |
-| [F3](features/F3-event-details.md) | Event details | M3 | web-agent | Q-028 | – | Not started |
+| [F0](features/F0-foundation.md) | Foundation | M2 | foundation-agent | – | #21 | Merged |
+| [F1](features/F1-home.md) | Home | M3 | web-agent | – | #78 | Merged |
+| [F2](features/F2-explore.md) | Explore | M3 | web-agent | Q-005, Q-013, Q-028 | #98 | Merged |
+| [F3](features/F3-event-details.md) | Event details | M3 | web-agent | Q-028 | #123 | In progress |
 | [F4](features/F4-checkout.md) | Checkout | M3 | web-agent | Q-015, Q-029 | – | Not started |
 | [F5](features/F5-my-tickets.md) | My tickets | M3 | web-agent | Q-028 | – | Not started |
 | [F6](features/F6-organizer-dashboard.md) | Organizer dashboard | M6 | web-agent | – | – | Not started |
@@ -100,6 +100,10 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-16 – F3 – Event details started: parent #123, slices #124–#126
+- 2026-12-15 – F1: hero background video, 4 s Pexels loop with pause button; photo for reduced motion, Save-Data and no JS (Q-039, #119); Dockerfile copies `public/` (#121)
+- 2026-12-15 – F2 – Explore done (#98): results, search and sort (#99), filters (#100), grid and list views (#101), month calendar (#102, fixes #117). Week/day views moved to #113
+- 2026-12-15 – Shared: perforation fits narrow cards (#108), solid focus rings at 5.03:1 (#111), Calendar nav link marks the current page (#114)
 - 2026-12-15 – F1 – Home done (#78): hero, popular events, steps. Shared: heading level for empty/error states, LoadingGrid columns (#96)
 - 2026-12-15 – F0: `?mockError=1` also fails mock calls made on the server, in development (#88)
 - 2026-12-15 – F1: hero and search form (#79). Shared fixes: AccentHeading `id`, blank filters mean "not set" (Q-037), knip tidy (#86)
