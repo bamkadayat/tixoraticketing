@@ -53,7 +53,7 @@ export function CheckoutOverlay({ eventHref, step, holdId, children }: CheckoutO
         if (!open) leave();
       }}
     >
-      <DialogPrimitive.Overlay className="fixed inset-0 z-40 grid place-items-center overflow-y-auto bg-primary px-4 py-10">
+      <DialogPrimitive.Overlay className="fixed inset-0 z-40 grid items-start justify-items-center overflow-y-auto bg-primary px-4 py-10 md:py-16">
         <DialogPrimitive.Content
           aria-describedby={undefined}
           onPointerDownOutside={preventDefault}
