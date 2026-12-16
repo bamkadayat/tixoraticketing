@@ -21,12 +21,7 @@ export default async function Page({ params, searchParams }: Props) {
   return (
     <CheckoutFrame step={step} eventHref={`/events/${event.slug}`} holdId={hold?.id ?? null}>
       <StepHeading step={step} />
-      {step === "tickets" ? (
-        <>
-          <EventSummary event={event} />
-          <TicketStep event={event} />
-        </>
-      ) : null}
+      {step === "tickets" ? <TicketStep event={event} summary={<EventSummary event={event} />} /> : null}
     </CheckoutFrame>
   );
 }

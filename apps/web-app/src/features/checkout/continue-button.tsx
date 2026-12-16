@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { ArrowRight } from "lucide-react";
 import type { ApiError } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
 
@@ -22,7 +23,7 @@ export function ContinueButton({ count, pending, error, onContinue }: ContinueBu
   const hintId = useId();
   const off = count === 0 || pending;
   return (
-    <div className="mt-auto flex flex-col gap-2 pt-4">
+    <div className="flex flex-col gap-2 pt-2">
       {error === null ? null : (
         <p role="alert" className="font-semibold text-danger">
           {messages[error] ?? "We couldn't hold your tickets. Try again."}
@@ -35,6 +36,7 @@ export function ContinueButton({ count, pending, error, onContinue }: ContinueBu
         className={`h-12 w-full font-heading text-lg font-bold ${off ? "cursor-not-allowed bg-gray-200 text-muted hover:bg-gray-200" : ""}`}
       >
         {pending ? "Holding tickets…" : count === 0 ? "Continue" : `Continue with ${tickets(count)}`}
+        <ArrowRight className="size-5" aria-hidden="true" />
       </Button>
       {count === 0 ? (
         <p id={hintId} className="text-center text-sm font-semibold">

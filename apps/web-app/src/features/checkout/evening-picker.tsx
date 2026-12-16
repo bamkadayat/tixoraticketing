@@ -3,17 +3,17 @@ import { formatDate } from "@/lib/format";
 
 type EveningPickerProps = { event: Event; dateId: string; onChange: (dateId: string) => void };
 
-/* Native radios in a fieldset, so arrow keys move between evenings. A sold-out evening is disabled
-   and says so in its label. */
+/* A segmented control (Q-042) built from native radios in a fieldset, so arrow keys move between
+   evenings; the segments wrap on narrow screens. A sold-out evening is disabled and says so. */
 export function EveningPicker({ event, dateId, onChange }: EveningPickerProps) {
   return (
     <fieldset>
       <legend className="mb-3 font-semibold">Choose an evening</legend>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="flex flex-wrap gap-1 rounded-card border border-gray-200 p-1">
         {event.dates.map((date) => (
           <label
             key={date.id}
-            className="flex cursor-pointer items-center justify-between gap-2 rounded-card border-2 border-gray-200 px-4 py-3 has-checked:border-action has-disabled:cursor-not-allowed has-disabled:bg-gray-50 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-dark has-focus-visible:outline-solid sm:flex-col sm:items-start sm:justify-start sm:gap-0"
+            className="flex min-w-28 flex-1 cursor-pointer flex-col items-center rounded-control px-4 py-2 text-center has-checked:bg-action has-checked:text-primary has-disabled:cursor-not-allowed has-disabled:text-muted has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-dark has-focus-visible:outline-solid"
           >
             <input
               type="radio"
@@ -27,7 +27,7 @@ export function EveningPicker({ event, dateId, onChange }: EveningPickerProps) {
               className="sr-only"
             />
             <span className="font-heading font-bold">{formatDate(date.startsAt, event.timeZone)}</span>
-            <span className="text-sm font-semibold text-blue-dark">
+            <span className="text-sm font-semibold">
               {date.remaining === 0 ? "Sold out" : `${date.remaining.toLocaleString("nb-NO")} left`}
             </span>
           </label>

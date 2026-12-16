@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { MAX_TICKETS_PER_ORDER, type Event, type OrderLine } from "@tixora/shared";
 import { CartPanel } from "@/features/checkout/cart-panel";
 import { ContinueButton } from "@/features/checkout/continue-button";
 import { EveningPicker } from "@/features/checkout/evening-picker";
 import { NotOnSale } from "@/features/checkout/not-on-sale";
 import { TierRow } from "@/features/checkout/tier-row";
+import { TrustStrip } from "@/features/checkout/trust-strip";
 import { useHold } from "@/features/checkout/use-hold";
 import { useQuote } from "@/features/checkout/use-quote";
 import { unavailableReason } from "@/lib/format";
@@ -20,10 +21,12 @@ const toLines = (counts: Counts): OrderLine[] =>
 
 const sum = (counts: Counts) => Object.values(counts).reduce((total, n) => total + n, 0);
 
-/* Step 1 (F4-AC2), below the event summary: an evening, tickets from several tiers, and the live
-   cart. The chosen tickets stay in this component, not the URL. The first evening with tickets is
-   chosen at the start; an event that is not on sale shows why instead. */
-export function TicketStep({ event }: { event: Event }) {
+type TicketStepProps = { event: Event; summary?: ReactNode };
+
+/* Step 1 (F4-AC2, Q-042): an evening, the event summary band, tickets from several tiers, and the live
+   cart in a tall side panel. The chosen tickets stay in this component, not the URL. The first evening
+   with tickets is chosen at the start; an event that is not on sale shows why instead. */
+export function TicketStep({ event, summary }: TicketStepProps) {
   const [dateId, setDateId] = useState(
     () => (event.dates.find((d) => d.remaining > 0) ?? event.dates[0])?.id ?? "",
   );
@@ -34,7 +37,12 @@ export function TicketStep({ event }: { event: Event }) {
   const date = event.dates.find((d) => d.id === dateId);
   const reason = unavailableReason(event);
   if (date === undefined || reason !== null) {
-    return <NotOnSale reason={reason ?? "Sold out"} eventHref={`/events/${event.slug}`} />;
+    return (
+      <div className="mt-8 flex flex-col gap-8">
+        {summary}
+        <NotOnSale reason={reason ?? "Sold out"} />
+      </div>
+    );
   }
 
   const count = sum(counts);
@@ -50,13 +58,14 @@ export function TicketStep({ event }: { event: Event }) {
   };
 
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[3fr_2fr]">
+    <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-6">
         {event.dates.length > 1 ? (
           <EveningPicker event={event} dateId={dateId} onChange={chooseEvening} />
         ) : null}
+        {summary}
         <p className="text-muted">Add tickets from several tiers, up to {MAX_TICKETS_PER_ORDER} per order.</p>
-        <ul className="flex flex-col gap-3" aria-label="Ticket tiers">
+        <ul className="flex flex-col divide-y divide-gray-200" aria-label="Ticket tiers">
           {event.tiers.map((tier, index) => {
             const value = counts[tier.id] ?? 0;
             const left = Math.min(tier.quantity - tier.sold, date.remaining);
@@ -88,6 +97,7 @@ export function TicketStep({ event }: { event: Event }) {
         }}
       >
         <ContinueButton count={count} {...hold} />
+        <TrustStrip />
       </CartPanel>
     </div>
   );
