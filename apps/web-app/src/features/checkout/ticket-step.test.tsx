@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { Event, OrderLine } from "@tixora/shared";
@@ -21,6 +21,10 @@ const quoteCart = vi.fn((_eventId: string, _dateId: string, lines: OrderLine[]) 
 vi.mock("@/lib/api", () => ({
   api: { quoteCart: (e: string, d: string, l: OrderLine[]) => quoteCart(e, d, l) },
 }));
+type HoldResult = { error: "CONFLICT" };
+const holdTickets = vi.fn<(input: { key: string }) => Promise<HoldResult>>();
+vi.mock("@/features/checkout/actions", () => ({ holdTickets: (i: { key: string }) => holdTickets(i) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 
 const tier = (id: string, name: string, quantity: number, sold: number) => ({
   id,
@@ -92,5 +96,39 @@ describe("Ticket step", () => {
     await waitFor(() => {
       within(cart).getByText(nok(2 * 39_500 + 4 * 89_000 + 6 * 2500));
     });
+  });
+
+  it("F4-T3 a double click sends one hold request; a retry reuses its key, a changed cart gets a new one", async () => {
+    const user = userEvent.setup();
+    let answer: (result: HoldResult) => void = () => undefined;
+    holdTickets.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
+    render(<TicketStep event={event} />);
+    const addGeneral = screen.getByRole("button", { name: "Add one: General tickets" });
+    await user.click(addGeneral);
+    await user.click(addGeneral);
+
+    await user.dblClick(screen.getByRole("button", { name: "Continue with 2 tickets" }));
+    const holding = screen.getByRole("button", { name: "Holding tickets…" });
+    expect(holding.getAttribute("aria-disabled")).toBe("true");
+    expect(holding).toBe(document.activeElement);
+    expect(holdTickets).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      answer({ error: "CONFLICT" });
+      await Promise.resolve();
+    });
+    screen.getByRole("alert");
+
+    await user.click(screen.getByRole("button", { name: "Continue with 2 tickets" }));
+    expect(holdTickets).toHaveBeenCalledTimes(2);
+    expect(holdTickets.mock.calls[1]?.[0].key).toBe(holdTickets.mock.calls[0]?.[0].key);
+    await act(async () => {
+      answer({ error: "CONFLICT" });
+      await Promise.resolve();
+    });
+
+    await user.click(addGeneral);
+    await user.click(screen.getByRole("button", { name: "Continue with 3 tickets" }));
+    expect(holdTickets).toHaveBeenCalledTimes(3);
+    expect(holdTickets.mock.calls[2]?.[0].key).not.toBe(holdTickets.mock.calls[0]?.[0].key);
   });
 });
