@@ -30,8 +30,10 @@ export function AccentHeading({
       id={id}
       className={cn("font-heading text-4xl md:text-5xl", onDark ? "text-white" : "text-primary", className)}
     >
-      {light === undefined ? null : <span className="font-light">{light} </span>}
-      {bold === undefined ? null : <span className="font-bold">{bold} </span>}
+      {light === undefined ? null : <span className="font-light">{light}</span>}
+      {light === undefined ? null : " "}
+      {bold === undefined ? null : <span className="font-bold">{bold}</span>}
+      {bold === undefined ? null : " "}
       <span className={cn("font-bold", onDark ? "text-amber" : "text-blue-dark", stacked && "block")}>
         {accent}
       </span>
