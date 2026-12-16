@@ -17,7 +17,7 @@ Attendees get everything they need to decide, and start booking with one clear b
 ## Owns
 
 - `apps/web-app/src/features/event-details/**`
-- `apps/web-app/src/app/(hero)/events/[slug]/page.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx` (the `(hero)` layout puts the navbar over the full-width hero; checkout stays in `(attendee)`)
+- `apps/web-app/src/app/(hero)/events/[slug]/page.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx` (the `(hero)` layout puts the navbar over the full-width hero; checkout has its own `(checkout)` group, Q-042)
 
 ## Uses (from F0)
 

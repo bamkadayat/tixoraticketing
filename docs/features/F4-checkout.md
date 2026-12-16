@@ -5,7 +5,7 @@
 | **Agent** | web-agent (slice issues labelled `area:web`) |
 | **Branch** | `feat/F4-<issue>-<slug>`, one per slice |
 | **Route** | `/events/[slug]/checkout` |
-| **Mockup** | [05](../product/mockups/attendee/05-checkout-tickets.png) step 1, [06](../product/mockups/attendee/06-checkout-review-pay.png) step 2 (ignore its "Step 3 of 3"), [07](../product/mockups/attendee/07-purchase-confirmed.png) confirmation |
+| **Mockup** | [05](../product/mockups/attendee/05-checkout-tickets.png) step 1, [06](../product/mockups/attendee/06-checkout-review-pay.png) step 2 (ignore its "Step 3 of 3"), [07](../product/mockups/attendee/07-purchase-confirmed.png) confirmation. Content reference only: the overlay framing is replaced by Q-042 |
 | **Mockup questions** | Q-021, Q-022, Q-025, Q-026 in [questions.md](../decisions/questions.md); Q-029 for states without a mockup |
 | **Role** | attendee (guests: see Q-010) |
 | **Depends on** | F0 |
@@ -17,7 +17,7 @@ Booking takes two focused steps and under two minutes, and never loses or double
 ## Owns
 
 - `apps/web-app/src/features/checkout/**`
-- `apps/web-app/src/app/(attendee)/events/[slug]/checkout/**`
+- `apps/web-app/src/app/(checkout)/events/[slug]/checkout/**`
 
 ## Uses (from F0)
 
@@ -26,7 +26,8 @@ Booking takes two focused steps and under two minutes, and never loses or double
 
 ## What to build
 
-The page is a focused overlay on a dimmed backdrop, with "Step N of 2" and a progress bar (Q-021).
+Checkout is a normal page with a slim header: the logo, "Back to event", and "Step N of 2" with a progress bar
+(Q-021, Q-042). No site navbar or footer. Each step has a centred heading.
 
 1. **Tickets:** choose an evening (for multi-day events), add tickets from several tiers with
    steppers, a live cart with the fee and total from the API (Q-022), and "Continue with N tickets".
@@ -46,8 +47,10 @@ The page is a focused overlay on a dimmed backdrop, with "Step N of 2" and a pro
   one idempotency key is generated per attempt and passed to the API.
 - **F4-AC4** The countdown is visible and announced only at 5, 2 and 0 minutes. At 0 the hold is
   released and step 1 shows "Your tickets were released" with a Retry button.
-- **F4-AC5** The overlay traps focus. Escape or Close returns to the event page and releases the hold
-  (when to confirm: see Q-015).
+- **F4-AC5** Checkout is a page, not a modal: no focus trap, and Escape does nothing. "Back to event" returns
+  to the event page, replacing the checkout history entry. With a hold it first asks "Leave checkout? Your
+  tickets will be released." (Q-015): Stay, or Escape in the dialog, keeps the hold and returns focus to the
+  link; Leave releases the hold, then goes back (Q-042).
 - **F4-AC6** Pay is disabled until the terms are accepted, with a visible reason.
 - **F4-AC7** While the order is `pending_payment`, the page shows a waiting state and polls `getOrder` until it is
   confirmed or failed. Failed shows the reason and a retry. (Added for Q-001.)
@@ -59,7 +62,7 @@ The page is a focused overlay on a dimmed backdrop, with "Step N of 2" and a pro
 - **F4-T3** Double click sends one request (AC3)
 - **F4-T4** Terms gate (AC6)
 - **F4-T5** Confirmation shows the order number (happy path)
-- **F4-T6** Focus trap and Escape (AC5)
+- **F4-T6** Back to event asks before releasing a hold and leaves at once without one; Escape on the page does nothing (AC5)
 - **F4-T7** Pending order shows a waiting state, then the confirmation; a failed order shows retry (AC7)
 
 ## Related work
