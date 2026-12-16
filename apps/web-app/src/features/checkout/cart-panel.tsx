@@ -58,7 +58,7 @@ export function CartPanel({ tiers, date, timeZone, lines, count, quote, onRetry 
         <Button
           aria-disabled="true"
           aria-describedby={count === 0 ? hintId : undefined}
-          className="h-12 w-full cursor-not-allowed bg-gray-200 font-heading text-lg font-bold text-muted hover:bg-gray-200 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-dark focus-visible:outline-solid"
+          className="h-12 w-full cursor-not-allowed bg-gray-200 font-heading text-lg font-bold text-muted hover:bg-gray-200"
         >
           {count === 0 ? "Continue" : `Continue with ${tickets(count)}`}
         </Button>
