@@ -9,6 +9,7 @@ type PayButtonProps = {
   total: Money;
   terms: boolean;
   pending: boolean;
+  locked: boolean;
   error: ApiError["code"] | null;
   ticketsHref: string;
 };
@@ -20,11 +21,11 @@ const messages: Partial<Record<ApiError["code"], string>> = {
 const released = (error: ApiError["code"] | null) => error === "HOLD_EXPIRED" || error === "NOT_FOUND";
 
 /* "Pay NOK …" submits the details form. It is aria-disabled, not disabled, until the terms are accepted
-   (F4-AC6) and while pending (F4-AC3), so it keeps focus; the reason shows under it. Errors show inline
+   (F4-AC6), while pending (F4-AC3) and once the hold ran out (F4-AC4), so it keeps focus; the reason shows under it. Errors show inline
    above it; a hold that is gone links back to step 1. */
-export function PayButton({ form, total, terms, pending, error, ticketsHref }: PayButtonProps) {
+export function PayButton({ form, total, terms, pending, locked, error, ticketsHref }: PayButtonProps) {
   const reasonId = useId();
-  const off = !terms || pending;
+  const off = !terms || pending || locked;
   return (
     <div className="flex flex-col gap-2 pt-2">
       {error === null ? null : (

@@ -1,11 +1,13 @@
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import type { Event, Hold } from "@tixora/shared";
+import { loadReleasedCart, type ReleasedCart } from "@/features/checkout/released-cart";
 import { isStep } from "@/features/checkout/steps";
 import { api, ApiRequestError } from "@/lib/api";
 
 export type CheckoutStep = "tickets" | "pay" | "done";
-type Checkout = { event: Event; step: CheckoutStep; hold: Hold | null };
+export type Released = { cart: ReleasedCart | null } | null;
+type Checkout = { event: Event; step: CheckoutStep; hold: Hold | null; released: Released };
 type Search = Record<string, string | string[] | undefined>;
 
 const failedWith = (error: unknown, codes: string[]) =>
@@ -25,13 +27,15 @@ export const loadEvent = cache(async (idOrSlug: string): Promise<Event> => {
   return event;
 });
 
-/* A hold that is gone, expired or for another event can't be paid; null sends the buyer to step 1. */
-async function loadHold(id: string, eventId: string): Promise<Hold | null> {
+/* A hold that is gone, expired or for another event can't be paid: both send the buyer to step 1, and
+   an expired one says so there (F4-AC4). */
+async function loadHold(id: string, eventId: string): Promise<Hold | "expired" | null> {
   try {
     const hold = await api.getHold(id);
     return hold.eventId === eventId ? hold : null;
   } catch (error) {
-    if (failedWith(error, ["NOT_FOUND", "HOLD_EXPIRED"])) return null;
+    if (failedWith(error, ["HOLD_EXPIRED"])) return "expired";
+    if (failedWith(error, ["NOT_FOUND"])) return null;
     throw error;
   }
 }
@@ -41,10 +45,15 @@ async function loadHold(id: string, eventId: string): Promise<Hold | null> {
 export async function loadCheckout(idOrSlug: string, search: Search): Promise<Checkout> {
   const event = await loadEvent(idOrSlug);
   const stepOne = `/events/${event.slug}/checkout?step=tickets`;
-  if (search.step === undefined) return { event, step: "tickets", hold: null };
+  if (search.step === undefined) return { event, step: "tickets", hold: null, released: null };
   if (!isStep(search.step)) redirect(stepOne);
-  if (search.step !== "pay") return { event, step: search.step, hold: null };
+  if (search.step === "tickets" && search.released === "1") {
+    const cart = await loadReleasedCart(event, search.date, search.tickets);
+    return { event, step: "tickets", hold: null, released: { cart } };
+  }
+  if (search.step !== "pay") return { event, step: search.step, hold: null, released: null };
   const hold = typeof search.hold === "string" ? await loadHold(search.hold, event.id) : null;
+  if (hold === "expired") redirect(`${stepOne}&released=1`);
   if (hold === null) redirect(stepOne);
-  return { event, step: "pay", hold };
+  return { event, step: "pay", hold, released: null };
 }

@@ -11,17 +11,19 @@ type CartPanelProps = {
   lines: OrderLine[];
   count: number;
   title: string;
+  top?: ReactNode;
   children: ReactNode;
 };
 
 /* The cart (mockup 05) or order summary (mockup 06) in a tall grey panel as tall as the left column; on
-   desktop its content stays in view while that column scrolls (Q-042). Prices and the step's action
-   are its children. */
-export function CartPanel({ tiers, date, timeZone, lines, count, title, children }: CartPanelProps) {
+   desktop its content stays in view while that column scrolls (Q-042). `top` goes above the title (the
+   hold countdown); prices and the step's action are its children. */
+export function CartPanel({ tiers, date, timeZone, lines, count, title, top, children }: CartPanelProps) {
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} className="rounded-card bg-gray-50 p-6 md:p-8">
       <div className="flex flex-col gap-4 lg:sticky lg:top-8">
+        {top}
         <h2 id={headingId} className="flex items-center gap-2 font-heading text-xl font-bold">
           <ShoppingCart className="size-5 text-action" aria-hidden="true" />
           {title}

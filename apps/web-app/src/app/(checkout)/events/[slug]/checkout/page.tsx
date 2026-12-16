@@ -19,12 +19,14 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 }
 
 export default async function Page({ params, searchParams }: Props) {
-  const { event, step, hold } = await loadCheckout((await params).slug, await searchParams);
+  const { event, step, hold, released } = await loadCheckout((await params).slug, await searchParams);
   const payment = hold === null ? null : await loadPayment(event, hold);
   return (
     <CheckoutFrame step={step} eventHref={`/events/${event.slug}`} holdId={hold?.id ?? null}>
       <StepHeading step={step} />
-      {step === "tickets" ? <TicketStep event={event} summary={<EventSummary event={event} />} /> : null}
+      {step === "tickets" ? (
+        <TicketStep event={event} released={released} summary={<EventSummary event={event} />} />
+      ) : null}
       {hold === null || payment === null ? null : (
         <PayStep event={event} hold={hold} {...payment} summary={<EventSummary event={event} />} />
       )}
