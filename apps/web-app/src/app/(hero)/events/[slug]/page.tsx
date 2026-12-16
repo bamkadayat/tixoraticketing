@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { api } from "@/lib/api";
 import { EventPage } from "@/features/event-details/event-page";
 import { loadEvent } from "@/features/event-details/load-event";
 
@@ -14,6 +15,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/* The organizer needs the event's organizerId, so it loads after the event (Q-040). */
 export default async function Page({ params }: Props) {
-  return <EventPage event={await loadEvent((await params).slug)} />;
+  const event = await loadEvent((await params).slug);
+  return <EventPage event={event} organizer={await api.getOrganizer(event.organizerId)} />;
 }
