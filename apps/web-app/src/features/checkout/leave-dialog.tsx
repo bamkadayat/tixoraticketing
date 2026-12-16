@@ -10,13 +10,24 @@ type LeaveDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   holdId: string;
-  eventHref: string;
+  href: string;
+  title?: string;
+  action?: string;
   onCloseAutoFocus: (event: Event) => void;
 };
 
-/* Q-015 (default): leaving with a hold asks first, then releases the tickets. Stay comes first, so it
-   gets focus; a click outside does nothing. Errors show here, next to the button that failed. */
-export function LeaveDialog({ open, onOpenChange, holdId, eventHref, onCloseAutoFocus }: LeaveDialogProps) {
+/* Q-015 (default): leaving with a hold asks first, then releases the tickets and goes to `href`. Back to
+   event and Change tickets both ask here, with their own title and action. Stay comes first, so it gets
+   focus; a click outside does nothing. Errors show here, next to the button that failed. */
+export function LeaveDialog({
+  open,
+  onOpenChange,
+  holdId,
+  href,
+  title = "Leave checkout?",
+  action = "Leave and release tickets",
+  onCloseAutoFocus,
+}: LeaveDialogProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
@@ -26,7 +37,7 @@ export function LeaveDialog({ open, onOpenChange, holdId, eventHref, onCloseAuto
     startTransition(async () => {
       try {
         await releaseHold(holdId);
-        router.replace(eventHref);
+        router.replace(href);
       } catch {
         setFailed(true);
       }
@@ -50,7 +61,7 @@ export function LeaveDialog({ open, onOpenChange, holdId, eventHref, onCloseAuto
         className="gap-6 rounded-dialog p-6 sm:max-w-md"
       >
         <div className="flex flex-col gap-2">
-          <DialogTitle className="text-xl font-bold">Leave checkout?</DialogTitle>
+          <DialogTitle className="text-xl font-bold">{title}</DialogTitle>
           <DialogDescription className="text-base text-primary">
             Your tickets will be released.
           </DialogDescription>
@@ -72,7 +83,7 @@ export function LeaveDialog({ open, onOpenChange, holdId, eventHref, onCloseAuto
             Stay
           </Button>
           <Button size="lg" disabled={pending} onClick={leave}>
-            {pending ? "Releasing tickets…" : "Leave and release tickets"}
+            {pending ? "Releasing tickets…" : action}
           </Button>
         </div>
       </DialogContent>

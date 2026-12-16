@@ -15,8 +15,9 @@ const stageOf = (seconds: number) => {
 const clock = (seconds: number) =>
   `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
-/* "Tickets held for mm:ss" (F4-AC4, Q-025). The visible clock ticks every second; the polite status
-   beside it changes only when the time crosses 5:00, 2:00 and 0, so screen readers hear just those.
+/* "Tickets held for mm:ss" and what happens at 0 (F4-AC4, Q-025). The visible clock ticks every
+   second; the polite status beside it changes only when the time crosses 5:00, 2:00 and 0, so screen
+   readers hear just those.
    The stage at first render is never announced: a refresh at 3:00 left doesn't say "5 minutes". */
 export function HoldCountdown({ seconds }: { seconds: number | null }) {
   const stage = seconds === null ? null : stageOf(seconds);
@@ -25,14 +26,15 @@ export function HoldCountdown({ seconds }: { seconds: number | null }) {
   const crossed = start !== null && stage !== null && stage < start;
 
   return (
-    <div>
-      <p className="flex items-center gap-2 rounded-lg bg-warning-soft px-3 py-2 font-semibold text-warning">
-        <Clock className="size-4" aria-hidden="true" />
+    <div className="rounded-control bg-warning-soft px-4 py-3 text-warning">
+      <p className="flex items-center gap-2 font-bold">
+        <Clock className="size-4 shrink-0" aria-hidden="true" />
         <span>
           Tickets held for{" "}
           <span className="font-heading tabular-nums">{seconds === null ? "--:--" : clock(seconds)}</span>
         </span>
       </p>
+      <p className="mt-1 pl-6 text-sm">Pay before the time runs out, or they go back on sale.</p>
       <p role="status" className="sr-only">
         {crossed ? marks[stage]?.text : ""}
       </p>

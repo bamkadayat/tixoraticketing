@@ -39,10 +39,10 @@ const hold: Hold = {
 const quote = { subtotal: nok(79_000), fee: nok(5000), total: nok(84_000) };
 
 const renderStep = () =>
-  render(<PayStep event={event} hold={hold} date={date} quote={quote} prefill={{ name: "", email: "" }} />);
+  render(<PayStep event={event} hold={hold} quote={quote} prefill={{ name: "", email: "" }} />);
 const fillIn = async (user: UserEvent) => {
-  await user.type(screen.getByLabelText("Full name"), "Kari Nordmann");
-  await user.type(screen.getByLabelText("Email for tickets"), "kari@example.no");
+  await user.type(screen.getByLabelText(/^Full name/), "Kari Nordmann");
+  await user.type(screen.getByLabelText(/^Email for tickets/), "kari@example.no");
 };
 const payButton = () => screen.getByRole("button", { name: /^Pay NOK/ });
 
@@ -98,7 +98,7 @@ describe("Pay step", () => {
       await Promise.resolve();
     });
 
-    await user.type(screen.getByLabelText("Email for tickets"), "x");
+    await user.type(screen.getByLabelText(/^Email for tickets/), "x");
     await user.click(payButton());
     expect(payOrder).toHaveBeenCalledTimes(3);
     expect(payOrder.mock.calls[2]?.[0].key).not.toBe(payOrder.mock.calls[0]?.[0].key);

@@ -2,7 +2,6 @@
 
 import { useId, useState, type SubmitEvent } from "react";
 import type { Attendee } from "@tixora/shared";
-import { Checkbox } from "@/components/ui/checkbox";
 import { DetailField } from "@/features/checkout/detail-field";
 import type { Field, useAttendee } from "@/features/checkout/use-attendee";
 
@@ -10,18 +9,16 @@ type DetailsFormProps = {
   id: string;
   form: ReturnType<typeof useAttendee>;
   terms: boolean;
-  onTermsChange: (accepted: boolean) => void;
   onPay: (attendee: Attendee) => void;
 };
 
 const names: Record<Field, string> = { name: "Full name", email: "Email for tickets", phone: "Phone" };
 
-/* Step 2's details and terms (mockup 06). Pay, in the summary panel, submits this form. Without the
-   terms nothing is sent (F4-AC6, the reason shows by Pay); with them every field is checked, and a
+/* Step 2's details (mockup 06b). Pay, in the summary card with the terms, submits this form. Without
+   the terms nothing is sent (F4-AC6, the reason shows by Pay); with them every field is checked, and a
    failed submit lists the fields to fix and moves focus to the first one (R-A11Y-3). */
-export function DetailsForm({ id, form, terms, onTermsChange, onPay }: DetailsFormProps) {
+export function DetailsForm({ id, form, terms, onPay }: DetailsFormProps) {
   const headingId = useId();
-  const termsId = useId();
   /* The fields to fix as of the last submit. Its text never changes while typing, so it isn't
      announced again; it goes away once every field in it is fixed. */
   const [summary, setSummary] = useState<Field[]>([]);
@@ -50,10 +47,13 @@ export function DetailsForm({ id, form, terms, onTermsChange, onPay }: DetailsFo
   });
 
   return (
-    <form id={id} noValidate onSubmit={submit} aria-labelledby={headingId} className="flex flex-col gap-5">
-      <h2 id={headingId} className="font-heading text-xl font-bold">
-        Your details
-      </h2>
+    <form id={id} noValidate onSubmit={submit} aria-labelledby={headingId} className="flex flex-col gap-4">
+      <div>
+        <h2 id={headingId} className="font-heading text-xl font-bold">
+          Your details
+        </h2>
+        <p className="mt-1 text-sm text-muted">Fields marked * are required.</p>
+      </div>
       {showSummary ? (
         <p role="alert" className="font-semibold text-danger">
           Check {summary.length === 1 ? "this field" : `${String(summary.length)} fields`}:{" "}
@@ -67,6 +67,7 @@ export function DetailsForm({ id, form, terms, onTermsChange, onPay }: DetailsFo
           type="email"
           autoComplete="email"
           required
+          help="We use this for your order and tickets."
           {...field("email")}
         />
       </div>
@@ -78,21 +79,9 @@ export function DetailsForm({ id, form, terms, onTermsChange, onPay }: DetailsFo
         }
         type="tel"
         autoComplete="tel"
+        placeholder="+47"
         {...field("phone")}
       />
-      <div className="flex items-start gap-3">
-        <Checkbox
-          id={termsId}
-          checked={terms}
-          onCheckedChange={(checked) => {
-            onTermsChange(checked === true);
-          }}
-          className="mt-0.5 size-5"
-        />
-        <label htmlFor={termsId}>
-          I accept the terms of purchase and understand tickets can&apos;t be refunded.
-        </label>
-      </div>
     </form>
   );
 }
