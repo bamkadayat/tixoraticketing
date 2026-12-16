@@ -9,7 +9,7 @@ type OrderStubProps = { ticketOrder: TicketOrder; past: boolean };
 
 /* One order as a ticket stub (mockup 08): photo, title, date chips and venue, then the order side
    behind a dashed tear line. Stacks on phones. Upcoming orders get calendar, directions and share;
-   past ones their usage badge. View tickets (#180) comes with its slice. */
+   past ones their usage badge. Both open their passes from the order side. */
 export function OrderStub({ ticketOrder: { order, event, tickets }, past }: OrderStubProps) {
   const date = event.dates.find((d) => d.id === order.dateId) ?? event.dates[0];
   return (
@@ -33,7 +33,7 @@ export function OrderStub({ ticketOrder: { order, event, tickets }, past }: Orde
           <StubActions orderId={order.id} event={event} date={date} />
         )}
       </div>
-      <StubSide orderId={order.id} tickets={tickets} />
+      <StubSide orderId={order.id} eventTitle={event.title} tickets={tickets} />
     </article>
   );
 }
