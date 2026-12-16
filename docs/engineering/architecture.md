@@ -24,7 +24,8 @@ apps/
       app/                  routes only: thin page.tsx, layout.tsx, loading.tsx, error.tsx
         sign-in/            F10
         (hero)/             navbar over a full-width hero: F1 page.tsx, events/[slug]/ (F3)
-        (attendee)/         public + attendee layout: events/ (F2), events/[slug]/checkout/ (F4), tickets/ (F5)
+        (attendee)/         public + attendee layout: events/ (F2), tickets/ (F5)
+        (checkout)/         slim header, no navbar or footer: events/[slug]/checkout/ (F4, Q-042)
         organizer/          organizer layout: F6 page.tsx, events/ (F7), check-in/ (F8)
         owner/operations/   F9 (owner layout with sidebar)
       features/             one folder per feature, owned by one agent
