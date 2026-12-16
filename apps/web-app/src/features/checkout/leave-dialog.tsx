@@ -11,12 +11,12 @@ type LeaveDialogProps = {
   onOpenChange: (open: boolean) => void;
   holdId: string;
   eventHref: string;
+  onCloseAutoFocus: (event: Event) => void;
 };
 
 /* Q-015 (default): leaving with a hold asks first, then releases the tickets. Stay comes first, so it
-   gets focus; a click outside does nothing. Errors show here, not as a toast (the overlay hides toasts
-   from screen readers). */
-export function LeaveDialog({ open, onOpenChange, holdId, eventHref }: LeaveDialogProps) {
+   gets focus; a click outside does nothing. Errors show here, next to the button that failed. */
+export function LeaveDialog({ open, onOpenChange, holdId, eventHref, onCloseAutoFocus }: LeaveDialogProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
@@ -43,6 +43,7 @@ export function LeaveDialog({ open, onOpenChange, holdId, eventHref }: LeaveDial
       <DialogContent
         role="alertdialog"
         showCloseButton={false}
+        onCloseAutoFocus={onCloseAutoFocus}
         onPointerDownOutside={(event) => {
           event.preventDefault();
         }}

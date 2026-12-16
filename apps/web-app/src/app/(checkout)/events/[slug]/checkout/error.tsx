@@ -1,13 +1,13 @@
 "use client";
 
 import { ErrorState } from "@/components/common/error-state";
-import { OverlayFrame } from "@/features/checkout/overlay-frame";
+import { CheckoutFrame } from "@/features/checkout/checkout-frame";
 
-/* The event or hold could not be loaded; the error shows in the card, not as a toast. */
+/* The event or hold could not be loaded; the error shows on the page with a retry. */
 export default function Error({ retry }: { error: unknown; retry: () => void }) {
   return (
-    <OverlayFrame>
+    <CheckoutFrame>
       <ErrorState title="Checkout could not load" onRetry={retry} />
-    </OverlayFrame>
+    </CheckoutFrame>
   );
 }

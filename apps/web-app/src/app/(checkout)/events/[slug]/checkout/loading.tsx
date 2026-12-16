@@ -1,17 +1,16 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { OverlayFrame } from "@/features/checkout/overlay-frame";
+import { CheckoutFrame } from "@/features/checkout/checkout-frame";
 
 export default function Loading() {
   return (
-    <OverlayFrame>
+    <CheckoutFrame>
       <div role="status" aria-live="polite">
         <span className="sr-only">Loading checkout</span>
-        <div aria-hidden="true" className="space-y-4">
-          <Skeleton className="h-5 w-24 motion-reduce:animate-none" />
-          <Skeleton className="h-2 w-full motion-reduce:animate-none" />
+        <div aria-hidden="true" className="flex flex-col items-center gap-8">
+          <Skeleton className="h-10 w-64 max-w-full motion-reduce:animate-none" />
           <Skeleton className="h-48 w-full rounded-card motion-reduce:animate-none" />
         </div>
       </div>
-    </OverlayFrame>
+    </CheckoutFrame>
   );
 }

@@ -17,7 +17,7 @@ const messages: Partial<Record<ApiError["code"], string>> = {
 const tickets = (n: number) => `${String(n)} ${n === 1 ? "ticket" : "tickets"}`;
 
 /* Continue creates the hold (F4-AC3). It is aria-disabled, not disabled, at 0 tickets and while
-   pending, so it keeps focus. Errors show inline above it: the overlay hides toasts. */
+   pending, so it keeps focus. Errors show inline above it, next to the button. */
 export function ContinueButton({ count, pending, error, onContinue }: ContinueButtonProps) {
   const hintId = useId();
   const off = count === 0 || pending;
