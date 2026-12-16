@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check, Ticket } from "lucide-react";
 import type { Event } from "@tixora/shared";
-import { unavailableReason } from "@/features/event-details/availability";
+import { unavailableReason } from "@/lib/format";
 
 type GetTicketsProps = { event: Event };
 

@@ -21,7 +21,7 @@ Booking takes two focused steps and under two minutes, and never loses or double
 
 ## Uses (from F0)
 
-- API: `getEvent`, `createHold`, `getHold`, `releaseHold`, `createOrder`, `getOrder`, `getSession` (see Q-014)
+- API: `getEvent`, `quoteCart` (Q-041), `createHold`, `getHold`, `releaseHold`, `createOrder`, `getOrder`, `getSession` (see Q-014)
 - Components: `QuantityStepper`, `Perforation`, `QrCode`
 
 ## What to build

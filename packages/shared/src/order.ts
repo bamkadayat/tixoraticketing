@@ -24,6 +24,12 @@ export const orderLineSchema = z.object({
 });
 export type OrderLine = z.infer<typeof orderLineSchema>;
 
+export const MAX_TICKETS_PER_ORDER = 6;
+
+/* The cart's price before a hold exists; the fee comes from the API, not the UI (Q-022, Q-041). */
+export const quoteSchema = z.object({ subtotal: moneySchema, fee: moneySchema, total: moneySchema });
+export type Quote = z.infer<typeof quoteSchema>;
+
 /* Tickets reserved for one buyer for 30 minutes; the fee comes from the API (Q-007, Q-022). */
 export const holdSchema = z.object({
   id: z.string(),

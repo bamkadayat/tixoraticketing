@@ -34,7 +34,7 @@ All methods are built in F0 (`apps/web-app/src/lib/api`). If a method changes, c
 | `getEvent(idOrSlug)` | F3, F4 |
 | `getOrganizer(id)` | F3 |
 | `toggleSaved(eventId)` | F1, F3, F5 |
-| `createHold`, `getHold`, `releaseHold`, `createOrder`, `getOrder` | F4 |
+| `quoteCart`, `createHold`, `getHold`, `releaseHold`, `createOrder`, `getOrder` | F4 |
 | `listMyTickets(tab)` | F5 |
 | `getOrganizerStats()` | F6 |
 | `listOrganizerEvents()` | F6, F8 |
