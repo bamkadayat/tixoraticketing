@@ -1,19 +1,19 @@
+import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import type { Event, Hold } from "@tixora/shared";
+import { isStep } from "@/features/checkout/steps";
 import { api, ApiRequestError } from "@/lib/api";
 
 export type CheckoutStep = "tickets" | "pay" | "done";
 type Checkout = { event: Event; step: CheckoutStep; hold: Hold | null };
 type Search = Record<string, string | string[] | undefined>;
 
-const isStep = (value: unknown): value is CheckoutStep =>
-  value === "tickets" || value === "pay" || value === "done";
-
 const failedWith = (error: unknown, codes: string[]) =>
   error instanceof ApiRequestError && codes.includes(error.error.code);
 
-/* By slug or id (Q-018). Drafts aren't public, so they are Not Found like an unknown event. */
-async function loadEvent(idOrSlug: string): Promise<Event> {
+/* By slug or id (Q-018). Drafts aren't public, so they are Not Found like an unknown event. Cached per
+   request, so the page title and the page share one call. */
+export const loadEvent = cache(async (idOrSlug: string): Promise<Event> => {
   let event: Event;
   try {
     event = await api.getEvent(idOrSlug);
@@ -23,7 +23,7 @@ async function loadEvent(idOrSlug: string): Promise<Event> {
   }
   if (event.status === "draft") notFound();
   return event;
-}
+});
 
 /* A hold that is gone, expired or for another event can't be paid; null sends the buyer to step 1. */
 async function loadHold(id: string, eventId: string): Promise<Hold | null> {

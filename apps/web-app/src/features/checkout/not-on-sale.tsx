@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 /* Step 1 for an event that can't be booked: why, from `unavailableReason`, and a way back. No hold
-   exists yet, so Back to event leaves without asking, like Close. */
+   exists yet, so Back to event leaves without asking. */
 export function NotOnSale({ reason, eventHref }: { reason: string; eventHref: string }) {
   return (
     <section aria-labelledby="not-on-sale" className="mt-8 flex flex-col items-start gap-4">
