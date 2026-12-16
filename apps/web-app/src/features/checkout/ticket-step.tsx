@@ -5,8 +5,10 @@ import { MAX_TICKETS_PER_ORDER, type Event, type OrderLine } from "@tixora/share
 import { CartPanel } from "@/features/checkout/cart-panel";
 import { ContinueButton } from "@/features/checkout/continue-button";
 import { EveningPicker } from "@/features/checkout/evening-picker";
+import type { Released } from "@/features/checkout/load-checkout";
 import { NotOnSale } from "@/features/checkout/not-on-sale";
 import { QuoteRows } from "@/features/checkout/quote-rows";
+import { ReleasedNotice } from "@/features/checkout/released-notice";
 import { TierRow } from "@/features/checkout/tier-row";
 import { TrustStrip } from "@/features/checkout/trust-strip";
 import { useHold } from "@/features/checkout/use-hold";
@@ -23,17 +25,22 @@ const toLines = (counts: Counts): OrderLine[] =>
 const tickets = (n: number) => `${String(n)} ${n === 1 ? "ticket" : "tickets"}`;
 const sum = (counts: Counts) => Object.values(counts).reduce((total, n) => total + n, 0);
 
-type TicketStepProps = { event: Event; summary?: ReactNode };
+type TicketStepProps = { event: Event; released?: Released; summary?: ReactNode };
 
 /* Step 1 (F4-AC2, Q-042): an evening, the event summary band, tickets from several tiers, and the live
    cart in a tall side panel. The chosen tickets stay in this component, not the URL. The first evening
-   with tickets is chosen at the start; an event that is not on sale shows why instead. */
-export function TicketStep({ event, summary }: TicketStepProps) {
+   with tickets is chosen at the start, or a released hold's cart (F4-AC4); an event that is not on sale
+   shows why instead. The released notice goes away once the cart changes. */
+export function TicketStep({ event, released = null, summary }: TicketStepProps) {
+  const cart = released?.cart ?? null;
   const [dateId, setDateId] = useState(
-    () => (event.dates.find((d) => d.remaining > 0) ?? event.dates[0])?.id ?? "",
+    () => cart?.dateId ?? (event.dates.find((d) => d.remaining > 0) ?? event.dates[0])?.id ?? "",
   );
-  const [counts, setCounts] = useState<Counts>({});
-  const { quote, request } = useQuote(event.id);
+  const [counts, setCounts] = useState<Counts>(() =>
+    Object.fromEntries(cart?.lines.map((l) => [l.tierId, l.quantity]) ?? []),
+  );
+  const [notice, setNotice] = useState(released !== null);
+  const { quote, request } = useQuote(event.id, cart?.quote);
   const lines = toLines(counts);
   const hold = useHold({ eventId: event.id, slug: event.slug, dateId, lines });
   const date = event.dates.find((d) => d.id === dateId);
@@ -52,6 +59,7 @@ export function TicketStep({ event, summary }: TicketStepProps) {
   const update = (nextDateId: string, next: Counts) => {
     setDateId(nextDateId);
     setCounts(next);
+    setNotice(false);
     request(nextDateId, toLines(next));
   };
   const chooseEvening = (id: string) => {
@@ -61,6 +69,9 @@ export function TicketStep({ event, summary }: TicketStepProps) {
 
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      {notice ? (
+        <ReleasedNotice pending={hold.pending} onRetry={cart === null ? null : hold.onContinue} />
+      ) : null}
       <div className="flex min-w-0 flex-col gap-6">
         {event.dates.length > 1 ? (
           <EveningPicker event={event} dateId={dateId} onChange={chooseEvening} />
