@@ -6,8 +6,8 @@ Last updated: 2026-12-16
 
 ## Now
 
-**Milestone: M3 – Purchase journey UI.** M2 is done: F0 is live at `billett.bamtechs.com` (tag `v0.2.0`).
-**Next step:** F3 – Event details (#123): slices #124, #125, #126; the web-agent builds #124 first.
+**Milestone: M3 – Purchase journey UI.** Every M3 feature (F1–F5) is merged and its GitHub milestone is closed.
+**Next step:** tag `v0.3.0` to mark M3 done, then plan M4 – Real purchase path. Unscheduled: F2 week/day views (#113).
 
 ## Milestones
 
@@ -67,16 +67,16 @@ Status values: Not started · In progress · Done (release tag pushed).
 
 ## Features
 
-All briefs are written. F0, F1 and F2 are merged; F3 is in progress.
+All briefs are written. F0–F5 are merged; F6–F10 come with M5 and M6.
 
 | ID | Feature | Milestone | Agent | Open questions | Parent issue | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | [F0](features/F0-foundation.md) | Foundation | M2 | foundation-agent | – | #21 | Merged |
 | [F1](features/F1-home.md) | Home | M3 | web-agent | – | #78 | Merged |
 | [F2](features/F2-explore.md) | Explore | M3 | web-agent | Q-005, Q-013, Q-028 | #98 | Merged |
-| [F3](features/F3-event-details.md) | Event details | M3 | web-agent | Q-028 | #123 | In progress |
-| [F4](features/F4-checkout.md) | Checkout | M3 | web-agent | Q-015, Q-029 | – | Not started |
-| [F5](features/F5-my-tickets.md) | My tickets | M3 | web-agent | Q-028 | – | Not started |
+| [F3](features/F3-event-details.md) | Event details | M3 | web-agent | Q-028 | #123 | Merged |
+| [F4](features/F4-checkout.md) | Checkout | M3 | web-agent | Q-029 | #149 | Merged |
+| [F5](features/F5-my-tickets.md) | My tickets | M3 | web-agent | Q-028 | #176 | Merged |
 | [F6](features/F6-organizer-dashboard.md) | Organizer dashboard | M6 | web-agent | – | – | Not started |
 | [F7](features/F7-event-editor.md) | Event editor | M6 | web-agent | Q-027, Q-028 | – | Not started |
 | [F8](features/F8-check-in.md) | Check-in | M6 | web-agent | Q-028 | – | Not started |
@@ -90,9 +90,8 @@ Q-029 (states without a mockup) applies to every feature.
 
 | What | IDs | Needed before |
 | --- | --- | --- |
-| Event link field in the editor, mockup extras, missing states | Q-027, Q-028, Q-029 | M3 |
-| Closing checkout | Q-015 | F4 (M3) |
-| Filters | Q-005, Q-013 | F2 (M3) |
+| Event link field in the editor, mockup extras, missing states | Q-027, Q-028, Q-029 | M6 |
+| Filters | Q-005, Q-013 | F2 week/day views (#113) |
 
 Details and the "default for now" for each: [decisions/questions.md](decisions/questions.md).
 
@@ -100,6 +99,12 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-16 – M3: all F1–F5 issues closed; GitHub milestone closed, tag `v0.3.0` not pushed yet
+- 2026-12-16 – F5 – My tickets done (#176): tabs, order stubs, empty states (#177), real QR codes with lean-qr (#178), Add to calendar `.ics`, directions, share (#179), ticket pass dialog (#180); mock seeds saved events and sorts by date (#190)
+- 2026-12-16 – F4: Review and pay redesign from mockups 06b/06c with a three-step stepper (Q-043): desktop (#183), mobile with a sticky Pay bar (#184)
+- 2026-12-16 – F4 – Checkout done (#149): checkout as a page (Q-042), tickets and live cart (#151, #166), hold on Continue (#157), details and Pay (#152), countdown and release (#170), waiting and confirmation (#153); `quoteCart` in the mock (#155)
+- 2026-12-16 – F3 – Event details done (#123): event page and hero (#124), price card (#125), about, organizer, accessibility and ask (#126)
+- 2026-12-16 – Shared: two-colour headings keep the space between their parts for screen readers (#174); home and hero spacing fixes (#142, #145, #147)
 - 2026-12-16 – F3 – Event details started: parent #123, slices #124–#126
 - 2026-12-15 – F1: hero background video, 4 s Pexels loop with pause button; photo for reduced motion, Save-Data and no JS (Q-039, #119); Dockerfile copies `public/` (#121)
 - 2026-12-15 – F2 – Explore done (#98): results, search and sort (#99), filters (#100), grid and list views (#101), month calendar (#102, fixes #117). Week/day views moved to #113
