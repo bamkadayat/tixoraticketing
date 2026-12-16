@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { MyTicketsPage } from "@/features/my-tickets/my-tickets-page";
+import { parseTab } from "@/features/my-tickets/tickets-url";
 
 export const metadata: Metadata = { title: "My tickets – Tixora" };
 
-/* Route stub (F0 task 10). F5 replaces it. */
-export default function Page() {
-  return <h1 className="font-heading text-4xl font-bold">My tickets</h1>;
+export default async function Page({ searchParams }: PageProps<"/tickets">) {
+  return <MyTicketsPage tab={parseTab((await searchParams).tab)} />;
 }
