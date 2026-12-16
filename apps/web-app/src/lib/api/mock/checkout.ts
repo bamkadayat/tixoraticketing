@@ -1,3 +1,4 @@
+import type { Order } from "@tixora/shared";
 import type { CheckoutApi, TicketsApi } from "../types.ts";
 import { saved } from "./events.ts";
 import { events } from "./fixtures/events.ts";
@@ -20,6 +21,9 @@ export const checkoutApi: CheckoutApi = {
 };
 
 const lastEnd = (eventId: string) => Date.parse(findEvent(eventId).dates.at(-1)?.endsAt ?? "");
+/* When the order's evening starts, for sorting: Upcoming soonest first, Past most recent first. */
+const startOf = (order: Order) =>
+  Date.parse(findEvent(order.eventId).dates.find((d) => d.id === order.dateId)?.startsAt ?? "");
 
 /* The mock has one attendee, so every confirmed order is "mine". Real ownership by email arrives in M5 (Q-010). */
 export const ticketsApi: TicketsApi = {
@@ -29,6 +33,7 @@ export const ticketsApi: TicketsApi = {
       const now = Date.now();
       const mine = [...orders.values()]
         .filter((r) => r.order.status === "confirmed" && lastEnd(r.order.eventId) < now === (tab === "past"))
+        .sort((a, b) => (startOf(a.order) - startOf(b.order)) * (tab === "past" ? -1 : 1))
         .map((r) => ({ order: r.order, event: findEvent(r.order.eventId), tickets: r.tickets }));
       return { tab, orders: mine };
     }),
