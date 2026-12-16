@@ -22,7 +22,7 @@ export function CheckoutHeader({ step, eventHref, holdId = null }: CheckoutHeade
   const label = `Step ${String(n)} of 2`;
 
   return (
-    <header className="border-b border-gray-200">
+    <header className="border-b border-gray-200 print:hidden">
       <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between gap-4 px-4 md:px-6">
         <Logo compact />
         {n === null ? null : <p className="text-sm font-semibold text-muted">{label}</p>}
