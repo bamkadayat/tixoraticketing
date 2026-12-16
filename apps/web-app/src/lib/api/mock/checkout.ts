@@ -1,12 +1,13 @@
 import type { CheckoutApi, TicketsApi } from "../types.ts";
 import { saved } from "./events.ts";
 import { events } from "./fixtures/events.ts";
-import { dropHold, findEvent, findHold, placeHold } from "./holds.ts";
+import { dropHold, findEvent, findHold, placeHold, quoteCart } from "./holds.ts";
 import { once } from "./idempotency.ts";
 import { findOrder, orders, placeOrder } from "./orders.ts";
 import { respond } from "./respond.ts";
 
 export const checkoutApi: CheckoutApi = {
+  quoteCart: (eventId, dateId, lines) => respond(() => quoteCart(eventId, dateId, lines)),
   createHold: (eventId, dateId, lines, key) =>
     respond(() => once(key, () => placeHold(eventId, dateId, lines))),
   getHold: (id) => respond(() => findHold(id)),

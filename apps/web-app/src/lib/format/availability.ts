@@ -1,5 +1,5 @@
 import type { Event, EventStatus } from "@tixora/shared";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime } from "./dates.ts";
 
 type Reason = (event: Event) => string | null;
 

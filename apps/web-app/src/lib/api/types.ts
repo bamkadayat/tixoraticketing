@@ -16,6 +16,7 @@ import type {
   Page,
   PageQuery,
   PublishWhen,
+  Quote,
   QueueStats,
   Ticket,
   User,
@@ -48,6 +49,8 @@ export type CreatedOrder = { order: Order; checkoutUrl: string };
 
 /* Write calls take an idempotency key: the same key returns the first result (Q-003). */
 export interface CheckoutApi {
+  /* The live cart's subtotal, fee and total before a hold exists (Q-022, Q-041). Read only: no key. */
+  quoteCart(eventId: string, dateId: string, lines: OrderLine[]): Promise<Quote>;
   createHold(eventId: string, dateId: string, lines: OrderLine[], idempotencyKey: string): Promise<Hold>;
   getHold(id: string): Promise<Hold>;
   releaseHold(id: string): Promise<void>;
