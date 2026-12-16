@@ -1,10 +1,16 @@
 "use server";
 
-import { holdSchema, type ApiError, type OrderLine } from "@tixora/shared";
+import { attendeeSchema, holdSchema, type ApiError, type Attendee, type OrderLine } from "@tixora/shared";
 import { api, ApiRequestError } from "@/lib/api";
 
 type HoldInput = { eventId: string; dateId: string; lines: OrderLine[]; key: string };
 type HoldResult = { holdId: string } | { error: ApiError["code"] };
+type PayInput = { holdId: string; attendee: Attendee; key: string };
+type PayResult = { checkoutUrl: string } | { error: ApiError["code"] };
+
+const codeOf = (error: unknown): ApiError["code"] =>
+  error instanceof ApiRequestError ? error.error.code : "CONFLICT";
+const isKey = (key: unknown) => typeof key === "string" && key !== "";
 
 const cartSchema = holdSchema.pick({ eventId: true, dateId: true, lines: true });
 
@@ -12,13 +18,25 @@ const cartSchema = holdSchema.pick({ eventId: true, dateId: true, lines: true })
    its code, so the buyer keeps the cart and sees why inline. */
 export async function holdTickets(input: HoldInput): Promise<HoldResult> {
   const cart = cartSchema.safeParse(input);
-  if (!cart.success || typeof input.key !== "string" || input.key === "")
-    return { error: "VALIDATION_FAILED" };
+  if (!cart.success || !isKey(input.key)) return { error: "VALIDATION_FAILED" };
   try {
     const { eventId, dateId, lines } = cart.data;
     return { holdId: (await api.createHold(eventId, dateId, lines, input.key)).id };
   } catch (error) {
-    return { error: error instanceof ApiRequestError ? error.error.code : "CONFLICT" };
+    return { error: codeOf(error) };
+  }
+}
+
+/* Pay (F4-AC3, Q-001): creates the order as pending_payment with the buyer's idempotency key (Q-003).
+   The page then goes to the order's checkout URL: the waiting and confirmation step (#153). */
+export async function payOrder(input: PayInput): Promise<PayResult> {
+  const attendee = attendeeSchema.safeParse(input.attendee);
+  if (!attendee.success || typeof input.holdId !== "string" || !isKey(input.key))
+    return { error: "VALIDATION_FAILED" };
+  try {
+    return { checkoutUrl: (await api.createOrder(input.holdId, attendee.data, input.key)).checkoutUrl };
+  } catch (error) {
+    return { error: codeOf(error) };
   }
 }
 

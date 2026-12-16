@@ -2,8 +2,6 @@ import { useId, type ReactNode } from "react";
 import { ShoppingCart } from "lucide-react";
 import type { EventDate, OrderLine, TicketTier } from "@tixora/shared";
 import { AccentBar } from "@/features/checkout/accent-bar";
-import { QuoteRows } from "@/features/checkout/quote-rows";
-import type { QuoteState } from "@/features/checkout/use-quote";
 import { formatDateTime, formatMoney } from "@/lib/format";
 
 type CartPanelProps = {
@@ -12,23 +10,21 @@ type CartPanelProps = {
   timeZone: string;
   lines: OrderLine[];
   count: number;
-  quote: QuoteState;
-  onRetry: () => void;
+  title: string;
   children: ReactNode;
 };
 
-const tickets = (n: number) => `${String(n)} ${n === 1 ? "ticket" : "tickets"}`;
-
-/* The live cart (mockup 05) in a tall grey panel as tall as the tiers column; on desktop its content
-   stays in view while the tiers scroll (Q-042). Continue and the trust strip are its children. */
-export function CartPanel({ tiers, date, timeZone, lines, count, quote, onRetry, children }: CartPanelProps) {
+/* The cart (mockup 05) or order summary (mockup 06) in a tall grey panel as tall as the left column; on
+   desktop its content stays in view while that column scrolls (Q-042). Prices and the step's action
+   are its children. */
+export function CartPanel({ tiers, date, timeZone, lines, count, title, children }: CartPanelProps) {
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} className="rounded-card bg-gray-50 p-6 md:p-8">
       <div className="flex flex-col gap-4 lg:sticky lg:top-8">
         <h2 id={headingId} className="flex items-center gap-2 font-heading text-xl font-bold">
           <ShoppingCart className="size-5 text-action" aria-hidden="true" />
-          Your cart ({tickets(count)})
+          {title}
         </h2>
         <p className="text-sm text-muted">{formatDateTime(date.startsAt, timeZone)}</p>
         {count === 0 ? (
@@ -52,7 +48,6 @@ export function CartPanel({ tiers, date, timeZone, lines, count, quote, onRetry,
             })}
           </ul>
         )}
-        <QuoteRows quote={quote} onRetry={onRetry} />
         {children}
       </div>
     </section>

@@ -6,6 +6,7 @@ import { CartPanel } from "@/features/checkout/cart-panel";
 import { ContinueButton } from "@/features/checkout/continue-button";
 import { EveningPicker } from "@/features/checkout/evening-picker";
 import { NotOnSale } from "@/features/checkout/not-on-sale";
+import { QuoteRows } from "@/features/checkout/quote-rows";
 import { TierRow } from "@/features/checkout/tier-row";
 import { TrustStrip } from "@/features/checkout/trust-strip";
 import { useHold } from "@/features/checkout/use-hold";
@@ -19,6 +20,7 @@ const toLines = (counts: Counts): OrderLine[] =>
     .filter(([, quantity]) => quantity > 0)
     .map(([tierId, quantity]) => ({ tierId, quantity }));
 
+const tickets = (n: number) => `${String(n)} ${n === 1 ? "ticket" : "tickets"}`;
 const sum = (counts: Counts) => Object.values(counts).reduce((total, n) => total + n, 0);
 
 type TicketStepProps = { event: Event; summary?: ReactNode };
@@ -64,7 +66,6 @@ export function TicketStep({ event, summary }: TicketStepProps) {
           <EveningPicker event={event} dateId={dateId} onChange={chooseEvening} />
         ) : null}
         {summary}
-        <p className="text-muted">Add tickets from several tiers, up to {MAX_TICKETS_PER_ORDER} per order.</p>
         <ul className="flex flex-col divide-y divide-gray-200" aria-label="Ticket tiers">
           {event.tiers.map((tier, index) => {
             const value = counts[tier.id] ?? 0;
@@ -91,11 +92,14 @@ export function TicketStep({ event, summary }: TicketStepProps) {
         timeZone={event.timeZone}
         lines={lines}
         count={count}
-        quote={quote}
-        onRetry={() => {
-          request(dateId, lines);
-        }}
+        title={`Your cart (${tickets(count)})`}
       >
+        <QuoteRows
+          quote={quote}
+          onRetry={() => {
+            request(dateId, lines);
+          }}
+        />
         <ContinueButton count={count} {...hold} />
         <TrustStrip />
       </CartPanel>
