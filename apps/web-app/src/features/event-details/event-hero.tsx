@@ -8,8 +8,11 @@ import { HeroTags } from "@/features/event-details/hero-tags";
 
 type EventHeroProps = { event: Event };
 
-/* The title's last word is the accent line (mockup 04: "Winter Light / Festival"). */
+/* The accent line is what follows " – " or ": " ("Nattlys Trio – / Winter Session"), otherwise the
+   last word (mockup 04: "Winter Light / Festival"). */
 function splitTitle(title: string): { bold?: string; accent: string } {
+  const part = /^(.+?(?: –|:)) (.+)$/.exec(title.trim());
+  if (part?.[1] !== undefined && part[2] !== undefined) return { bold: part[1], accent: part[2] };
   const at = title.trim().lastIndexOf(" ");
   return at === -1 ? { accent: title } : { bold: title.slice(0, at), accent: title.slice(at + 1) };
 }
