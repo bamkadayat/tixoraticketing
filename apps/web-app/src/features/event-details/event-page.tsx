@@ -1,13 +1,14 @@
 import type { Event } from "@tixora/shared";
 import { CoverImage } from "@/components/common/cover-image";
 import { EventHero } from "@/features/event-details/event-hero";
+import { PriceCard } from "@/features/event-details/price-card";
 
 type EventPageProps = { event: Event };
 
 /* Page frame for mockup 04. Mobile: one column with 24px sides. From lg, the tracks are side | content |
    gap | 360px card column | side, sized so the content lines up with the 1180px navbar.
    Row 1 is the hero: a full-width photo backdrop with the text in the content column; on desktop the
-   price card (#125) goes beside it with col-start-4 row-start-1. Later sections (#126) go in row 2.
+   price card sits beside it in the card column. Later sections (#126) go in row 2.
    DOM order is hero, price card, sections, so on mobile the card sits directly under the hero
    (F3-AC6). */
 export function EventPage({ event }: EventPageProps) {
@@ -21,6 +22,7 @@ export function EventPage({ event }: EventPageProps) {
         <div className="absolute inset-0 -z-10 bg-primary/85" />
       </div>
       <EventHero event={event} />
+      <PriceCard event={event} />
     </div>
   );
 }
