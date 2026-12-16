@@ -49,7 +49,7 @@ Commit after each numbered task.
      shrink together. The navbar uses `width: 100%` and `box-sizing: border-box`, with no fixed width
      or height, so its items can wrap on small screens.
 9. **Common components:** `TicketCard`, `Perforation`, `StatusTag`, `DateBox`, `AccentHeading`
-   (light + bold words with an accent word), `QrCode` (deterministic SVG from a code, placeholder pattern),
+   (light + bold words with an accent word), `QrCode` (a real, scannable QR code drawn with `lean-qr`, Q-034),
    `EmptyState`, `ErrorState`, `LoadingGrid`, `QuantityStepper` (− 2 + for ticket tiers), `StepList` (step sidebar), `VerifiedBadge` ("Verified organizer", Q-035).
 10. **Route stubs** for every route in [the product overview](../product/overview.md#screens), each rendering its `h1`.
 11. **Testing setup** (Vitest + RTL + jsdom) and **CI** (GitHub Actions: install, typecheck, lint, test).
