@@ -17,7 +17,7 @@ Visitors understand Tixora in seconds and start searching or browsing right away
 
 - `apps/web-app/src/features/home/**`
 - `apps/web-app/public/home/**` (the hero video, Q-039)
-- `apps/web-app/src/app/(home)/page.tsx`, `loading.tsx`, `error.tsx` (the `(home)` layout itself is F0's)
+- `apps/web-app/src/app/(hero)/page.tsx`, `loading.tsx`, `error.tsx` (the `(hero)` layout itself is F0's)
 
 ## Uses (from F0)
 
