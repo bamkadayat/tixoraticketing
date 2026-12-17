@@ -2,6 +2,8 @@
 services:
   postgres:
     image: postgres:18-alpine
+    # Docker's 64 MB default breaks parallel queries on large seeds.
+    shm_size: 256mb
     environment:
       POSTGRES_USER: tixora
       POSTGRES_PASSWORD: tixora

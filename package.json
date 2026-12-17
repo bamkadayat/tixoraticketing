@@ -16,7 +16,9 @@
     "test": "vitest run",
     "knip": "knip",
     "design:check": "! grep -rniE 'gradient|shadow|bg-(linear|radial|conic)' apps/web-app/src --include='*.ts' --include='*.tsx' | grep -viE 'shadow-none'",
-    "analyze": "pnpm --filter @tixora/web-app analyze"
+    "analyze": "pnpm --filter @tixora/web-app analyze",
+    "db:migrate": "pnpm --filter @tixora/db migrate",
+    "db:reset": "pnpm --filter @tixora/db reset"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
