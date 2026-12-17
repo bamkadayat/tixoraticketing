@@ -106,7 +106,8 @@ on millions of rows. Example: [db-patterns.md](db-patterns.md).
 2. **Whitelisted syntax.** Sort columns, directions and any other SQL syntax come from a fixed map in code,
    keyed by a validated enum, e.g. `` { date: Prisma.sql`starts_at` } ``.
 3. **Validated input.** Every query input goes through its shared Zod schema first: types, enums, ranges, a
-   maximum text length, and `limit` between 1 and 50.
+   maximum text length, and `limit` between 1 and 50 (100 for now, while the Explore calendar loads a month at
+   once: Q-049).
 4. **Authorization in SQL.** The owner or user ID is part of the `WHERE` clause, never filtered in JS afterwards.
 5. **Least privilege.** The app's database role can read and write rows but not change the schema; migrations
    use their own role. The app role has a 5 s `statement_timeout`.

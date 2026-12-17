@@ -18,6 +18,20 @@ jobs:
     name: Checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # A throwaway database for the API tests (R-TEST-10); the same local-only settings as docker-compose.yml.
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: tixora
+          POSTGRES_PASSWORD: tixora
+          POSTGRES_DB: tixora
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U tixora" --health-interval 2s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://tixora:tixora@localhost:5433/tixora
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,6 +49,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm format:check
+      - run: pnpm db:migrate
       - run: pnpm test
       - run: pnpm knip
       - run: pnpm design:check

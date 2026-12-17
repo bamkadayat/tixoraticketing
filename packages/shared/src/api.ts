@@ -11,6 +11,8 @@ export const errorCodeSchema = z.enum([
   "HOLD_EXPIRED",
   "RATE_LIMITED",
   "CONFLICT",
+  /* An unexpected server failure; the message is generic and the cause is only logged (Q-049). */
+  "INTERNAL_ERROR",
 ]);
 export type ErrorCode = z.infer<typeof errorCodeSchema>;
 
@@ -21,10 +23,11 @@ export const apiErrorSchema = z.object({
 });
 export type ApiError = z.infer<typeof apiErrorSchema>;
 
-/* Cursor pagination: `?limit=20&cursor=…` in, `{ items, nextCursor }` out (Q-004). */
+/* Cursor pagination: `?limit=20&cursor=…` in, `{ items, nextCursor }` out (Q-004).
+   The limit goes to 100, not R-DB-3's 50, while the Explore calendar loads a month at once (Q-049). */
 export const pageQuerySchema = z.object({
   limit: z.coerce.number().pipe(z.int().min(1).max(100)).default(20),
-  cursor: z.string().optional(),
+  cursor: z.string().max(200).optional(),
 });
 export type PageQuery = z.infer<typeof pageQuerySchema>;
 
@@ -43,7 +46,7 @@ const dropBlank = (value: unknown) =>
 export const eventFiltersSchema = z.preprocess(
   dropBlank,
   z.object({
-    q: z.string().trim().min(1).optional(),
+    q: z.string().trim().min(1).max(100).optional(),
     category: categorySchema.optional(),
     city: citySchema.optional(),
     from: z.iso.date().optional(),
