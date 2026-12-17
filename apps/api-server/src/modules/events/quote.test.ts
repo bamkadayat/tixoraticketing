@@ -3,10 +3,11 @@ import request from "supertest";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { createApp } from "../../app.ts";
 import { testDb } from "../../test/database.ts";
+import { unusedPayments } from "../../test/fake-stripe.ts";
 
 /* Supertest against Postgres (R-TEST-10). The test adds its own rows and removes them afterwards. */
 const db = testDb();
-const app = createApp(db);
+const app = createApp(db, unusedPayments());
 const id = `t1-${randomUUID().slice(0, 8)}`;
 
 beforeAll(async () => {

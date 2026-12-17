@@ -4,11 +4,13 @@ import { errorHandler, routeNotFound } from "./middleware/errors.ts";
 import { requestId } from "./middleware/request-id.ts";
 import { eventsRouter } from "./modules/events/routes.ts";
 import { holdsRouter } from "./modules/holds/routes.ts";
+import { ordersRouter } from "./modules/orders/routes.ts";
+import type { Payments } from "./modules/payments/stripe.ts";
 
 /* APP_VERSION is the deployed commit; the deploy smoke test waits for it. */
 const version = process.env["APP_VERSION"] ?? "dev";
 
-export function createApp(db: Db): Express {
+export function createApp(db: Db, payments: Payments): Express {
   const app = express();
   app.disable("x-powered-by");
   app.use(requestId);
@@ -24,6 +26,7 @@ export function createApp(db: Db): Express {
 
   app.use("/api/v1", eventsRouter(db));
   app.use("/api/v1", holdsRouter(db));
+  app.use("/api/v1", ordersRouter(db, payments));
 
   /* Q-002: every error uses the shared shape { code, message, details? }. */
   app.use(routeNotFound);
