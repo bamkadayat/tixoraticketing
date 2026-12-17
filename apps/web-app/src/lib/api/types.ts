@@ -2,6 +2,7 @@ import type {
   Attendee,
   CheckInResult,
   CheckInSummary,
+  CreatedOrder,
   DraftStep,
   DraftStepData,
   Event,
@@ -44,8 +45,7 @@ export interface EventsApi {
   toggleSaved(eventId: string): Promise<{ saved: boolean }>;
 }
 
-/* Q-001: the order starts as pending_payment; the buyer pays at checkoutUrl. */
-export type CreatedOrder = { order: Order; checkoutUrl: string };
+export type { CreatedOrder };
 
 /* Write calls take an idempotency key: the same key returns the first result (Q-003). */
 export interface CheckoutApi {

@@ -18,6 +18,8 @@ export const errorCodeSchema = z.enum([
   "CONFLICT",
   /* An unexpected server failure; the message is generic and the cause is only logged (Q-049). */
   "INTERNAL_ERROR",
+  /* The payment provider failed or timed out (HTTP 503); the same request can be sent again (Q-051). */
+  "PAYMENT_UNAVAILABLE",
 ]);
 export type ErrorCode = z.infer<typeof errorCodeSchema>;
 

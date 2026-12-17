@@ -12,9 +12,9 @@ export type User = z.infer<typeof userSchema>;
 
 /* The buyer's details at checkout. Guests can buy; the order belongs to this email (Q-010). */
 export const attendeeSchema = z.object({
-  name: z.string().trim().min(1),
-  email: z.email(),
-  phone: z.string().trim().min(1).optional(),
+  name: z.string().trim().min(1).max(100),
+  email: z.email().max(254),
+  phone: z.string().trim().min(1).max(30).optional(),
 });
 export type Attendee = z.infer<typeof attendeeSchema>;
 
@@ -70,6 +70,17 @@ export const orderSchema = z.object({
   createdAt: isoDateTime,
 });
 export type Order = z.infer<typeof orderSchema>;
+
+/* POST /orders: pay for an active hold; amounts come from the database, never the request (Q-001, Q-051). */
+export const createOrderRequestSchema = z.object({
+  holdId: z.string().min(1).max(64),
+  attendee: attendeeSchema,
+});
+export type CreateOrderRequest = z.infer<typeof createOrderRequestSchema>;
+
+/* The order starts as pending_payment; the buyer pays at checkoutUrl (Q-001). */
+export const createdOrderSchema = z.object({ order: orderSchema, checkoutUrl: z.string().min(1) });
+export type CreatedOrder = z.infer<typeof createdOrderSchema>;
 
 export const ticketSchema = z.object({
   id: z.string(),
