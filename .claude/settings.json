@@ -9,7 +9,8 @@
       "Bash(*prisma db push*)",
       "Bash(*--accept-data-loss*)",
       "Bash(*--force-reset*)",
-      "Bash(*psql*)"
+      "Bash(psql*)",
+      "Bash(docker * psql*)"
     ]
   }
 }
