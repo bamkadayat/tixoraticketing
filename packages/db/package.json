@@ -15,7 +15,8 @@
     "migrate": "prisma migrate deploy",
     "reset": "node src/reset.ts",
     "seed": "node src/seed/seed.ts",
-    "seed:large": "node src/seed/large.ts"
+    "seed:large": "node src/seed/large.ts",
+    "seed:load": "node src/seed/load.ts"
   },
   "exports": {
     ".": "./src/index.ts"

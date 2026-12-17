@@ -9,5 +9,6 @@
         "src/components/common/*.tsx"
       ]
     }
-  }
+  },
+  "ignoreFiles": ["load/**"]
 }
