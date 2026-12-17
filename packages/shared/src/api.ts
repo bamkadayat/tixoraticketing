@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { categorySchema, citySchema } from "./common.ts";
 
+/* The `Idempotency-Key` header every write sends; a UUID fits (Q-003, Q-050). */
+export const idempotencyKeySchema = z
+  .string()
+  .regex(/^[A-Za-z0-9_-]{8,200}$/, "Use 8 to 200 letters, digits, - or _");
+
 /* Every API error has this shape (Q-002). */
 export const errorCodeSchema = z.enum([
   "VALIDATION_FAILED",
