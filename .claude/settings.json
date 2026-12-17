@@ -2,5 +2,15 @@
   "attribution": {
     "commit": "",
     "pr": ""
+  },
+  "permissions": {
+    "deny": [
+      "Bash(*prisma migrate reset*)",
+      "Bash(*prisma db push*)",
+      "Bash(*--accept-data-loss*)",
+      "Bash(*--force-reset*)",
+      "Bash(psql*)",
+      "Bash(docker * psql*)"
+    ]
   }
 }

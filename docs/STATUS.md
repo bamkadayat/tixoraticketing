@@ -7,7 +7,7 @@ Last updated: 2026-12-16
 ## Now
 
 **Milestone: M4 – Real purchase path.** M3 is done (tag `v0.3.0`): F1–F5 run against the mock.
-**Next step:** B1 – Data model and events API; the api-agent plans its first slice. Briefs B1–B5 and R-SQL are written.
+**Next step:** B1 – Data model and events API; the api-agent plans its first slice. Briefs B1–B5, R-DB and R-MIG are written.
 
 ## Milestones
 
@@ -103,7 +103,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
-- 2026-12-17 – M4 started: backend briefs B1–B5, R-SQL rules (clean schema, indexed queries, no SQL injection), Q-044–Q-048 (Postgres queue first, My tickets on the mock until M5, no emails yet, k6, Stripe settings)
+- 2026-12-17 – M4 started: backend briefs B1–B5, R-SQL rules (since replaced by R-DB and R-MIG; clean schema, indexed queries, no SQL injection), Q-044–Q-048 (Postgres queue first, My tickets on the mock until M5, no emails yet, k6, Stripe settings)
 - 2026-12-16 – M3 done: tag `v0.3.0`. F2 week/day views and category colours (#113) closed as not planned: the month view is enough
 - 2026-12-16 – F5 – My tickets done (#176): tabs, order stubs, empty states (#177), real QR codes with lean-qr (#178), Add to calendar `.ics`, directions, share (#179), ticket pass dialog (#180); mock seeds saved events and sorts by date (#190)
 - 2026-12-16 – F4: Review and pay redesign from mockups 06b/06c with a three-step stepper (Q-043): desktop (#183), mobile with a sticky Pay bar (#184)

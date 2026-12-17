@@ -39,6 +39,22 @@ The docs are the source of truth. If they don't answer something, ask; don't gue
 - Before finishing: delete anything unused, run `pnpm knip`, and for UI changes check the bundle report
   (`pnpm analyze`, opens on port 3005). (R-CODE-14, R-PERF-7)
 
+## Database (R-DB, from M4)
+
+- Parameterized queries only: Prisma Client or tagged `$queryRaw`. Never `$queryRawUnsafe`, `$executeRawUnsafe`,
+  `Prisma.raw` or string-built SQL. Sort columns and directions come from a whitelist map.
+- Search, filters, sorting and pagination run in SQL with indexes; keyset pagination, no `OFFSET`, no N+1.
+- Every new list or search query shows `EXPLAIN (ANALYZE, BUFFERS)` on the 1M-row seed in its PR (under 100 ms).
+- Example: `docs/engineering/db-patterns.md`.
+
+## Migrations (R-MIG, from M4)
+
+- Additive only. Renames and type changes by expand and contract; a new `NOT NULL` column in three steps.
+- Never write destructive SQL (drop, truncate, unbounded delete or update). Removing data is human-only,
+  in a PR labelled `destructive-migration`.
+- Create with `prisma migrate dev --create-only` and read the SQL. Never edit a merged migration.
+- Never `migrate reset`, `db push`, `--accept-data-loss` or `--force-reset` on a shared database.
+
 ## Where things live
 
 - Frontend: `apps/web-app/src/` – `app/` (thin routes), `features/<name>/`, `components/`, `lib/`

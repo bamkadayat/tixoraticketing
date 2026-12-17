@@ -2,6 +2,9 @@ import js from "@eslint/js";
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
+const rawSql =
+  "Use Prisma Client or a tagged $queryRaw`…`; sort columns from a whitelist map (R-DB-1, R-DB-2).";
+
 /* Feature folders from the briefs (docs/features). */
 const features = [
   "home",
@@ -60,6 +63,13 @@ export default defineConfig(
       "max-depth": ["error", 3],
       /* Allows `const { remaining, ...date } = d` to drop a field. */
       "@typescript-eslint/no-unused-vars": ["error", { ignoreRestSiblings: true }],
+      /* R-DB-1: values always go in as parameters; these three turn a string into SQL. */
+      "no-restricted-properties": [
+        "error",
+        { property: "$queryRawUnsafe", message: rawSql },
+        { property: "$executeRawUnsafe", message: rawSql },
+        { object: "Prisma", property: "raw", message: rawSql },
+      ],
     },
   },
   /* Import boundaries (R-OWN-3, R-OWN-5): no feature imports another, shared code never imports features,

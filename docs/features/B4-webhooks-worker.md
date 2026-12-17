@@ -6,7 +6,7 @@
 | **Branch** | `feat/B4-<issue>-<slug>`, one per slice |
 | **Routes** | `POST /api/v1/webhooks/stripe`; the worker's `GET /health` |
 | **Depends on** | B3 |
-| **Decisions** | ADR-003, ADR-004 (amended by Q-044), ADR-006, Q-009, Q-048, R-SQL |
+| **Decisions** | ADR-003, ADR-004 (amended by Q-044), ADR-006, Q-009, Q-048, R-DB, R-MIG |
 
 ## Goal
 
