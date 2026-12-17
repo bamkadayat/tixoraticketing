@@ -6,8 +6,8 @@ Last updated: 2026-12-16
 
 ## Now
 
-**M3 – Purchase journey UI is done** (tag `v0.3.0`): F1–F5 run against the mock at `billett.bamtechs.com`.
-**Next step:** plan M4 – Real purchase path.
+**Milestone: M4 – Real purchase path.** M3 is done (tag `v0.3.0`): F1–F5 run against the mock.
+**Next step:** B1 – Data model and events API; the api-agent plans its first slice. Briefs B1–B5 and R-SQL are written.
 
 ## Milestones
 
@@ -17,7 +17,7 @@ Last updated: 2026-12-16
 | M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | Done |
 | M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | Done |
 | M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` | Done |
-| M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | Not started |
+| **M4 – Real purchase path** | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | **In progress** |
 | M5 – Authentication | F10 + backend: email links, then Google | `v0.5.0` | Not started |
 | M6 – Organizer and owner | F6–F9 on the real API, live updates (SSE) | `v0.6.0` | Not started |
 | M7 – AI features | Smart search and event assistant, with evaluation sets | `v0.7.0` | Not started |
@@ -82,6 +82,11 @@ All briefs are written. F0–F5 are merged; F6–F10 come with M5 and M6.
 | [F8](features/F8-check-in.md) | Check-in | M6 | web-agent | Q-028 | – | Not started |
 | [F9](features/F9-operations.md) | Operations | M6 | web-agent | Q-028 | – | Not started |
 | [F10](features/F10-sign-in.md) | Sign in | M5 | web-agent | – | – | Not started |
+| [B1](features/B1-data-events.md) | Data model and events API | M4 | api-agent | – | – | Not started |
+| [B2](features/B2-holds-stock.md) | Holds and stock | M4 | api-agent | – | – | Not started |
+| [B3](features/B3-orders-checkout.md) | Orders and Stripe Checkout | M4 | api-agent | – | – | Not started |
+| [B4](features/B4-webhooks-worker.md) | Stripe webhooks, outbox and worker | M4 | api-agent | – | – | Not started |
+| [B5](features/B5-web-real-api.md) | Web app on the real API | M4 | foundation, web-agent | – | – | Not started |
 
 Status values: Not started · In progress (first slice open) · In review · Merged (parent issue closed).
 Q-029 (states without a mockup) applies to every feature.
@@ -98,6 +103,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-17 – M4 started: backend briefs B1–B5, R-SQL rules (clean schema, indexed queries, no SQL injection), Q-044–Q-048 (Postgres queue first, My tickets on the mock until M5, no emails yet, k6, Stripe settings)
 - 2026-12-16 – M3 done: tag `v0.3.0`. F2 week/day views and category colours (#113) closed as not planned: the month view is enough
 - 2026-12-16 – F5 – My tickets done (#176): tabs, order stubs, empty states (#177), real QR codes with lean-qr (#178), Add to calendar `.ics`, directions, share (#179), ticket pass dialog (#180); mock seeds saved events and sorts by date (#190)
 - 2026-12-16 – F4: Review and pay redesign from mockups 06b/06c with a three-step stepper (Q-043): desktop (#183), mobile with a sticky Pay bar (#184)
