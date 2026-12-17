@@ -2,6 +2,8 @@ name: Migrations
 
 # R-MIG: blocks destructive SQL in new migrations and edits to merged ones. Its own workflow, so adding or
 # removing the destructive-migration label reruns only this check, never cancels the main CI run.
+# No concurrency group: runs that cancel each other can leave the required check waiting forever, and each
+# run takes seconds. Every run checks the same commit, so the newest one decides.
 on:
   pull_request:
     branches: [main]
@@ -9,10 +11,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: migrations-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   check:
