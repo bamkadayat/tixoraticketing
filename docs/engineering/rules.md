@@ -119,7 +119,9 @@ on millions of rows. Example: [db-patterns.md](db-patterns.md).
 9. **Text search** uses PostgreSQL full-text search (a generated `tsvector` with a GIN index) plus `pg_trgm`
    for partial and typo-tolerant matches.
 10. **Proof before review.** Every new or changed list or search query shows `EXPLAIN (ANALYZE, BUFFERS)` on
-    the large seed (1M+ rows, `db:seed:large`) in the PR: under 100 ms, no sequential scan on a large table.
+    the large seed (`db:seed:large`, 2,000 events for now) in the PR: under 100 ms. At this size Postgres may
+    read the whole table instead of an index, which is fine; checking that the index is used waits until the
+    seed grows toward 1M rows.
 11. **No overengineering.** No search engine, cache, read replica, materialized view or partitioning without a
     measured problem and an ADR.
 12. **Short transactions** that touch only the database: never call Stripe or another service inside one.

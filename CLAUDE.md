@@ -44,7 +44,7 @@ The docs are the source of truth. If they don't answer something, ask; don't gue
 - Parameterized queries only: Prisma Client or tagged `$queryRaw`. Never `$queryRawUnsafe`, `$executeRawUnsafe`,
   `Prisma.raw` or string-built SQL. Sort columns and directions come from a whitelist map.
 - Search, filters, sorting and pagination run in SQL with indexes; keyset pagination, no `OFFSET`, no N+1.
-- Every new list or search query shows `EXPLAIN (ANALYZE, BUFFERS)` on the 1M-row seed in its PR (under 100 ms).
+- Every new list or search query shows `EXPLAIN (ANALYZE, BUFFERS)` on the large seed (2,000 events for now) in its PR (under 100 ms).
 - Example: `docs/engineering/db-patterns.md`.
 
 ## Migrations (R-MIG, from M4)

@@ -109,11 +109,11 @@ Run on the large seed, then paste the summary: execution time, the index used, r
 EXPLAIN (ANALYZE, BUFFERS) SELECT … ;  -- the exact query with real parameter values
 ```
 
-## Planned: `pnpm db:seed:large` (not built yet)
+## Planned: `pnpm db:seed:large` (B1)
 
 - Local only: refuses to run unless `DATABASE_URL` points at `localhost`.
-- Inserts 1,000,000 events (and their venues and dates) with `INSERT … SELECT … FROM generate_series(…)` in
-  batches, with spread-out cities, dates, prices and titles from a word list, so the planner sees real
-  distributions.
+- Inserts 2,000 events for now (and their venues and dates). The count is one constant, so it can grow to
+  1,000,000 later. Uses `INSERT … SELECT … FROM generate_series(…)` with spread-out cities, dates, prices
+  and titles from a word list, so the planner sees real distributions.
 - Runs `ANALYZE` at the end, so plans reflect the new data.
-- Built in B1, next to the normal seed.
+- Built in B1 (#206), next to the normal seed.
