@@ -26,6 +26,21 @@ export type OrderLine = z.infer<typeof orderLineSchema>;
 
 export const MAX_TICKETS_PER_ORDER = 6;
 
+/* What the API prices for a quote, and later holds: up to 6 tickets, one line per tier (Q-049). */
+export const quoteRequestSchema = z.object({
+  eventId: z.string().min(1).max(64),
+  dateId: z.string().min(1).max(64),
+  lines: z
+    .array(orderLineSchema.extend({ tierId: z.string().min(1).max(64) }))
+    .min(1)
+    .refine((lines) => new Set(lines.map((l) => l.tierId)).size === lines.length, "Each tier appears once")
+    .refine(
+      (lines) => lines.reduce((n, l) => n + l.quantity, 0) <= MAX_TICKETS_PER_ORDER,
+      "At most 6 tickets",
+    ),
+});
+export type QuoteRequest = z.infer<typeof quoteRequestSchema>;
+
 /* The cart's price before a hold exists; the fee comes from the API, not the UI (Q-022, Q-041). */
 export const quoteSchema = z.object({ subtotal: moneySchema, fee: moneySchema, total: moneySchema });
 export type Quote = z.infer<typeof quoteSchema>;
