@@ -1,8 +1,9 @@
 import type { Db } from "@tixora/db";
-import { quoteRequestSchema, type Organizer } from "@tixora/shared";
+import { eventFiltersSchema, pageQuerySchema, quoteRequestSchema, type Organizer } from "@tixora/shared";
 import { Router } from "express";
 import { notFound, validate } from "../../middleware/errors.ts";
 import { eventSelect, toEvent } from "./event-shape.ts";
+import { listEvents } from "./list.ts";
 import { quoteCart } from "./quote.ts";
 
 /* IDs and slugs are short (Q-049); anything longer can't match, so it is not sent to the database. */
@@ -10,6 +11,12 @@ const MAX_ID_LENGTH = 64;
 
 export function eventsRouter(db: Db): Router {
   const router = Router();
+
+  /* Q-004, Q-005: Explore's filters, sort and keyset pagination, all in SQL (R-DB). */
+  router.get("/events", async (req, res) => {
+    const filters = validate(eventFiltersSchema, req.query);
+    res.json(await listEvents(db, filters, validate(pageQuerySchema, req.query)));
+  });
 
   /* Q-018: public links use the slug, the API also accepts the ID. Drafts are private to their organizer. */
   router.get("/events/:idOrSlug", async (req, res) => {
