@@ -1,3 +1,4 @@
+import { releaseExpiredBatch } from "@tixora/db";
 import request from "supertest";
 import { afterAll, afterEach, expect, it } from "vitest";
 import { createApp } from "../../app.ts";
@@ -79,4 +80,29 @@ it("B2-T3 returns the same hold for the same Idempotency-Key, also when sent at 
   expect(other.status).toBe(409);
   expect(other.body).toMatchObject({ code: "CONFLICT" });
   expect(await remaining(f)).toEqual([8]);
+});
+
+it("B2-T2 an expired hold releases its stock exactly once, even when the job and a read race", async () => {
+  const f = await fixture([10]);
+  const created = await hold(f, "expired", [{ tierId: f.tierIds[0] ?? "", quantity: 3 }]);
+  const id = (created.body as { id: string }).id;
+  await db.hold.update({ where: { id }, data: { expiresAt: new Date(Date.now() - 60_000) } });
+  expect(await remaining(f)).toEqual([7]);
+
+  const api = request(app);
+  const race = await Promise.all([
+    ...Array.from({ length: 3 }, () => releaseExpiredBatch(db, 500)),
+    ...Array.from({ length: 3 }, () => api.get(`/api/v1/holds/${id}`)),
+    ...Array.from({ length: 3 }, () => api.delete(`/api/v1/holds/${id}`)),
+    ...Array.from({ length: 3 }, () => api.get(`/api/v1/events/${f.eventId}`)),
+  ]);
+  const replies = race.filter((r) => typeof r !== "number");
+
+  expect(replies.map((r) => r.status).sort()).toEqual([200, 200, 200, 204, 204, 204, 410, 410, 410]);
+  expect(await remaining(f)).toEqual([10]);
+  expect(await db.hold.findUnique({ where: { id }, select: { status: true } })).toEqual({
+    status: "released",
+  });
+  const event = await api.get(`/api/v1/events/${f.eventId}`);
+  expect((event.body as { dates: { remaining: number }[] }).dates[0]?.remaining).toBe(10);
 });

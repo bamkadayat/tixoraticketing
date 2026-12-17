@@ -54,7 +54,7 @@ export async function createHold(db: Db, request: QuoteRequest, key: string): Pr
   return db.$transaction(async (tx) => {
     const earlier = await claimKey(tx, key, hash);
     if (earlier !== null) return { holdId: earlier, replayed: true };
-    await releaseExpiredHolds(tx, request.dateId);
+    await releaseExpiredHolds(tx, [request.dateId]);
     await takeStock(tx, request);
     const [hold] = await tx.$queryRaw<{ id: string }[]>`
       INSERT INTO holds (id, event_date_id, fee_amount, expires_at)

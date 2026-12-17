@@ -2,7 +2,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "./generated/client.ts";
 
 export { Prisma } from "./generated/client.ts";
-export { releaseExpiredHolds, releaseHold } from "./holds.ts";
+export { releaseExpiredBatch, releaseExpiredHolds, releaseHold } from "./holds.ts";
 export type Db = PrismaClient;
 
 /* R-DB-5: no app query may run longer than 5 seconds. Neon also sets it on the app role (#205). */
