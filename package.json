@@ -20,7 +20,8 @@
     "db:migrate": "pnpm --filter @tixora/db migrate",
     "db:reset": "pnpm --filter @tixora/db reset",
     "db:seed": "pnpm --filter @tixora/db seed",
-    "db:seed:large": "pnpm --filter @tixora/db seed:large"
+    "db:seed:large": "pnpm --filter @tixora/db seed:large",
+    "db:seed:load": "pnpm --filter @tixora/db seed:load"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

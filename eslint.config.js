@@ -46,6 +46,8 @@ export default defineConfig(
     "**/coverage/",
     "**/next-env.d.ts",
     "packages/db/src/generated/",
+    /* k6 scripts run in k6, not Node; there are no types for its modules (Q-047). */
+    "load/",
   ]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
