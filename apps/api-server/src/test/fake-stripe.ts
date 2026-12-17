@@ -8,6 +8,8 @@ type Params = Record<string, string>;
 export type LineItem = { name: string; currency: string; unitAmount: number; quantity: number };
 
 const WEB_ORIGIN = "http://localhost:3004";
+/* A dummy secret: tests sign their own webhook payloads with it. */
+export const TEST_WEBHOOK_SECRET = "whsec_test_dummy_not_a_real_secret";
 /* The test client gives up after this long; a stalled answer takes longer. */
 const CLIENT_TIMEOUT_MS = 1_000;
 
@@ -15,6 +17,7 @@ const CLIENT_TIMEOUT_MS = 1_000;
 export const unusedPayments = (): Payments => ({
   stripe: createStripe("sk_test_unused"),
   webOrigin: WEB_ORIGIN,
+  webhookSecret: TEST_WEBHOOK_SECRET,
 });
 
 /* Stripe at the HTTP boundary (B3): the real SDK talks to this server, which makes Checkout sessions and
@@ -79,7 +82,7 @@ export async function startFakeStripe() {
     }));
 
   return {
-    payments: { stripe, webOrigin: WEB_ORIGIN } satisfies Payments,
+    payments: { stripe, webOrigin: WEB_ORIGIN, webhookSecret: TEST_WEBHOOK_SECRET } satisfies Payments,
     sessionsFor,
     lineItems,
     timeOutNext: () => {

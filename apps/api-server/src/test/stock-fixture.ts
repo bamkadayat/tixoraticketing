@@ -66,6 +66,10 @@ export async function createStockFixture(db: Db, remaining: number[]): Promise<S
    their event (onDelete: Cascade). */
 export async function removeStockFixture(db: Db, f: StockFixture): Promise<void> {
   await db.idempotencyKey.deleteMany({ where: { key: { startsWith: f.id } } });
+  const orders = await db.order.findMany({ where: { eventDateId: f.dateId }, select: { id: true } });
+  const orderIds = orders.map((o) => o.id);
+  await db.stripeEvent.deleteMany({ where: { orderId: { in: orderIds } } });
+  await db.job.deleteMany({ where: { orderId: { in: orderIds } } });
   await db.order.deleteMany({ where: { eventDateId: f.dateId } });
   await db.hold.deleteMany({ where: { eventDateId: f.dateId } });
   await db.event.delete({ where: { id: f.eventId } });

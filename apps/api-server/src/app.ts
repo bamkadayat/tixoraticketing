@@ -6,6 +6,7 @@ import { eventsRouter } from "./modules/events/routes.ts";
 import { holdsRouter } from "./modules/holds/routes.ts";
 import { ordersRouter } from "./modules/orders/routes.ts";
 import type { Payments } from "./modules/payments/stripe.ts";
+import { stripeWebhook } from "./modules/payments/webhooks/route.ts";
 
 /* APP_VERSION is the deployed commit; the deploy smoke test waits for it. */
 const version = process.env["APP_VERSION"] ?? "dev";
@@ -14,6 +15,12 @@ export function createApp(db: Db, payments: Payments): Express {
   const app = express();
   app.disable("x-powered-by");
   app.use(requestId);
+  /* Stripe signs the raw body, so this route reads it before any JSON parsing (ADR-003). */
+  app.post(
+    "/api/v1/webhooks/stripe",
+    express.raw({ type: "application/json", limit: "1mb" }),
+    stripeWebhook(db, payments),
+  );
   app.use(express.json({ limit: "16kb" }));
 
   app.get("/api/v1/health", async (_req, res) => {
