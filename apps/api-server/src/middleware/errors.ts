@@ -12,6 +12,7 @@ const STATUS: Record<ErrorCode, number> = {
   HOLD_EXPIRED: 410,
   RATE_LIMITED: 429,
   INTERNAL_ERROR: 500,
+  PAYMENT_UNAVAILABLE: 503,
 };
 
 /* A failure the caller can act on, sent as the shared shape { code, message, details? } (Q-002). */
