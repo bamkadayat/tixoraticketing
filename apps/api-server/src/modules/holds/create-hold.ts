@@ -1,34 +1,15 @@
-import { createHash } from "node:crypto";
 import { releaseExpiredHolds, type Db } from "@tixora/db";
 import type { QuoteRequest } from "@tixora/shared";
 import { ApiError } from "../../middleware/errors.ts";
 import { priceCart } from "../events/quote.ts";
+import { claimKey, hashOf, storeResource, type Tx } from "../idempotency.ts";
 
-type Tx = Parameters<Parameters<Db["$transaction"]>[0]>[0];
 export type CreatedHold = { holdId: string; replayed: boolean };
 
 /* The same cart always hashes the same, whatever the order of its lines (Q-003). */
 function requestHash(request: QuoteRequest): string {
   const lines = [...request.lines].sort((a, b) => a.tierId.localeCompare(b.tierId));
-  const canonical = { eventId: request.eventId, dateId: request.dateId, lines };
-  return createHash("sha256").update(JSON.stringify(canonical)).digest("hex");
-}
-
-/* Claims the key, or finds the hold an earlier request with this key made. A second request with the same key
-   waits here until the first commits (then replays its hold) or rolls back (then claims the key itself). */
-async function claimKey(tx: Tx, key: string, hash: string): Promise<string | null> {
-  const claimed = await tx.$queryRaw<{ key: string }[]>`
-    INSERT INTO idempotency_keys (scope, key, request_hash) VALUES ('create_hold', ${key}, ${hash})
-    ON CONFLICT DO NOTHING RETURNING key`;
-  if (claimed.length > 0) return null;
-  const stored = await tx.idempotencyKey.findUnique({
-    where: { scope_key: { scope: "create_hold", key } },
-    select: { requestHash: true, resourceId: true },
-  });
-  if (stored?.requestHash !== hash || stored.resourceId === null) {
-    throw new ApiError("CONFLICT", "This Idempotency-Key was used for a different request");
-  }
-  return stored.resourceId;
+  return hashOf({ eventId: request.eventId, dateId: request.dateId, lines });
 }
 
 /* ADR-002: one atomic statement per line. Lines go in tier order, so two holds always lock stock rows in the
@@ -52,7 +33,7 @@ export async function createHold(db: Db, request: QuoteRequest, key: string): Pr
   if (!onSale) throw new ApiError("VALIDATION_FAILED", "Tickets for this event are not on sale");
   const hash = requestHash(request);
   return db.$transaction(async (tx) => {
-    const earlier = await claimKey(tx, key, hash);
+    const earlier = await claimKey(tx, "create_hold", key, hash);
     if (earlier !== null) return { holdId: earlier, replayed: true };
     await releaseExpiredHolds(tx, [request.dateId]);
     await takeStock(tx, request);
@@ -64,10 +45,7 @@ export async function createHold(db: Db, request: QuoteRequest, key: string): Pr
     await tx.holdLine.createMany({
       data: request.lines.map((l) => ({ holdId: hold.id, ticketTierId: l.tierId, quantity: l.quantity })),
     });
-    await tx.idempotencyKey.update({
-      where: { scope_key: { scope: "create_hold", key } },
-      data: { resourceId: hold.id },
-    });
+    await storeResource(tx, "create_hold", key, hold.id);
     return { holdId: hold.id, replayed: false };
   });
 }
