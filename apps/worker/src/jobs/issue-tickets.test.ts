@@ -3,6 +3,7 @@ import { createDb } from "@tixora/db";
 import { afterAll, expect, it } from "vitest";
 import { issueTickets } from "./issue-tickets.ts";
 import { runDueJobs } from "./run-jobs.ts";
+import { createStripe } from "../stripe.ts";
 
 /* Real Postgres (R-TEST-10): the local compose database, or CI's service. */
 try {
@@ -110,7 +111,14 @@ it("B4-T2 issue-tickets run twice for one order creates each ticket once", async
     where: { id: job.id },
     data: { status: "queued", runAt: new Date(Date.now() - 1000) },
   });
-  await runDueJobs(db);
+  /* This test sends nothing to Stripe; a refund job from another test file fails fast on a closed port. */
+  const stripe = createStripe("sk_test_unused", {
+    host: "127.0.0.1",
+    port: 9,
+    protocol: "http",
+    maxNetworkRetries: 0,
+  });
+  await runDueJobs({ db, stripe });
 
   const tickets = await ticketsOf();
   expect(tickets.map((t) => [t.seatNumber, t.ticketTierId])).toEqual([

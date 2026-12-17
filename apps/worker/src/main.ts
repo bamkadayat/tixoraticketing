@@ -3,6 +3,7 @@ import { createDb, releaseExpiredBatch } from "@tixora/db";
 import { serveHealth } from "./health.ts";
 import { runDueJobs } from "./jobs/run-jobs.ts";
 import { log } from "./log.ts";
+import { createStripe } from "./stripe.ts";
 
 /* Q-044: jobs from the outbox every 5 seconds; and every minute, expired holds go back on sale in batches
    (B2-AC3), so stock returns even when nobody reads the event. */
@@ -14,6 +15,11 @@ const databaseUrl = process.env["DATABASE_URL"];
 if (!databaseUrl) {
   throw new Error("DATABASE_URL is not set. Copy .env.example to .env.");
 }
+const stripeSecretKey = process.env["STRIPE_SECRET_KEY"];
+if (!stripeSecretKey) {
+  throw new Error("STRIPE_SECRET_KEY is not set. Copy .env.example to .env.");
+}
+const stripe = createStripe(stripeSecretKey);
 const db = createDb(databaseUrl);
 const health = serveHealth(db, Number(process.env["PORT"] ?? 4001));
 
@@ -57,7 +63,7 @@ while (!stop.signal.aborted) {
     await safely("release-holds", sweep);
     nextSweep = Date.now() + SWEEP_INTERVAL_MS;
   }
-  await safely("jobs", () => runDueJobs(db));
+  await safely("jobs", () => runDueJobs({ db, stripe }));
   await sleep(JOB_INTERVAL_MS, undefined, { signal: stop.signal }).catch(() => undefined);
 }
 health.close();

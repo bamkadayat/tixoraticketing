@@ -1,13 +1,18 @@
 import { Prisma, type Db } from "@tixora/db";
+import Stripe from "stripe";
 import { log } from "../log.ts";
 import { issueTickets } from "./issue-tickets.ts";
 import { JobError } from "./job-error.ts";
+import { refundOrder } from "./refund-order.ts";
 
 type ClaimedJob = { id: string; type: string; order_id: string; attempts: number; max_attempts: number };
 
+export type Deps = { db: Db; stripe: Stripe };
+
 /* The jobs this worker can run; a job of another type waits for the worker that knows it. */
-const handlers: Record<string, (db: Db, job: ClaimedJob) => Promise<void>> = {
-  issue_tickets: issueTickets,
+const handlers: Record<string, (deps: Deps, job: ClaimedJob) => Promise<void>> = {
+  issue_tickets: ({ db }, job) => issueTickets(db, job),
+  refund_order: ({ db, stripe }, job) => refundOrder(db, stripe, job),
 };
 const BATCH_SIZE = 10;
 
@@ -31,7 +36,9 @@ const claimJobs = (db: Db) =>
    last attempt the job is failed. */
 function describe(err: unknown): string {
   if (err instanceof JobError) return err.message;
-  const code = err instanceof Prisma.PrismaClientKnownRequestError ? ` ${err.code}` : "";
+  const known =
+    err instanceof Prisma.PrismaClientKnownRequestError || err instanceof Stripe.errors.StripeError;
+  const code = known && err.code !== undefined ? ` ${err.code}` : "";
   return `${err instanceof Error ? err.name : "Error"}${code}`;
 }
 
@@ -45,10 +52,11 @@ async function failJob(db: Db, job: ClaimedJob, err: unknown): Promise<void> {
 }
 
 /* Runs every due job it claimed, one after another; a failure only affects its own job. */
-export async function runDueJobs(db: Db): Promise<void> {
+export async function runDueJobs(deps: Deps): Promise<void> {
+  const { db } = deps;
   for (const job of await claimJobs(db)) {
     try {
-      await handlers[job.type]?.(db, job);
+      await handlers[job.type]?.(deps, job);
       log("info", job.type, "Job done", { jobId: job.id, orderId: job.order_id });
     } catch (err) {
       await failJob(db, job, err);
