@@ -22,6 +22,18 @@ named in the Agent column and becomes one PR. See [how-we-work.md](../workflow/h
 | [F9](F9-operations.md) | Operations | `/owner/operations` | 12 | owner | web-agent |
 | [F10](F10-sign-in.md) | Sign in | `/sign-in` | 00 | everyone | web-agent |
 
+### Backend briefs (M4)
+
+Built in order; each needs the one before it. They follow R-SQL in [rules.md](../engineering/rules.md).
+
+| ID | Brief | Routes | Agent |
+| --- | --- | --- | --- |
+| [B1](B1-data-events.md) | Data model and events API | `/api/v1/events`, `/organizers`, `/quotes` | api-agent |
+| [B2](B2-holds-stock.md) | Holds and stock | `/api/v1/holds` | api-agent |
+| [B3](B3-orders-checkout.md) | Orders and Stripe Checkout | `/api/v1/orders` | api-agent |
+| [B4](B4-webhooks-worker.md) | Stripe webhooks, outbox and worker | `/api/v1/webhooks/stripe`, worker | api-agent |
+| [B5](B5-web-real-api.md) | Web app on the real API | `lib/api`, checkout redirect | foundation work, web-agent |
+
 ## Who uses which mock API method
 
 All methods are built in F0 (`apps/web-app/src/lib/api`). If a method changes, check every feature in its row.

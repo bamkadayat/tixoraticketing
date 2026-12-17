@@ -1,6 +1,6 @@
 # ADR-004: Azure Service Bus for background jobs, fed by a transactional outbox
 
-Status: Accepted (2026-12-14)
+Status: Accepted (2026-12-14), amended 2026-12-17 by Q-044 (Postgres queue first)
 Date: 2026-12-14
 
 ## Context
