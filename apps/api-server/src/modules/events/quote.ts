@@ -7,8 +7,9 @@ const FEE_PER_TICKET = 2500;
 
 const nok = (amount: number): Money => ({ amount, currency: "NOK" });
 
-/* Q-041: prices the cart from the database's prices, never from the request. No stock check: holds do that. */
-export async function quoteCart(db: Db, request: QuoteRequest): Promise<Quote> {
+/* Q-041: prices the cart from the database's prices, never from the request. No stock check: holds do that.
+   Also says whether the event is on sale, which a hold needs. */
+export async function priceCart(db: Db, request: QuoteRequest): Promise<{ quote: Quote; onSale: boolean }> {
   const tierIds = request.lines.map((l) => l.tierId);
   const event = await db.event.findUnique({
     where: { id: request.eventId },
@@ -29,5 +30,8 @@ export async function quoteCart(db: Db, request: QuoteRequest): Promise<Quote> {
   }
   const subtotal = request.lines.reduce((sum, l) => sum + (prices.get(l.tierId) ?? 0) * l.quantity, 0);
   const fee = request.lines.reduce((sum, l) => sum + l.quantity, 0) * FEE_PER_TICKET;
-  return { subtotal: nok(subtotal), fee: nok(fee), total: nok(subtotal + fee) };
+  const quote = { subtotal: nok(subtotal), fee: nok(fee), total: nok(subtotal + fee) };
+  return { quote, onSale: event.status === "on_sale" };
 }
+
+export const quoteCart = async (db: Db, request: QuoteRequest) => (await priceCart(db, request)).quote;

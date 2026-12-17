@@ -3,6 +3,7 @@ import { databaseIsUp, type Db } from "@tixora/db";
 import { errorHandler, routeNotFound } from "./middleware/errors.ts";
 import { requestId } from "./middleware/request-id.ts";
 import { eventsRouter } from "./modules/events/routes.ts";
+import { holdsRouter } from "./modules/holds/routes.ts";
 
 /* APP_VERSION is the deployed commit; the deploy smoke test waits for it. */
 const version = process.env["APP_VERSION"] ?? "dev";
@@ -22,6 +23,7 @@ export function createApp(db: Db): Express {
   });
 
   app.use("/api/v1", eventsRouter(db));
+  app.use("/api/v1", holdsRouter(db));
 
   /* Q-002: every error uses the shared shape { code, message, details? }. */
   app.use(routeNotFound);
