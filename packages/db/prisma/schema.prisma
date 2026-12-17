@@ -3,8 +3,364 @@ generator client {
   output              = "../src/generated"
   // Node runs our TypeScript directly, so relative imports need the .ts extension.
   importFileExtension = "ts"
+  previewFeatures     = ["partialIndexes", "postgresqlExtensions"]
 }
 
 datasource db {
-  provider = "postgresql"
+  provider   = "postgresql"
+  extensions = [pg_trgm]
+}
+
+// Rules Prisma can't express live in the migration SQL: CHECK constraints and the generated
+// `events.search` column (R-DB-14, docs/engineering/db-patterns.md). Every time is timestamptz (R-DB-15).
+
+// Enums match the shared Zod enums in @tixora/shared (R-DB-16).
+
+enum EventStatus {
+  draft
+  scheduled
+  on_sale
+  paused
+  sold_out
+  ended
+
+  @@map("event_status")
+}
+
+enum Category {
+  concert
+  club_night
+  festival
+  conference
+  arts_culture
+  food_drink
+
+  @@map("category")
+}
+
+enum City {
+  Oslo
+  Bergen
+  Trondheim
+  Stavanger
+  Tromsø
+
+  @@map("city")
+}
+
+enum Currency {
+  NOK
+
+  @@map("currency")
+}
+
+enum HoldStatus {
+  active
+  released
+  converted
+
+  @@map("hold_status")
+}
+
+enum OrderStatus {
+  pending_payment
+  paid
+  confirmed
+  failed
+  expired
+
+  @@map("order_status")
+}
+
+enum TicketStatus {
+  valid
+  used
+
+  @@map("ticket_status")
+}
+
+enum JobType {
+  issue_tickets
+  refund_order
+
+  @@map("job_type")
+}
+
+enum JobStatus {
+  queued
+  running
+  done
+  failed
+
+  @@map("job_status")
+}
+
+enum IdempotencyScope {
+  create_hold
+  create_order
+
+  @@map("idempotency_scope")
+}
+
+model Organizer {
+  id        String   @id @default(uuid(7))
+  name      String
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  events    Event[]
+
+  @@map("organizers")
+}
+
+model Venue {
+  id                 String  @id @default(uuid(7))
+  name               String
+  address            String
+  city               City
+  postalCode         String  @map("postal_code")
+  lat                Float
+  lng                Float
+  stepFree           Boolean @map("step_free")
+  hearingLoop        Boolean @map("hearing_loop")
+  accessibleToilet   Boolean @map("accessible_toilet")
+  quietZone          Boolean @map("quiet_zone")
+  accessibilityNotes String? @map("accessibility_notes")
+  events             Event[]
+
+  // Target of the events (venue_id, city) foreign key, so an event's city always equals its venue's.
+  @@unique([id, city])
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "venues_name_trgm_idx", type: Gin)
+  @@map("venues")
+}
+
+model Event {
+  id             String                   @id @default(uuid(7))
+  slug           String                   @unique
+  organizerId    String                   @map("organizer_id")
+  venueId        String                   @map("venue_id")
+  // Copied from the venue for the list indexes; the composite foreign key keeps it equal.
+  city           City
+  title          String
+  description    String
+  category       Category
+  genre          String?
+  highlights     String[]                 @default([])
+  coverImage     String                   @map("cover_image")
+  coverAlt       String                   @map("cover_alt")
+  status         EventStatus              @default(draft)
+  publishedAt    DateTime?                @map("published_at") @db.Timestamptz(3)
+  ageLimit       Int?                     @map("age_limit")
+  timeZone       String                   @default("Europe/Oslo") @map("time_zone")
+  currency       Currency                 @default(NOK)
+  // List columns, written in the same transaction as the dates, tiers or confirmed orders they summarize.
+  firstStartsAt  DateTime                 @map("first_starts_at") @db.Timestamptz(3)
+  minPriceAmount Int                      @map("min_price_amount")
+  ticketsSold    Int                      @default(0) @map("tickets_sold")
+  // A STORED generated column, created in the migration SQL; read only. dbgenerated() repeats the expression
+  // as Postgres prints it, so `prisma migrate diff` sees no change.
+  search         Unsupported("tsvector")? @default(dbgenerated("to_tsvector('simple'::regconfig, ((COALESCE(title, ''::text) || ' '::text) || COALESCE(genre, ''::text)))"))
+  createdAt      DateTime                 @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  organizer      Organizer                @relation(fields: [organizerId], references: [id], onDelete: Restrict)
+  venue          Venue                    @relation(fields: [venueId, city], references: [id, city], onDelete: Restrict, onUpdate: Cascade)
+  dates          EventDate[]
+  tiers          TicketTier[]
+
+  @@index([organizerId])
+  @@index([venueId, city])
+  // Explore lists only on_sale and sold_out events: one index per sort and common filter, ending in id for the keyset.
+  // The predicates are written as Postgres prints `status IN ('on_sale', 'sold_out')`, so migrate diff sees no change.
+  @@index([firstStartsAt, id], map: "events_listed_date_idx", where: raw("status = ANY (ARRAY['on_sale'::event_status, 'sold_out'::event_status])"))
+  @@index([minPriceAmount, id], map: "events_listed_price_idx", where: raw("status = ANY (ARRAY['on_sale'::event_status, 'sold_out'::event_status])"))
+  @@index([ticketsSold, id], map: "events_listed_popular_idx", where: raw("status = ANY (ARRAY['on_sale'::event_status, 'sold_out'::event_status])"))
+  @@index([city, firstStartsAt, id], map: "events_listed_city_date_idx", where: raw("status = ANY (ARRAY['on_sale'::event_status, 'sold_out'::event_status])"))
+  @@index([category, firstStartsAt, id], map: "events_listed_category_date_idx", where: raw("status = ANY (ARRAY['on_sale'::event_status, 'sold_out'::event_status])"))
+  // Text search: full-text on search, trigram for partial words and typos (R-DB-9).
+  @@index([search], map: "events_search_idx", type: Gin, where: raw("status = ANY (ARRAY['on_sale'::event_status, 'sold_out'::event_status])"))
+  @@index([title(ops: raw("gin_trgm_ops"))], map: "events_title_trgm_idx", type: Gin, where: raw("status = ANY (ARRAY['on_sale'::event_status, 'sold_out'::event_status])"))
+  @@index([genre(ops: raw("gin_trgm_ops"))], map: "events_genre_trgm_idx", type: Gin, where: raw("status = ANY (ARRAY['on_sale'::event_status, 'sold_out'::event_status])"))
+  @@map("events")
+}
+
+model EventDate {
+  id       String    @id @default(uuid(7))
+  eventId  String    @map("event_id")
+  doorsAt  DateTime? @map("doors_at") @db.Timestamptz(3)
+  startsAt DateTime  @map("starts_at") @db.Timestamptz(3)
+  endsAt   DateTime  @map("ends_at") @db.Timestamptz(3)
+  event    Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  stock    Stock[]
+  holds    Hold[]
+  orders   Order[]
+
+  @@unique([eventId, startsAt])
+  // Explore's from/to filter.
+  @@index([startsAt])
+  @@map("event_dates")
+}
+
+model TicketTier {
+  id          String      @id @default(uuid(7))
+  eventId     String      @map("event_id")
+  position    Int
+  name        String
+  priceAmount Int         @map("price_amount")
+  // Tickets per event date.
+  quantity    Int
+  salesStart  DateTime?   @map("sales_start") @db.Timestamptz(3)
+  salesEnd    DateTime?   @map("sales_end") @db.Timestamptz(3)
+  event       Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  stock       Stock[]
+  holdLines   HoldLine[]
+  orderLines  OrderLine[]
+  tickets     Ticket[]
+
+  @@unique([eventId, position])
+  @@unique([eventId, name])
+  @@map("ticket_tiers")
+}
+
+// ADR-002: one row per event date and tier; holds change `remaining` with one atomic UPDATE.
+model Stock {
+  eventDateId  String     @map("event_date_id")
+  ticketTierId String     @map("ticket_tier_id")
+  remaining    Int
+  eventDate    EventDate  @relation(fields: [eventDateId], references: [id], onDelete: Cascade)
+  ticketTier   TicketTier @relation(fields: [ticketTierId], references: [id], onDelete: Cascade)
+
+  @@id([eventDateId, ticketTierId])
+  @@index([ticketTierId])
+  @@map("stock")
+}
+
+model Hold {
+  id          String     @id @default(uuid(7))
+  eventDateId String     @map("event_date_id")
+  status      HoldStatus @default(active)
+  feeAmount   Int        @map("fee_amount")
+  expiresAt   DateTime   @map("expires_at") @db.Timestamptz(3)
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  eventDate   EventDate  @relation(fields: [eventDateId], references: [id], onDelete: Restrict)
+  lines       HoldLine[]
+  order       Order?
+
+  // Releasing expired holds lazily for one date (B2).
+  @@index([eventDateId, status, expiresAt])
+  // The release-holds job (B2).
+  @@index([expiresAt], map: "holds_active_expires_at_idx", where: raw("status = 'active'"))
+  @@map("holds")
+}
+
+model HoldLine {
+  holdId       String     @map("hold_id")
+  ticketTierId String     @map("ticket_tier_id")
+  quantity     Int
+  hold         Hold       @relation(fields: [holdId], references: [id], onDelete: Cascade)
+  ticketTier   TicketTier @relation(fields: [ticketTierId], references: [id], onDelete: Restrict)
+
+  @@id([holdId, ticketTierId])
+  @@index([ticketTierId])
+  @@map("hold_lines")
+}
+
+// Q-010: a guest order belongs to the buyer's email. ADR-003: only a verified webhook confirms it.
+model Order {
+  id              String      @id @default(uuid())
+  holdId          String      @unique @map("hold_id")
+  eventDateId     String      @map("event_date_id")
+  status          OrderStatus @default(pending_payment)
+  currency        Currency    @default(NOK)
+  subtotalAmount  Int         @map("subtotal_amount")
+  feeAmount       Int         @map("fee_amount")
+  totalAmount     Int         @map("total_amount")
+  buyerName       String      @map("buyer_name")
+  buyerEmail      String      @map("buyer_email")
+  buyerPhone      String?     @map("buyer_phone")
+  stripeSessionId String?     @unique @map("stripe_session_id")
+  createdAt       DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  hold            Hold        @relation(fields: [holdId], references: [id], onDelete: Restrict)
+  eventDate       EventDate   @relation(fields: [eventDateId], references: [id], onDelete: Restrict)
+  lines           OrderLine[]
+  tickets         Ticket[]
+  jobs            Job[]
+
+  @@index([eventDateId])
+  @@map("orders")
+}
+
+model OrderLine {
+  orderId         String     @map("order_id")
+  ticketTierId    String     @map("ticket_tier_id")
+  quantity        Int
+  // The tier's price when the order was made.
+  unitPriceAmount Int        @map("unit_price_amount")
+  order           Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ticketTier      TicketTier @relation(fields: [ticketTierId], references: [id], onDelete: Restrict)
+
+  @@id([orderId, ticketTierId])
+  @@index([ticketTierId])
+  @@map("order_lines")
+}
+
+model Ticket {
+  id           String       @id @default(uuid())
+  orderId      String       @map("order_id")
+  ticketTierId String       @map("ticket_tier_id")
+  // One ticket per bought seat: issuing twice creates nothing new (B4).
+  seatNumber   Int          @map("seat_number")
+  code         String       @unique
+  holderName   String       @map("holder_name")
+  status       TicketStatus @default(valid)
+  usedAt       DateTime?    @map("used_at") @db.Timestamptz(3)
+  order        Order        @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  ticketTier   TicketTier   @relation(fields: [ticketTierId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, seatNumber])
+  @@index([ticketTierId])
+  @@map("tickets")
+}
+
+// Q-003: a repeated write with the same key returns the first result. resourceId is the hold or order.
+model IdempotencyKey {
+  scope       IdempotencyScope
+  key         String
+  requestHash String           @map("request_hash")
+  resourceId  String?          @map("resource_id")
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@id([scope, key])
+  @@map("idempotency_keys")
+}
+
+// ADR-003: Stripe's event ID as the primary key drops duplicate webhooks. No foreign key on orderId,
+// so an event for an unknown order is still recorded.
+model StripeEvent {
+  id         String   @id
+  type       String
+  orderId    String?  @map("order_id")
+  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
+
+  @@map("stripe_events")
+}
+
+// Q-044: the outbox and the queue. A job row commits with the state change that needs it.
+model Job {
+  id          String    @id @default(uuid(7))
+  type        JobType
+  status      JobStatus @default(queued)
+  orderId     String    @map("order_id")
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(5) @map("max_attempts")
+  runAt       DateTime  @default(now()) @map("run_at") @db.Timestamptz(3)
+  lastError   String?   @map("last_error")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  order       Order     @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, type])
+  // The worker takes due jobs with FOR UPDATE SKIP LOCKED.
+  @@index([runAt], map: "jobs_queued_run_at_idx", where: raw("status = 'queued'"))
+  @@map("jobs")
 }
