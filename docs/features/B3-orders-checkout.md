@@ -6,7 +6,7 @@
 | **Branch** | `feat/B3-<issue>-<slug>`, one per slice |
 | **Routes** | `POST /api/v1/orders`, `GET /api/v1/orders/:id` |
 | **Depends on** | B2 |
-| **Decisions** | ADR-003, Q-001, Q-003, Q-009, Q-010, Q-048, R-SQL |
+| **Decisions** | ADR-003, Q-001, Q-003, Q-009, Q-010, Q-048, R-DB, R-MIG |
 | **Dependency to request** | `stripe` (Node SDK; check the latest version with `pnpm view stripe version`) |
 
 ## Goal
@@ -24,7 +24,7 @@ price always comes from our database.
 1. **Create an order** (`Idempotency-Key` required): the hold must be active (`HOLD_EXPIRED` otherwise).
    - **Step 1, one transaction:** insert the order (`pending_payment`) and its lines from the hold, with
      prices and the fee read from the database, and the buyer from `attendeeSchema` (Q-010).
-   - **Step 2, outside any transaction (R-SQL-10):** create the Checkout session with the Stripe SDK:
+   - **Step 2, outside any transaction (R-DB-12):** create the Checkout session with the Stripe SDK:
      NOK line items with `unit_amount` in øre, `customer_email`, `expires_at` 30 minutes from now (Stripe's
      minimum), our order ID in `client_reference_id` and `metadata`, and Stripe's own idempotency key derived
      from ours, so a retry never makes a second session.
@@ -48,7 +48,7 @@ price always comes from our database.
   twice at once or retried after a Stripe timeout.
 - **B3-AC2** The session's line items and total equal the order's, which equal the quote for the same cart.
 - **B3-AC3** An expired or released hold can't be paid: `HOLD_EXPIRED`, and no session is created.
-- **B3-AC4** No Stripe call happens inside a database transaction (R-SQL-10).
+- **B3-AC4** No Stripe call happens inside a database transaction (R-DB-12).
 - **B3-AC5** With the test key, the returned URL opens Stripe's test Checkout page for the right amount.
 
 ## Tests

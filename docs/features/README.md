@@ -24,7 +24,7 @@ named in the Agent column and becomes one PR. See [how-we-work.md](../workflow/h
 
 ### Backend briefs (M4)
 
-Built in order; each needs the one before it. They follow R-SQL in [rules.md](../engineering/rules.md).
+Built in order; each needs the one before it. They follow R-DB and R-MIG in [rules.md](../engineering/rules.md).
 
 | ID | Brief | Routes | Agent |
 | --- | --- | --- | --- |

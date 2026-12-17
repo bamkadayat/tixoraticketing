@@ -59,6 +59,22 @@ files, push, approve or merge. Use Bash only for `git` reads, `gh`, your own rev
 **Backend (if `apps/api-server`, `apps/worker` or `packages/db` changed)**
 - Routes under `/api/v1`, shared error shape, backward-compatible migrations, a concurrency test for stock.
 
+**Queries (R-DB, if any query changed)**
+- SQL text built with `+`, a plain template string, `Prisma.raw`, `$queryRawUnsafe` or `$executeRawUnsafe`,
+  including through an aliased import that lint can't see.
+- A sort column, direction or other SQL syntax not taken from a whitelist map keyed by a validated enum.
+- A filter, cursor or limit that skips its shared Zod schema; `limit` not capped at 50.
+- Authorization done in JS after fetching instead of in the `WHERE` clause.
+- `OFFSET`, a `COUNT` per page, `SELECT *`, a query inside a loop or an N+1 pattern.
+- A new or changed list or search query without `EXPLAIN (ANALYZE, BUFFERS)` from the large seed in the PR
+  (under 100 ms, no sequential scan on a large table), or without an index for its filter and sort.
+
+**Migrations (R-MIG, if `packages/db/prisma/migrations` changed)**
+- Destructive SQL (drop, truncate, `DELETE`/`UPDATE` without `WHERE`, narrowing type change) without the
+  `destructive-migration` label, or written by an agent at all.
+- A rename or type change not done as expand and contract; a new `NOT NULL` column added in one step.
+- An edited, renamed or deleted merged migration.
+
 ## Output
 
 Post one review with `gh pr review <n> --comment --body-file <file>`. Never use `--approve` or

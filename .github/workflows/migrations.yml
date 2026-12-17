@@ -1,0 +1,31 @@
+name: Migrations
+
+# R-MIG: blocks destructive SQL in new migrations and edits to merged ones. Its own workflow, so adding or
+# removing the destructive-migration label reruns only this check, never cancels the main CI run.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrations-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Migration safety
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - run: scripts/check-migrations.sh "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          DESTRUCTIVE_OK: ${{ contains(github.event.pull_request.labels.*.name, 'destructive-migration') }}

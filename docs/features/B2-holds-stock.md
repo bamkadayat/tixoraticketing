@@ -6,7 +6,7 @@
 | **Branch** | `feat/B2-<issue>-<slug>`, one per slice |
 | **Routes** | `POST /api/v1/holds`, `GET /api/v1/holds/:id`, `DELETE /api/v1/holds/:id` |
 | **Depends on** | B1 |
-| **Decisions** | ADR-002, Q-002, Q-003, Q-007, Q-044, Q-047, R-SQL |
+| **Decisions** | ADR-002, Q-002, Q-003, Q-007, Q-044, Q-047, R-DB, R-MIG |
 
 ## Goal
 
@@ -24,7 +24,7 @@ out always gives its tickets back, exactly once.
 
 1. **Create a hold** (`Idempotency-Key` required, Q-003): in **one transaction**, for each line,
    `UPDATE stock SET remaining = remaining - n WHERE event_date_id = … AND ticket_tier_id = … AND remaining >= n`
-   as a tagged `$executeRaw` (ADR-002, R-SQL-2), then insert the hold and its lines. If any line changes 0
+   as a tagged `$executeRaw` (ADR-002, R-DB-1), then insert the hold and its lines. If any line changes 0
    rows, roll back the whole transaction and return `SOLD_OUT` with the tier in `details`. The hold expires
    30 minutes after creation (Q-007).
 2. **Idempotency:** store the key with a hash of the request body. The same key and body returns the first

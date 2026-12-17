@@ -95,42 +95,65 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 7. For UI changes, check the bundle report (`pnpm analyze`, the analyzer built into Next.js, on port 3005)
    and explain any page that grew noticeably.
 
-## R-SQL – Database and queries (from M4)
+## R-DB – Database queries (from M4)
 
-The schema is clean and readable, every query is fast, and user input can never become SQL.
+Search, filters, sorting and pagination run in PostgreSQL, never in the frontend or in JS arrays, and stay fast
+on millions of rows. Example: [db-patterns.md](db-patterns.md).
 
-**No SQL injection**
-
-1. Queries go through Prisma Client, which always sends values as bound parameters.
-2. Raw SQL only where Prisma can't express it safely (ADR-002, ADR-005), and only as a tagged template:
-   `` db.$queryRaw`… ${value} …` `` or `Prisma.sql`. Never `$queryRawUnsafe` or `$executeRawUnsafe`, never
-   build SQL text with `+` or `${}` outside the tagged template. `pnpm lint` rejects the `Unsafe` methods
-   (rule added before B1).
-3. Names that can't be parameters (a sort column, a sort direction) come from a fixed map in the code,
-   e.g. `{ date: "starts_at", price: "min_price" }`, never from the request.
-4. Every request body, query string and path parameter is parsed with its shared Zod schema before it
-   reaches a query (Q-002). Webhooks are verified before they are parsed (ADR-003).
-
-**Fast queries**
-
-5. Every filter, join and sort has an index that serves it; every foreign key has an index.
-6. Lists use keyset (cursor) pagination on an indexed, unique order (Q-004). No `OFFSET`, no unbounded lists.
-7. No queries in loops (N+1): load related rows with `include`/`select` in one query, or one `IN (…)` query.
-8. Select only the columns you return. No `SELECT *` in raw SQL.
-9. A new list or lookup query shows its plan in the PR: `EXPLAIN (ANALYZE, BUFFERS)` on the seeded data,
-   using an index scan, not a sequential scan of a large table.
-10. Transactions are short and touch only the database. Never call Stripe or another service inside one.
-11. App connections set a `statement_timeout` (5 s), so one slow query can't hold a pooled connection.
+1. **Parameters only.** Prisma Client, or raw SQL as a tagged template (`` db.$queryRaw`…` ``, `Prisma.sql`,
+   `Prisma.join`). Never `$queryRawUnsafe`, `$executeRawUnsafe` or `Prisma.raw`, never SQL built with `+` or a
+   plain template string. `pnpm lint` rejects the three methods.
+2. **Whitelisted syntax.** Sort columns, directions and any other SQL syntax come from a fixed map in code,
+   keyed by a validated enum, e.g. `` { date: Prisma.sql`starts_at` } ``.
+3. **Validated input.** Every query input goes through its shared Zod schema first: types, enums, ranges, a
+   maximum text length, and `limit` between 1 and 50.
+4. **Authorization in SQL.** The owner or user ID is part of the `WHERE` clause, never filtered in JS afterwards.
+5. **Least privilege.** The app's database role can read and write rows but not change the schema; migrations
+   use their own role. The app role has a 5 s `statement_timeout`.
+6. **Keyset pagination** for every list (Q-004): `WHERE (sort_key, id) > (…)` with an index on the same columns,
+   fetch `limit + 1` to know if there is a next page. No `OFFSET` on large tables, no `COUNT` per page.
+7. **Lean queries.** Select only the columns you return; no N+1 and no queries inside loops (`include`, or one
+   `IN (…)` query).
+8. **Indexes.** Every supported filter and sort has a matching index, foreign keys included. Index only the
+   combinations the UI offers, not every possible one.
+9. **Text search** uses PostgreSQL full-text search (a generated `tsvector` with a GIN index) plus `pg_trgm`
+   for partial and typo-tolerant matches.
+10. **Proof before review.** Every new or changed list or search query shows `EXPLAIN (ANALYZE, BUFFERS)` on
+    the large seed (1M+ rows, `db:seed:large`) in the PR: under 100 ms, no sequential scan on a large table.
+11. **No overengineering.** No search engine, cache, read replica, materialized view or partitioning without a
+    measured problem and an ADR.
+12. **Short transactions** that touch only the database: never call Stripe or another service inside one.
 
 **Clean schema**
 
-12. Models are singular PascalCase; tables are plural snake_case (`@@map`); columns are snake_case (`@map`).
-13. The database enforces the rules, not only the code: `NOT NULL`, foreign keys with an explicit `onDelete`,
+13. Models are singular PascalCase; tables are plural snake_case (`@@map`); columns are snake_case (`@map`).
+14. The database enforces the rules, not only the code: `NOT NULL`, foreign keys with an explicit `onDelete`,
     `UNIQUE` for natural keys (slug, ticket code, Stripe event ID, idempotency key), and `CHECK` constraints
     such as `remaining >= 0`, `quantity > 0` and `amount >= 0`.
-14. Money is an integer in øre (`Int`) plus a currency (Q-006). Times are `timestamptz`, stored in UTC.
-15. Status columns are Postgres enums matching the shared Zod enums.
-16. Migrations are small, named after what they do, and backward compatible (ADR-005).
+15. Money is an integer in øre (`Int`) plus a currency (Q-006). Times are `timestamptz`, stored in UTC.
+16. Status columns are Postgres enums matching the shared Zod enums.
+
+## R-MIG – Migrations never lose data (from M4)
+
+1. **Additive only:** new tables, nullable columns or columns with a default, new indexes.
+2. **A new `NOT NULL` column** takes three migrations: add it nullable, backfill in batches, then add the constraint.
+3. **Renames and type changes** use expand and contract, one PR per step: add the new column, copy the data,
+   switch the code, and keep the old column.
+4. **Agents never write destructive SQL:** `DROP TABLE`, `DROP COLUMN`, dropping a constraint that protects
+   data, `TRUNCATE`, `DELETE` or `UPDATE` without `WHERE`, or a narrowing type change.
+5. **Removing a column or table is human-only:** stop using it, wait one release, export or snapshot the data,
+   write an ADR, then a human writes the migration in a PR labelled `destructive-migration`. Prefer archiving
+   to deleting.
+6. **Read before applying:** create migrations with `prisma migrate dev --create-only` and read the SQL, because
+   Prisma turns a rename into drop and add.
+7. **A merged migration is never edited;** fix it with a new one.
+8. **Restore point:** create a Neon branch before a risky production migration (ADR-005).
+9. **Never** run `prisma migrate reset`, `prisma db push`, `--accept-data-loss` or `--force-reset` against a
+   shared or production database.
+10. **GDPR:** deleting one person's data on request goes through a documented deletion job, never a migration.
+
+Enforced by `scripts/check-migrations.sh` in CI (fails on destructive SQL in a new migration unless the PR has
+the `destructive-migration` label), Claude Code deny rules in `.claude/settings.json`, and the review-agent.
 
 ## R-A11Y – Accessibility (WCAG 2.1 AA, part of done)
 
