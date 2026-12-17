@@ -1,20 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { createDb } from "@tixora/db";
 import request from "supertest";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { createApp } from "../../app.ts";
+import { testDb } from "../../test/database.ts";
 
 /* Supertest against Postgres (R-TEST-10). The test adds its own rows and removes them afterwards. */
-try {
-  process.loadEnvFile(".env");
-} catch {
-  /* No .env (CI): DATABASE_URL comes from the environment. */
-}
-const databaseUrl = process.env["DATABASE_URL"];
-if (databaseUrl === undefined) {
-  throw new Error("DATABASE_URL is not set: copy .env.example to .env and run docker compose up -d");
-}
-const db = createDb(databaseUrl);
+const db = testDb();
 const app = createApp(db);
 const id = `t1-${randomUUID().slice(0, 8)}`;
 
