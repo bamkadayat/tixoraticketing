@@ -10,7 +10,11 @@ function setting(name: string): string {
 }
 
 const db = createDb(setting("DATABASE_URL"));
-const payments = { stripe: createStripe(setting("STRIPE_SECRET_KEY")), webOrigin: setting("WEB_ORIGIN") };
+const payments = {
+  stripe: createStripe(setting("STRIPE_SECRET_KEY")),
+  webOrigin: setting("WEB_ORIGIN"),
+  webhookSecret: setting("STRIPE_WEBHOOK_SECRET"),
+};
 const port = Number(process.env["PORT"] ?? 4000);
 createApp(db, payments).listen(port, () => {
   console.log(`API listening on port ${String(port)}`);
