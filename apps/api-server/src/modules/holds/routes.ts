@@ -1,25 +1,13 @@
 import { releaseHold, type Db } from "@tixora/db";
-import { idempotencyKeySchema, quoteRequestSchema } from "@tixora/shared";
-import { Router, type Request } from "express";
+import { quoteRequestSchema } from "@tixora/shared";
+import { Router } from "express";
 import { ApiError, notFound, validate } from "../../middleware/errors.ts";
+import { idempotencyKey } from "../idempotency.ts";
 import { createHold } from "./create-hold.ts";
 import { findHold } from "./hold-shape.ts";
 
 const MAX_ID_LENGTH = 64;
 const expired = () => new ApiError("HOLD_EXPIRED", "Your tickets were released");
-
-/* Q-003: every write sends an Idempotency-Key header. */
-function idempotencyKey(req: Request): string {
-  const result = idempotencyKeySchema.safeParse(req.get("Idempotency-Key"));
-  if (!result.success) {
-    const message = result.error.issues[0]?.message ?? "Invalid value";
-    throw new ApiError("VALIDATION_FAILED", "The Idempotency-Key header is missing or not valid", {
-      header: "Idempotency-Key",
-      message,
-    });
-  }
-  return result.data;
-}
 
 export function holdsRouter(db: Db): Router {
   const router = Router();
