@@ -304,6 +304,9 @@ importers:
       '@tixora/db':
         specifier: workspace:*
         version: link:../../packages/db
+      stripe:
+        specifier: 23.3.0
+        version: 23.3.0(@types/node@26.6.12)
 
   packages/db:
     dependencies:
