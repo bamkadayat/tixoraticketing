@@ -3,12 +3,13 @@ import request from "supertest";
 import { afterAll, afterEach, expect, it } from "vitest";
 import { createApp } from "../../app.ts";
 import { testDb } from "../../test/database.ts";
+import { unusedPayments } from "../../test/fake-stripe.ts";
 import { createStockFixture, removeStockFixture, type StockFixture } from "../../test/stock-fixture.ts";
 
 /* Every test fires its requests at once with Promise.all. They run on separate pool connections, so Postgres
    sees real concurrent transactions (R-TEST-10). */
 const db = testDb();
-const app = createApp(db);
+const app = createApp(db, unusedPayments());
 const fixtures: StockFixture[] = [];
 
 afterEach(async () => {

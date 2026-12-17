@@ -5,7 +5,7 @@ import type { Request } from "express";
 import { ApiError } from "../middleware/errors.ts";
 
 export type Tx = Parameters<Parameters<Db["$transaction"]>[0]>[0];
-type Scope = "create_hold";
+type Scope = "create_hold" | "create_order";
 
 /* Q-003, Q-050: every write sends an Idempotency-Key header. */
 export function idempotencyKey(req: Request): string {

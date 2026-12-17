@@ -62,10 +62,11 @@ export async function createStockFixture(db: Db, remaining: number[]): Promise<S
   return { id, eventId: id, dateId: id, tierIds };
 }
 
-/* Removes everything the fixture and the test made. Lines go with their holds; dates, tiers and stock with
+/* Removes everything the fixture and the test made. Lines go with their orders and holds; dates, tiers and stock with
    their event (onDelete: Cascade). */
 export async function removeStockFixture(db: Db, f: StockFixture): Promise<void> {
   await db.idempotencyKey.deleteMany({ where: { key: { startsWith: f.id } } });
+  await db.order.deleteMany({ where: { eventDateId: f.dateId } });
   await db.hold.deleteMany({ where: { eventDateId: f.dateId } });
   await db.event.delete({ where: { id: f.eventId } });
   await db.venue.delete({ where: { id: f.id } });
