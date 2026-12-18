@@ -2,12 +2,12 @@
 
 > **Where the project is right now, and what is done.** The only place status is kept: update it in the PR that changes it.
 
-Last updated: 2026-12-16
+Last updated: 2026-12-18
 
 ## Now
 
 **Milestone: M4 – Real purchase path.** M3 is done (tag `v0.3.0`): F1–F5 run against the mock.
-**Next step:** B4 – Stripe webhooks, outbox and worker; the api-agent plans its first slice. B1–B3 are merged; production has no tables until #205 and a migration step (needed before B5).
+**Next step:** your Neon roles (#205), then a production migration step: production has no tables yet. Then B5 – Web app on the real API. B1–B4 are merged.
 
 ## Milestones
 
@@ -85,7 +85,7 @@ All briefs are written. F0–F5 are merged; F6–F10 come with M5 and M6.
 | [B1](features/B1-data-events.md) | Data model and events API | M4 | api-agent | Q-049 | #202 | In progress (code merged; #205 open) |
 | [B2](features/B2-holds-stock.md) | Holds and stock | M4 | api-agent | Q-050 | #218 | Merged |
 | [B3](features/B3-orders-checkout.md) | Orders and Stripe Checkout | M4 | api-agent | Q-051 | #229 | Merged |
-| [B4](features/B4-webhooks-worker.md) | Stripe webhooks, outbox and worker | M4 | api-agent | – | – | Not started |
+| [B4](features/B4-webhooks-worker.md) | Stripe webhooks, outbox and worker | M4 | api-agent | – | #244 | Merged |
 | [B5](features/B5-web-real-api.md) | Web app on the real API | M4 | foundation, web-agent | – | – | Not started |
 
 Status values: Not started · In progress (first slice open) · In review · Merged (parent issue closed).
@@ -96,7 +96,7 @@ Q-029 (states without a mockup) applies to every feature.
 | What | IDs | Needed before |
 | --- | --- | --- |
 | Separate Neon roles for the app and migrations, with `statement_timeout` on the app role and `CREATE EXTENSION` for migrations; then a production migration step (production has no tables yet) | #205, R-DB-5 | B5 (the web app on the real API) |
-| Roll the Stripe test key (it was shared in a chat), then update `.env` and Key Vault `stripe-secret-key` | Q-048 | B4 |
+| Roll the Stripe test key (it was shared in a chat), then update `.env` and Key Vault `stripe-secret-key` | Q-048 | B5 |
 | Event link field in the editor, mockup extras, missing states | Q-027, Q-028, Q-029 | M6 |
 
 Details and the "default for now" for each: [decisions/questions.md](decisions/questions.md).
@@ -105,6 +105,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-18 – B4 – Stripe webhooks, outbox and worker done (#244): `orders.stripe_payment_intent_id` (#245), signed and deduplicated webhooks (#246), Postgres job runner with `issue-tickets` and worker health (#247), `refund-order` (#248). Worker live on Azure as `tixora-worker` (#249); production webhook destination and secret in Key Vault. End to end with `stripe listen`: test card payment, order confirmed, tickets issued once, stock 42 → 40
 - 2026-12-17 – B3 – Orders and Stripe Checkout done (#229): contract Q-051 (#230), `orders.checkout_url` (#232), shared idempotency helpers (#238), `POST /orders` with Checkout outside any transaction (#233), `GET /orders/:id` and a real test-mode run: 116,000 øre NOK, equal to the quote (#234). Production reads `STRIPE_SECRET_KEY` from Key Vault; migration checks no longer cancel each other (#236)
 - 2026-12-17 – B2 – Holds and stock done (#218): create, get and release holds with idempotency keys and atomic stock (#221), expiry worker and release on read (#222), k6 load test: 500 buyers for 100 tickets gave exactly 100 holds and 400 SOLD_OUT (#223). Shared contract Q-050 (#219)
 - 2026-12-17 – B1 code done (#202): Postgres 18 schema and first migration (#203), seed and 2,000-event large seed (#206), event, organizer and quote endpoints (#204), events list with search, keyset and sort (#213). Shared contract Q-049 (#211). All list queries under 2 ms in the database on the large seed. Rules R-DB and R-MIG with lint, CI and Claude Code guards (#200)
