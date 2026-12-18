@@ -1,5 +1,5 @@
 import { createDb } from "../index.ts";
-import { localDatabaseUrl } from "../local-database.ts";
+import { demoSeedUrl } from "../local-database.ts";
 import { fjordEvents } from "./fjord.ts";
 import { nordlysEvents } from "./nordlys.ts";
 import { organizers, venues } from "./places.ts";
@@ -70,7 +70,7 @@ const stockRecords = (row: EventRow) =>
     })),
   );
 
-const db = createDb(localDatabaseUrl("db:seed"));
+const db = createDb(demoSeedUrl());
 const skipDuplicates = true;
 const counts = await db.$transaction([
   db.organizer.createMany({ data: organizers, skipDuplicates }),

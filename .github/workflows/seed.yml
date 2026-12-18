@@ -1,0 +1,45 @@
+name: Seed demo data
+
+# R-MIG-11: started by hand only. Inserts the demo organizers, venues and events into production and skips
+# rows that exist, so running it again changes nothing. Never deletes or updates.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    name: Seed production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter "@tixora/db"
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Seed
+        run: |
+          url=$(az keyvault secret show --vault-name kv-tixora -n database-direct-url --query value -o tsv)
+          password=${url#*://*:}
+          echo "::add-mask::$url"
+          echo "::add-mask::${password%%@*}"
+          DATABASE_URL="$url" SEED_PRODUCTION=1 pnpm db:seed

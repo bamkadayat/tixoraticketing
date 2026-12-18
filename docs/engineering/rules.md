@@ -154,6 +154,9 @@ on millions of rows. Example: [db-patterns.md](db-patterns.md).
 9. **Never** run `prisma migrate reset`, `prisma db push`, `--accept-data-loss` or `--force-reset` against a
    shared or production database.
 10. **GDPR:** deleting one person's data on request goes through a documented deletion job, never a migration.
+11. **Scripts that wipe or fill a database** (`db:reset`, `db:seed:large`, `db:seed:load`) run only against the
+    local Docker database. One exception: the demo seed (`db:seed`), which only inserts and skips rows that
+    exist, runs against production through the manual "Seed demo data" workflow (`seed.yml`) and nothing else.
 
 Enforced by `scripts/check-migrations.sh` in CI (fails on destructive SQL in a new migration unless the PR has
 the `destructive-migration` label), Claude Code deny rules in `.claude/settings.json`, and the review-agent.
