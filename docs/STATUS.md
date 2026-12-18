@@ -7,7 +7,7 @@ Last updated: 2026-12-18
 ## Now
 
 **Milestone: M4 – Real purchase path.** M3 is done (tag `v0.3.0`): F1–F5 run against the mock.
-**Next step:** your Neon roles (#205), then a production migration step: production has no tables yet. Then B5 – Web app on the real API. B1–B4 are merged.
+**Next step:** B5 – Web app on the real API (#260): the foundation-agent plans #261 first. B1–B4 are merged; production has its tables and the demo events.
 
 ## Milestones
 
@@ -82,11 +82,11 @@ All briefs are written. F0–F5 are merged; F6–F10 come with M5 and M6.
 | [F8](features/F8-check-in.md) | Check-in | M6 | web-agent | Q-028 | – | Not started |
 | [F9](features/F9-operations.md) | Operations | M6 | web-agent | Q-028 | – | Not started |
 | [F10](features/F10-sign-in.md) | Sign in | M5 | web-agent | – | – | Not started |
-| [B1](features/B1-data-events.md) | Data model and events API | M4 | api-agent | Q-049 | #202 | In progress (code merged; #205 open) |
+| [B1](features/B1-data-events.md) | Data model and events API | M4 | api-agent | Q-049 | #202 | Merged |
 | [B2](features/B2-holds-stock.md) | Holds and stock | M4 | api-agent | Q-050 | #218 | Merged |
 | [B3](features/B3-orders-checkout.md) | Orders and Stripe Checkout | M4 | api-agent | Q-051 | #229 | Merged |
 | [B4](features/B4-webhooks-worker.md) | Stripe webhooks, outbox and worker | M4 | api-agent | – | #244 | Merged |
-| [B5](features/B5-web-real-api.md) | Web app on the real API | M4 | foundation, web-agent | – | – | Not started |
+| [B5](features/B5-web-real-api.md) | Web app on the real API | M4 | foundation, web-agent | – | #260 | In progress |
 
 Status values: Not started · In progress (first slice open) · In review · Merged (parent issue closed).
 Q-029 (states without a mockup) applies to every feature.
@@ -95,8 +95,7 @@ Q-029 (states without a mockup) applies to every feature.
 
 | What | IDs | Needed before |
 | --- | --- | --- |
-| Separate Neon roles for the app and migrations, with `statement_timeout` on the app role and `CREATE EXTENSION` for migrations; then a production migration step (production has no tables yet) | #205, R-DB-5 | B5 (the web app on the real API) |
-| Roll the Stripe test key (it was shared in a chat), then update `.env` and Key Vault `stripe-secret-key` | Q-048 | B5 |
+| Approve the dev dependencies `@playwright/test` and `@axe-core/playwright` for the end-to-end journeys | #263, R-DEP | #263 |
 | Event link field in the editor, mockup extras, missing states | Q-027, Q-028, Q-029 | M6 |
 
 Details and the "default for now" for each: [decisions/questions.md](decisions/questions.md).
@@ -105,6 +104,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-18 – Production database (#205): Neon role `tixora_app` (read, insert, update; `statement_timeout` 5s) for the apps, the owner role for migrations only; Deploy runs `prisma migrate deploy` first (#257); rule R-MIG-11 and a manual "Seed demo data" workflow put the 12 demo events in production (#259). B1 closed (#202)
 - 2026-12-18 – B4 – Stripe webhooks, outbox and worker done (#244): `orders.stripe_payment_intent_id` (#245), signed and deduplicated webhooks (#246), Postgres job runner with `issue-tickets` and worker health (#247), `refund-order` (#248). Worker live on Azure as `tixora-worker` (#249); production webhook destination and secret in Key Vault. End to end with `stripe listen`: test card payment, order confirmed, tickets issued once, stock 42 → 40
 - 2026-12-17 – B3 – Orders and Stripe Checkout done (#229): contract Q-051 (#230), `orders.checkout_url` (#232), shared idempotency helpers (#238), `POST /orders` with Checkout outside any transaction (#233), `GET /orders/:id` and a real test-mode run: 116,000 øre NOK, equal to the quote (#234). Production reads `STRIPE_SECRET_KEY` from Key Vault; migration checks no longer cancel each other (#236)
 - 2026-12-17 – B2 – Holds and stock done (#218): create, get and release holds with idempotency keys and atomic stock (#221), expiry worker and release on read (#222), k6 load test: 500 buyers for 100 tickets gave exactly 100 holds and 400 SOLD_OUT (#223). Shared contract Q-050 (#219)
