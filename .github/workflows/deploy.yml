@@ -40,7 +40,7 @@ jobs:
         run: echo "$TOKEN" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
       - name: Build and push
         run: |
-          for app in api-server web-app; do
+          for app in api-server worker web-app; do
             image="$REGISTRY/tixora-${app%%-*}:$SHA"
             docker build --file "apps/$app/Dockerfile" \
               --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
@@ -63,7 +63,7 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - name: Deploy API, then web
+      - name: Deploy API, web, then worker
         run: |
           # The old container serves until the new one is ready, so wait for this commit's version.
           deploy() {
@@ -89,3 +89,4 @@ jobs:
           }
           deploy tixora-api https://tixora-api.azurewebsites.net/api/v1/health '"database":"ok"'
           deploy tixora-web https://tixora-web.azurewebsites.net/health 'API: ok'
+          deploy tixora-worker https://tixora-worker.azurewebsites.net/health '"database":"ok"'
