@@ -58,11 +58,30 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SHA }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter "@tixora/db"
       - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      # ADR-005: migrations run before the new code, over the direct connection, as the owner role (R-DB-5).
+      # The deploy identity can read only this one secret. A failed migration stops the deploy.
+      - name: Migrate the database
+        run: |
+          url=$(az keyvault secret show --vault-name kv-tixora -n database-direct-url --query value -o tsv)
+          password=${url#*://*:}
+          echo "::add-mask::$url"
+          echo "::add-mask::${password%%@*}"
+          DATABASE_URL="$url" pnpm db:migrate
       - name: Deploy API, web, then worker
         run: |
           # The old container serves until the new one is ready, so wait for this commit's version.
