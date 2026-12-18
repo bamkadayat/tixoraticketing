@@ -96,6 +96,9 @@ export interface OperationsApi {
   listRecentOrders(): Promise<Order[]>;
 }
 
+/* The operations the real API serves in M4 when API_URL is set; the rest stay on the mock (Q-045). */
+export type RemoteApi = Omit<EventsApi, "toggleSaved"> & CheckoutApi;
+
 export type TicketingApi = SessionApi &
   EventsApi &
   CheckoutApi &

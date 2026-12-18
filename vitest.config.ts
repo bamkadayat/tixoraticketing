@@ -5,6 +5,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
+    /* Tests keep the mock API even when .env sets API_URL for local development (B5). */
+    env: { API_URL: "" },
     projects: [
       {
         extends: true,

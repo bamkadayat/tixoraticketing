@@ -1,7 +1,8 @@
 import { draftStepSchemas, type DraftStep, type Event, type EventDraft } from "@tixora/shared";
 import { ownEvent } from "./checkin.ts";
 import { events } from "./fixtures/events.ts";
-import { ApiRequestError, failure, notFound } from "./respond.ts";
+import { ApiRequestError } from "../error.ts";
+import { failure, notFound } from "./respond.ts";
 
 export const drafts = new Map<string, EventDraft>();
 let lastId = 100;
