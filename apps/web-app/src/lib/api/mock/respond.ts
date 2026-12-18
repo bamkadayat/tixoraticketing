@@ -1,16 +1,6 @@
 import type { ApiError } from "@tixora/shared";
+import { ApiRequestError } from "../error.ts";
 import { FORCED_ERROR_HEADER } from "../forced-error.ts";
-
-/* Thrown by every API call that fails; `error` has the shared shape (Q-002). */
-export class ApiRequestError extends Error {
-  readonly error: ApiError;
-
-  constructor(error: ApiError) {
-    super(error.message);
-    this.name = "ApiRequestError";
-    this.error = error;
-  }
-}
 
 const MIN_DELAY_MS = 300;
 const MAX_DELAY_MS = 800;

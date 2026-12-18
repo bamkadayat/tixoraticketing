@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ApiRequestError, respond } from "./respond.ts";
+import { ApiRequestError } from "../error.ts";
+import { respond } from "./respond.ts";
 
 describe("mock API", () => {
   beforeEach(() => {
