@@ -6,7 +6,8 @@ import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const POLL_MS = 2000;
-/* The mock confirms in 2–4 s (Q-001); after a minute something is wrong. */
+/* The mock confirms in 2–4 s; the real API once Stripe's webhook and the worker have run (Q-001).
+   After a minute something is wrong. */
 const WAIT_MS = 60_000;
 
 /* While the order waits for its payment (F4-AC7) the page asks the server again every 2 s: the order
