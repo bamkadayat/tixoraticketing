@@ -28,7 +28,7 @@ export async function holdTickets(input: HoldInput): Promise<HoldResult> {
 }
 
 /* Pay (F4-AC3, Q-001): creates the order as pending_payment with the buyer's idempotency key (Q-003).
-   The page then goes to the order's checkout URL: the waiting and confirmation step (#153). */
+   The page then goes to the order's checkout URL: Stripe Checkout, or step 3 on the mock (B5). */
 export async function payOrder(input: PayInput): Promise<PayResult> {
   const attendee = attendeeSchema.safeParse(input.attendee);
   if (!attendee.success || typeof input.holdId !== "string" || !isKey(input.key))

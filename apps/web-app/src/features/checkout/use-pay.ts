@@ -8,7 +8,9 @@ import { payOrder } from "@/features/checkout/actions";
 /* Pay (F4-AC3). The ref stops a second click before the pending state renders, so a double click sends
    one request. One idempotency key per attempt: a retry with the same details reuses it, changed
    details get a new one. After success the ref stays set and the push runs inside the transition, so
-   Pay stays pending until the order's page (#153) has loaded. */
+   Pay stays pending until the page has left. The real API's checkout URL is Stripe Checkout, on another
+   origin, so the router loads it as a full page; Stripe sends the buyer back to step 3 (paid) or
+   step 2 (cancelled). The mock's URL is step 3 itself (B5). */
 export function usePay(holdId: string) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
