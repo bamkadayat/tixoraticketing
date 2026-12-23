@@ -61,6 +61,12 @@ export async function sessionCookie(): Promise<string | undefined> {
   return (await cookieStore()).get(SESSION_COOKIE)?.value;
 }
 
+/* The Origin header of the request being served; a browser sends one with every server action. */
+export async function browserOrigin(): Promise<string | undefined> {
+  const { headers } = await import("next/headers");
+  return (await headers()).get("origin") ?? undefined;
+}
+
 /* Passes the API's session cookie on to the browser with the same attributes, so signing out clears the
    cookie with the Domain and Path it was set with. Only in a server action or route handler: Next.js can't
    set cookies while a page renders. */

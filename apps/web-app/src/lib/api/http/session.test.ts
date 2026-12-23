@@ -3,8 +3,10 @@ import { httpApi } from "./client.ts";
 import { httpSessionApi } from "./session.ts";
 
 const browser = new Map<string, string>();
+const incoming = new Headers();
 const setCookie = vi.fn();
 vi.mock("next/headers", () => ({
+  headers: () => Promise.resolve(incoming),
   cookies: () =>
     Promise.resolve({
       get: (name: string) => (browser.has(name) ? { name, value: browser.get(name) } : undefined),
@@ -28,6 +30,7 @@ afterEach(() => {
   fetchApi.mockReset();
   setCookie.mockReset();
   browser.clear();
+  incoming.delete("origin");
 });
 
 it("B6-W1 forwards the session cookie on every call and sends the web app's Origin on writes", async () => {
@@ -89,4 +92,15 @@ it("B6-W4 listMyOrders without a session fails with NOT_AUTHENTICATED", async ()
 
   await expect(httpApi.listMyOrders()).rejects.toMatchObject({ name: "ApiRequestError", error: body });
   expect(sent(0).get("cookie")).toBeNull();
+});
+
+it("B6-W9 signing out names the browser's Origin when WEB_ORIGIN is not set (#361)", async () => {
+  vi.stubEnv("WEB_ORIGIN", "");
+  incoming.set("origin", "https://billett.bamtechs.com");
+  fetchApi.mockResolvedValueOnce(new Response(null, { status: 204 }));
+
+  await httpSessionApi.signOut();
+
+  expect(sent(0).get("cookie")).toBe("tixora_session=token-from-the-browser");
+  expect(sent(0).get("origin")).toBe("https://billett.bamtechs.com");
 });
