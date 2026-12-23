@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { revealFocusedCard, scrollRow } from "@/features/home/scroll-row";
 import { useVisibleRange, visibleRange } from "@/features/home/use-visible-range";
 
 type CardRowProps = {
@@ -19,7 +20,7 @@ const navButton =
 
 /* Scroll-snap row with previous/next (F1-AC3). The buttons use aria-disabled, not disabled, so focus
    stays on a button when the row reaches its end. The position is announced once a button's scroll
-   settles, never during a swipe (R-A11Y-6). */
+   settles, never during a swipe (R-A11Y-6). The 6 px padding leaves room for a card's focus outline. */
 export function CardRow({ count, noun, navClassName, children }: CardRowProps) {
   const listId = useId();
   const listRef = useRef<HTMLUListElement>(null);
@@ -32,9 +33,8 @@ export function CardRow({ count, noun, navClassName, children }: CardRowProps) {
   function scroll(direction: 1 | -1) {
     const list = listRef.current;
     if (list === null || (direction === -1 ? atStart : atEnd)) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     announceAfterScroll.current = true;
-    list.scrollBy({ left: direction * list.clientWidth, behavior: reduce ? "instant" : "smooth" });
+    scrollRow(list, direction * list.clientWidth);
   }
 
   function onScrollEnd(event: React.UIEvent<HTMLUListElement>) {
@@ -76,7 +76,10 @@ export function CardRow({ count, noun, navClassName, children }: CardRowProps) {
         id={listId}
         ref={listRef}
         onScrollEnd={onScrollEnd}
-        className="col-span-full -mx-1 flex snap-x snap-mandatory scroll-px-1 gap-6 overflow-x-auto px-1 pt-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onFocus={(event) => {
+          revealFocusedCard(event.currentTarget, event.target);
+        }}
+        className="col-span-full -mx-1.5 flex snap-x snap-mandatory scroll-px-1.5 gap-6 overflow-x-auto px-1.5 pt-1.5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>

@@ -62,7 +62,7 @@ export function SearchForm() {
       </div>
       <LocationSelect disabled={locating} />
       <div className="sm:w-48 sm:border-l sm:border-gray-200">
-        <DateRangePicker label="Date" value={range} onChange={setRange} />
+        <DateRangePicker label="Date" value={range} onChange={setRange} disabled={locating} />
       </div>
       <Button
         type="submit"
