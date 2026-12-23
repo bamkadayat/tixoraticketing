@@ -25,7 +25,7 @@ export function Footer() {
         <Mountains />
       </div>
       <div className="mx-auto w-full max-w-[1180px] px-6 pb-8 max-md:pt-10">
-        <div className="flex flex-col gap-3 border-t border-mist/20 pt-6 text-sm text-mist md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 pt-6 text-sm text-mist md:flex-row md:items-center md:justify-between">
           <p>© 2026 Tixora Ticketing · Portfolio demo</p>
           <p className="flex flex-wrap items-center gap-3">
             <span className="rounded-full bg-blue-dark/40 px-3 py-1 font-medium text-white">Test mode</span>
