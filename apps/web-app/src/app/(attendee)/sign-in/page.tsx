@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { SignInPage } from "@/features/sign-in/sign-in-page";
 
 export const metadata: Metadata = { title: "Sign in – Tixora" };
 
-/* Route stub (F0 task 10). F10 replaces it. */
-export default function Page() {
-  return <h1 className="font-heading text-4xl font-bold">Sign in</h1>;
+export default async function Page({ searchParams }: PageProps<"/sign-in">) {
+  const { next, error } = await searchParams;
+  return <SignInPage next={next} error={error} />;
 }
