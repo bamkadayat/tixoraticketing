@@ -1,4 +1,4 @@
-import { MapPinIcon } from "lucide-react";
+import { ChevronDown, MapPinIcon } from "lucide-react";
 import { citySchema } from "@tixora/shared";
 
 type LocationSelectProps = { disabled: boolean };
@@ -8,7 +8,7 @@ type LocationSelectProps = { disabled: boolean };
    (F1-AC2). No defaultValue: with two empty values React would select the last one. */
 export function LocationSelect({ disabled }: LocationSelectProps) {
   return (
-    <div className="relative flex items-center sm:w-44">
+    <div className="relative flex items-center sm:w-44 lg:border-l lg:border-gray-200">
       <label htmlFor="hero-city" className="sr-only">
         Location
       </label>
@@ -17,7 +17,7 @@ export function LocationSelect({ disabled }: LocationSelectProps) {
         id="hero-city"
         name="city"
         disabled={disabled}
-        className="h-11 w-full rounded-control bg-white pr-3 pl-9 text-base font-medium text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring"
+        className="h-11 w-full appearance-none rounded-control bg-white pr-8 pl-9 text-base font-medium text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
         <option value="" data-near="">
           Near me
@@ -29,6 +29,7 @@ export function LocationSelect({ disabled }: LocationSelectProps) {
           </option>
         ))}
       </select>
+      <ChevronDown aria-hidden className="pointer-events-none absolute right-3 size-4 text-blue-dark" />
     </div>
   );
 }
