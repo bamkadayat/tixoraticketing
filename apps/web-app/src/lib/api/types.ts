@@ -19,6 +19,7 @@ import type {
   PublishWhen,
   Quote,
   QueueStats,
+  Role,
   Ticket,
   User,
   WebhookEvent,
@@ -32,7 +33,10 @@ export type EventQuery = Partial<EventFilters> & Partial<PageQuery>;
 /* The API contract the UI is built against (Q-001–Q-010). The real API replaces the mock in M4. */
 export interface SessionApi {
   signIn(method: SignInMethod): Promise<Session>;
-  requestMagicLink(email: string): Promise<void>;
+  /* `next` is a relative path the link leads to after sign-in (B6-AC4). */
+  requestMagicLink(email: string, next?: string): Promise<void>;
+  /* Signs in to the demo account for a role (Q-053). */
+  signInDemo(role: Role): Promise<Session>;
   signOut(): Promise<void>;
   getSession(): Promise<Session | null>;
 }
