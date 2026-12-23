@@ -38,6 +38,18 @@ function linkSender() {
   return mailgunSender({ apiKey: setting("MAILGUN_API_KEY"), domain, region, from: setting("MAIL_FROM") });
 }
 
+/* Without these, Google sign-in answers "unavailable" instead of stopping the API (CI and e2e have no
+   secrets). The state cookie is signed with COOKIE_SECRET. */
+function googleSettings() {
+  const clientId = process.env["GOOGLE_CLIENT_ID"];
+  const clientSecret = process.env["GOOGLE_CLIENT_SECRET"];
+  const stateSecret = process.env["COOKIE_SECRET"];
+  if (!clientId || !clientSecret || !stateSecret) return null;
+  const issuer = new URL("https://accounts.google.com");
+  const redirectUri = `${new URL(apiOrigin).origin}/api/v1/auth/google/callback`;
+  return { issuer, clientId, clientSecret, redirectUri, stateSecret };
+}
+
 const auth = {
   origins: [payments.webOrigin, apiOrigin].map((o) => new URL(o).origin),
   cookie: {
@@ -50,6 +62,7 @@ const auth = {
   sendLink: linkSender(),
   /* Q-053: the demo buttons' sign-in, off unless set. */
   demoSignIn: process.env["DEMO_SIGN_IN"] === "true",
+  google: googleSettings(),
 };
 createApp(db, payments, auth).listen(port, () => {
   console.log(`API listening on port ${String(port)}`);

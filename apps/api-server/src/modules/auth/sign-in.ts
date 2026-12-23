@@ -1,5 +1,5 @@
 import type { Db } from "@tixora/db";
-import type { Role } from "@tixora/shared";
+import { emailSignInRequestSchema, type Role } from "@tixora/shared";
 
 export type SignIn = { email: string; name?: string; provider: "email" | "google"; subject: string };
 
@@ -9,6 +9,9 @@ export const ROLE_HOME: Record<Role, string> = {
   organizer: "/organizer",
   owner: "/owner/operations",
 };
+
+/* B6-AC4: a `next` that isn't a path on the web app is dropped, so the sign-in falls back to the role's home. */
+export const safeNext = (next: unknown) => emailSignInRequestSchema.shape.next.safeParse(next).data ?? null;
 
 /* B6 items 2, 4 and 5, ADR-007: the account for a verified email, created on first sign-in as an attendee
    (named after the email's local part when the provider gives no name). Keeps the login method, marks the
