@@ -19,8 +19,9 @@ export type {
   TicketOrder,
 } from "./types.ts";
 
-/* Features import only from "@/lib/api". Events and checkout (B5) and sessions (B6) use the real API when
-   API_URL is set; saved events, My tickets, organizer and owner stay on the mock until their milestone (Q-045). */
+/* Features import only from "@/lib/api". Events and checkout (B5), sessions and listMyOrders (B6) use the real
+   API when API_URL is set; saved events, listMyTickets, organizer and owner stay on the mock until their
+   milestone (Q-045). */
 export const api: TicketingApi = {
   ...sessionApi,
   ...eventsApi,

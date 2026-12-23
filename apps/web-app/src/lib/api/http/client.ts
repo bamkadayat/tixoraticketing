@@ -6,6 +6,7 @@ import {
   organizerSchema,
   pageSchema,
   quoteSchema,
+  ticketOrderPageSchema,
 } from "@tixora/shared";
 import type { EventQuery, RemoteApi } from "../types.ts";
 import { request, requestEmpty } from "./request.ts";
@@ -37,4 +38,6 @@ export const httpApi: RemoteApi = {
   createOrder: (holdId, attendee, key) =>
     request(createdOrderSchema, "/orders", { method: "POST", body: { holdId, attendee }, key }),
   getOrder: (orderId) => request(orderSchema, `/orders/${id(orderId)}`),
+  /* request() forwards the session cookie; without a session the API answers 401 NOT_AUTHENTICATED. */
+  listMyOrders: (query = {}) => request(ticketOrderPageSchema, `/me/orders${toQuery(query)}`),
 };
