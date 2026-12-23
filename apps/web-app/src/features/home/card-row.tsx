@@ -2,9 +2,17 @@
 
 import { useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { useVisibleRange, visibleRange } from "@/features/home/use-visible-range";
 
-type CardRowProps = { count: number; children: React.ReactNode };
+type CardRowProps = {
+  count: number;
+  /* What the row holds, in the plural, for the button names and the announcement. */
+  noun: string;
+  /* Hides the buttons where every card fits, e.g. "lg:hidden". */
+  navClassName?: string;
+  children: React.ReactNode;
+};
 
 const navButton =
   "inline-flex size-11 items-center justify-center rounded-control border border-primary bg-primary text-white outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-blue-dark aria-disabled:cursor-not-allowed aria-disabled:border-gray-200 aria-disabled:bg-white aria-disabled:text-muted";
@@ -12,7 +20,7 @@ const navButton =
 /* Scroll-snap row with previous/next (F1-AC3). The buttons use aria-disabled, not disabled, so focus
    stays on a button when the row reaches its end. The position is announced once a button's scroll
    settles, never during a swipe (R-A11Y-6). */
-export function CardRow({ count, children }: CardRowProps) {
+export function CardRow({ count, noun, navClassName, children }: CardRowProps) {
   const listId = useId();
   const listRef = useRef<HTMLUListElement>(null);
   const announceAfterScroll = useRef(false);
@@ -33,15 +41,15 @@ export function CardRow({ count, children }: CardRowProps) {
     if (!announceAfterScroll.current) return;
     announceAfterScroll.current = false;
     const range = visibleRange(event.currentTarget);
-    setMessage(`Showing events ${String(range.first + 1)} to ${String(range.last + 1)} of ${String(count)}`);
+    setMessage(`Showing ${noun} ${String(range.first + 1)} to ${String(range.last + 1)} of ${String(count)}`);
   }
 
   return (
     <div className="contents">
-      <div className="col-start-2 row-start-1 flex gap-2 self-end">
+      <div className={cn("col-start-2 row-start-1 flex gap-2 self-end", navClassName)}>
         <button
           type="button"
-          aria-label="Previous events"
+          aria-label={`Previous ${noun}`}
           aria-controls={listId}
           aria-disabled={atStart}
           className={navButton}
@@ -53,7 +61,7 @@ export function CardRow({ count, children }: CardRowProps) {
         </button>
         <button
           type="button"
-          aria-label="Next events"
+          aria-label={`Next ${noun}`}
           aria-controls={listId}
           aria-disabled={atEnd}
           className={navButton}

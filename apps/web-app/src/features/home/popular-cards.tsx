@@ -23,7 +23,7 @@ export async function PopularCards() {
     );
   }
   return (
-    <CardRow count={items.length}>
+    <CardRow count={items.length} noun="events">
       {items.map((event) => (
         <li
           key={event.id}

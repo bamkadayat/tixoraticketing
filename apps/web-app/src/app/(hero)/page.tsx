@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Hero } from "@/features/home/hero";
 import { HowItWorks } from "@/features/home/how-it-works";
+import { Newsletter } from "@/features/home/newsletter";
+import { PopularCities } from "@/features/home/popular-cities";
 import { PopularEvents } from "@/features/home/popular-events";
 
 export const metadata: Metadata = { title: "Tixora – tickets for small venues in Norway" };
@@ -14,6 +16,8 @@ export default async function Page() {
       <Hero />
       <PopularEvents />
       <HowItWorks />
+      <Newsletter />
+      <PopularCities />
     </>
   );
 }
