@@ -12,7 +12,8 @@ type GoogleButtonProps = {
   autoFocus: boolean;
 };
 
-/* F10-AC1: the mock signs in at once; the real Google redirect replaces this in M5. */
+/* F10-AC1: signIn("google") goes through @/lib/api. Styled like Google's
+   standard button: white pill, light border, coloured G left of the label (#359). */
 export function GoogleButton({ next, autoFocus }: GoogleButtonProps) {
   const router = useRouter();
   const sending = useRef(false);
@@ -42,10 +43,10 @@ export function GoogleButton({ next, autoFocus }: GoogleButtonProps) {
         autoFocus={autoFocus}
         disabled={pending}
         onClick={() => void continueWithGoogle()}
-        className="h-12 w-full gap-3 border-gray-200 bg-white text-base font-semibold text-primary"
+        className="h-12 w-full gap-3 rounded-full border-gray-200 bg-white text-base font-medium text-primary"
       >
         <GoogleMark />
-        {pending ? "Signing in…" : "Continue with Google"}
+        {pending ? "Signing in…" : "Sign in with Google"}
       </Button>
       {failed ? (
         <p role="alert" className="mt-2 text-sm text-danger">

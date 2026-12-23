@@ -31,7 +31,7 @@ afterEach(() => {
 async function signInWithGoogle(next: string | undefined) {
   const user = userEvent.setup();
   const { unmount } = render(<SignInPage next={next} error={undefined} />);
-  await user.click(screen.getByRole("button", { name: /continue with google/i }));
+  await user.click(screen.getByRole("button", { name: /sign in with google/i }));
   unmount();
 }
 
@@ -40,7 +40,7 @@ describe("SignInPage", () => {
     const user = userEvent.setup();
     render(<SignInPage next={undefined} error={undefined} />);
 
-    await user.click(screen.getByRole("button", { name: /continue with google/i }));
+    await user.click(screen.getByRole("button", { name: /sign in with google/i }));
     expect(signIn).toHaveBeenCalledWith("google");
     expect(requestMagicLink).not.toHaveBeenCalled();
 
@@ -109,7 +109,7 @@ describe("SignInPage", () => {
     render(<SignInPage next={undefined} error="expired" />);
     const alert = screen.getByRole("alert");
     expect(alert.textContent).toMatch(/link has expired/i);
-    const google = screen.getByRole("button", { name: /continue with google/i });
+    const google = screen.getByRole("button", { name: /sign in with google/i });
     expect(alert.compareDocumentPosition(google) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
