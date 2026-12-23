@@ -87,6 +87,7 @@ All briefs are written. F0–F5 are merged; F6–F10 come with M5 and M6.
 | [B3](features/B3-orders-checkout.md) | Orders and Stripe Checkout | M4 | api-agent | Q-051 | #229 | Merged |
 | [B4](features/B4-webhooks-worker.md) | Stripe webhooks, outbox and worker | M4 | api-agent | – | #244 | Merged |
 | [B5](features/B5-web-real-api.md) | Web app on the real API | M4 | foundation, web-agent | – | #260 | Merged |
+| [B6](features/B6-auth.md) | Sign-in backend | M5 | api-agent, foundation | – | – | Not started |
 
 Status values: Not started · In progress (first slice open) · In review · Merged (parent issue closed).
 Q-029 (states without a mockup) applies to every feature.

@@ -1,6 +1,6 @@
 # ADR-007: Login methods are separate from roles
 
-Status: Accepted (2026-12-14), amended 2026-12-15 by Q-035 (BankID dropped)
+Status: Accepted (2026-12-14), amended 2026-12-15 by Q-035 (BankID dropped) and 2026-12-23 by Q-052 (self-serve organizers, cumulative roles) and Q-053 (demo buttons)
 Date: 2026-12-14
 
 ## Context
@@ -22,7 +22,8 @@ method and dropped (Q-035): it needs a broker contract and works only for people
   (`OWNER_EMAILS`); signing in with Google lets the Google account's 2-step verification protect it. The demo
   owner account signs in by email, so recruiters can try it. This is acceptable because the site sells no
   real tickets (Stripe test mode) and holds only demo data.
-- **Demo accounts** for all three roles use email.
+- **Demo accounts** for all three roles are reached with demo buttons on the sign-in page (Q-053).
+- **Becoming an organizer** is self-serve; roles are cumulative (Q-052).
 - Guests can buy tickets before accounts exist; orders are linked to an account by verified email (Q-010).
 
 ## Alternatives considered
