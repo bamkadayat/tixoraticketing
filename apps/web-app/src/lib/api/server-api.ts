@@ -1,4 +1,4 @@
-import { apiUrl } from "./http/request.ts";
+import { apiUrl } from "./api-url.ts";
 import { checkoutApi } from "./mock/checkout.ts";
 import { eventsApi } from "./mock/events.ts";
 import type { RemoteApi } from "./types.ts";

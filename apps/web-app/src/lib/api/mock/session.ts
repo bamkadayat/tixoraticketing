@@ -39,7 +39,8 @@ function check(parsed: Parsed): void {
   throw new ApiRequestError({ code: "VALIDATION_FAILED", message: "Check the highlighted fields", details });
 }
 
-/* In-memory session; resets on reload. Real sign-in arrives in M5. */
+/* In-memory session on the web app's server (session calls run there, B6); resets when it restarts.
+   Only without API_URL: local development and tests. */
 let current: Session | null = null;
 
 export const sessionApi: SessionApi = {
