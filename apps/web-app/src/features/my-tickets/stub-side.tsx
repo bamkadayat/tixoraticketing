@@ -1,12 +1,7 @@
 import type { Ticket } from "@tixora/shared";
 import { PassDialog } from "@/features/my-tickets/pass-dialog";
 import { tierSummary } from "@/features/my-tickets/tier-summary";
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/* The order number as checkout shows it: a real order's UUID shortens to its first 8 characters; mock ids
-   like "TX-48213" stay. A local copy of checkout's orderRef until it moves to lib/format (requested). */
-const orderRef = (id: string): string => (UUID.test(id) ? id.slice(0, 8).toUpperCase() : id);
+import { orderRef } from "@/lib/format";
 
 type StubSideProps = { orderId: string; eventTitle: string; tickets: Ticket[] };
 

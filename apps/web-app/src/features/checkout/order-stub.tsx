@@ -1,7 +1,8 @@
 import type { Event, Order } from "@tixora/shared";
 import { Perforation } from "@/components/common/perforation";
 import { AccentBar } from "@/features/checkout/accent-bar";
-import { orderItems, orderRef, receiptText } from "@/features/checkout/order-details";
+import { orderItems, receiptText } from "@/features/checkout/order-details";
+import { orderRef } from "@/lib/format";
 import { StubActions } from "@/features/checkout/stub-actions";
 
 type OrderStubProps = { event: Event; order: Order };

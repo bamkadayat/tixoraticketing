@@ -64,11 +64,11 @@ export interface CheckoutApi {
 
 export type { TicketOrder };
 export type MyTicketsTab = "upcoming" | "past" | "saved";
-export type MyTickets =
-  { tab: "upcoming" | "past"; orders: TicketOrder[] } | { tab: "saved"; events: Event[] };
+/* Only Saved still comes from here: Upcoming and Past come from listMyOrders (B6). */
+export type MyTickets = { tab: "saved"; events: Event[] };
 
 export interface TicketsApi {
-  listMyTickets(tab: MyTicketsTab): Promise<MyTickets>;
+  listMyTickets(tab: "saved"): Promise<MyTickets>;
   /* The signed-in buyer's paid orders, newest first (B6 item 8). Server only: it forwards the session cookie. */
   listMyOrders(query?: Partial<PageQuery>): Promise<Page<TicketOrder>>;
 }

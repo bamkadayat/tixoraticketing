@@ -21,11 +21,13 @@ type AccountMenuProps = { user: User; onSignedOut: () => void };
 const item = "min-h-11 px-3 text-base text-primary";
 
 /* The signed-in user's initials open a menu (Radix: arrow keys, Escape, focus back on the button): who is
-   signed in, the pages their role reaches (Q-052) and Sign out. */
+   signed in, the pages their role reaches (Q-052) and Sign out. The button's name starts with the initials
+   it shows, so speech users can say what they see (WCAG 2.5.3). */
 export function AccountMenu({ user, onSignedOut }: AccountMenuProps) {
   const router = useRouter();
   const [leaving, setLeaving] = useState(false);
   const name = displayName(user);
+  const short = initials(name);
 
   async function signOut() {
     setLeaving(true);
@@ -43,10 +45,10 @@ export function AccountMenu({ user, onSignedOut }: AccountMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Account menu for ${name}`}
+        aria-label={`${short}, account menu for ${name}`}
         className="grid size-11 place-items-center rounded-control bg-primary text-base font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        {initials(name)}
+        {short}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64 p-2">
         <DropdownMenuLabel className="px-3 py-2">
