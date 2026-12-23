@@ -19,7 +19,7 @@ describe("Explore view switcher", () => {
 
     const after = parseExploreUrl(Object.fromEntries(new URL(href, "http://x").searchParams));
     render(await ExploreResults({ filters: after }));
-    expect(screen.getByRole("status").textContent).toBe("Showing 1 event");
+    expect(screen.getByRole("status").textContent).toBe("1 event");
     expect(screen.getByRole("link", { name: "Get tickets for Fjordklang – Grieg in Winter" })).toBeDefined();
     expect(screen.queryByRole("link", { name: /Havsalt/ })).toBeNull();
   });

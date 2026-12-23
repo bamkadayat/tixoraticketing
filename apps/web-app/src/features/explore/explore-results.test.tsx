@@ -14,7 +14,7 @@ describe("Explore results", () => {
     const filters = parseExploreUrl({ from: "2027-01-16", to: "2027-01-17", sort: "price" });
     render(<DateRangeChip filters={filters} />);
     render(await ExploreResults({ filters }));
-    expect(screen.getByRole("status").textContent).toBe("Showing 2 events");
+    expect(screen.getByRole("status").textContent).toBe("2 events");
     expect(screen.getByRole("link", { name: /Havsalt/ })).toBeDefined();
     expect(screen.queryByRole("link", { name: /Winter Light Festival/ })).toBeNull();
     const chip = screen.getByRole("link", { name: /^Remove date filter: Jan 16\s–\s17$/ });

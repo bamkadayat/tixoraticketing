@@ -10,6 +10,10 @@ type ResultsItemsProps = { items: Event[]; view: ExploreQuery["view"] };
    three columns. */
 export const gridColumns = "sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3";
 
+/* From 1280px the count sits on the left of the toolbar row; below that, under it. */
+export const resultsCountClass =
+  "mb-4 font-heading text-xl font-bold xl:absolute xl:top-0 xl:left-0 xl:flex xl:h-12 xl:items-center";
+
 export function ResultsItems({ items, view }: ResultsItemsProps) {
   if (view === "list") {
     return (

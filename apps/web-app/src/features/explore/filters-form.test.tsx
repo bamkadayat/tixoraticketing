@@ -36,7 +36,7 @@ describe("Explore filters", () => {
         filters: parseExploreUrl(Object.fromEntries(new URL(href, "http://x").searchParams)),
       }),
     );
-    expect(screen.getByRole("status").textContent).toBe("Showing 2 events");
+    expect(screen.getByRole("status").textContent).toBe("2 events");
     expect(screen.getByRole("link", { name: /Havsalt/ })).toBeDefined();
     expect(screen.queryByRole("link", { name: /Nattlys Trio/ })).toBeNull();
   });
