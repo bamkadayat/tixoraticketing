@@ -4,8 +4,8 @@ import { errorHandler, routeNotFound } from "./middleware/errors.ts";
 import { requestId } from "./middleware/request-id.ts";
 import { sameOriginWrites } from "./modules/auth/origin.ts";
 import { demoRouter } from "./modules/auth/demo.ts";
+import { emailLinkRouter, type EmailLinkSettings } from "./modules/auth/email-link.ts";
 import { authRouter } from "./modules/auth/routes.ts";
-import type { CookieSettings } from "./modules/auth/session.ts";
 import { eventsRouter } from "./modules/events/routes.ts";
 import { holdsRouter } from "./modules/holds/routes.ts";
 import { meRouter } from "./modules/me/routes.ts";
@@ -17,7 +17,7 @@ import { stripeWebhook } from "./modules/payments/webhooks/route.ts";
 const version = process.env["APP_VERSION"] ?? "dev";
 
 /* origins: where cookie-authenticated writes may come from (B6 item 9). demoSignIn: DEMO_SIGN_IN (Q-053). */
-export type AuthSettings = { origins: readonly string[]; cookie: CookieSettings; demoSignIn: boolean };
+export type AuthSettings = EmailLinkSettings & { origins: readonly string[]; demoSignIn: boolean };
 
 export function createApp(db: Db, payments: Payments, auth: AuthSettings): Express {
   const app = express();
@@ -42,6 +42,7 @@ export function createApp(db: Db, payments: Payments, auth: AuthSettings): Expre
   });
 
   app.use("/api/v1", authRouter(db, auth.cookie));
+  app.use("/api/v1", emailLinkRouter(db, auth));
   if (auth.demoSignIn) app.use("/api/v1", demoRouter(db, auth.cookie));
   app.use("/api/v1", meRouter(db, auth.cookie));
   app.use("/api/v1", eventsRouter(db));
