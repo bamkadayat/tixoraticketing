@@ -2,12 +2,12 @@
 
 > **Where the project is right now, and what is done.** The only place status is kept: update it in the PR that changes it.
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 ## Now
 
-**Milestone: M4 – Real purchase path.** M3 is done (tag `v0.3.0`): F1–F5 run against the mock.
-**Next step:** B5 – Web app on the real API (#260): the HTTP client (#261) and the Pay redirect (#262) are merged; the end-to-end journeys (#263) are in review. B1–B4 are merged; production has its tables and the demo events.
+**Milestone: M5 – Authentication** (not started). M4 is done (tag `v0.4.0`): the live site buys tickets with a Stripe test card, end to end.
+**Next step:** plan M5 (F10 sign-in and its backend; compare mockup 00 with F10 first). In flight from M4 polish: the date range picker (#291, then #292 in the hero search) and radius tokens (#293).
 
 ## Milestones
 
@@ -17,8 +17,8 @@ Last updated: 2026-12-22
 | M1 – Walking skeleton | Monorepo, CI/CD, Azure, Neon; a health page web → API → database, live | `v0.1.0` | Done |
 | M2 – Foundation UI | F0: tokens, layouts, shared components, typed mock API | `v0.2.0` | Done |
 | M3 – Purchase journey UI | F1–F5 against the mock | `v0.3.0` | Done |
-| **M4 – Real purchase path** | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | **In progress** |
-| M5 – Authentication | F10 + backend: email links, then Google | `v0.5.0` | Not started |
+| M4 – Real purchase path | Holds, idempotent orders, Stripe, webhooks, outbox, worker; load test | `v0.4.0` | Done |
+| **M5 – Authentication** | F10 + backend: email links, then Google | `v0.5.0` | **Not started** |
 | M6 – Organizer and owner | F6–F9 on the real API, live updates (SSE) | `v0.6.0` | Not started |
 | M7 – AI features | Smart search and event assistant, with evaluation sets | `v0.7.0` | Not started |
 | M8 – Hardening and launch | Accessibility audit, security review, monitoring, demo | `v1.0.0` | Not started |
@@ -86,7 +86,7 @@ All briefs are written. F0–F5 are merged; F6–F10 come with M5 and M6.
 | [B2](features/B2-holds-stock.md) | Holds and stock | M4 | api-agent | Q-050 | #218 | Merged |
 | [B3](features/B3-orders-checkout.md) | Orders and Stripe Checkout | M4 | api-agent | Q-051 | #229 | Merged |
 | [B4](features/B4-webhooks-worker.md) | Stripe webhooks, outbox and worker | M4 | api-agent | – | #244 | Merged |
-| [B5](features/B5-web-real-api.md) | Web app on the real API | M4 | foundation, web-agent | – | #260 | In progress |
+| [B5](features/B5-web-real-api.md) | Web app on the real API | M4 | foundation, web-agent | – | #260 | Merged |
 
 Status values: Not started · In progress (first slice open) · In review · Merged (parent issue closed).
 Q-029 (states without a mockup) applies to every feature.
@@ -103,6 +103,11 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-23 – M4 done: tag `v0.4.0` on 7b44a53. B5 closed (#260): live test card payment confirmed (B5-AC2); confirmation page says only what is true on the real API and shows a short order number (#288)
+- 2026-12-23 – Home: steps row with icon tiles, "Get event tips from Norway" banner (UI only, no request) with a mountain photo whose fade is baked into the image (#270, #283), Popular cities with five Unsplash photos (#280), arrow prev/next buttons (#285), date field in the hero search (#273). Explore grid and list keep the date range as a removable chip (#272)
+- 2026-12-23 – Shared: footer redesign for desktop and mobile, only working links, signup off the home page (#284); logo link name matches its visible text (#275); journey 2 waits for the checkout title after a sold-out refresh, a Next.js 16.5.1 gap of about 300 ms (#276)
+- 2026-12-23 – Decided: event cover photos come from dashboard uploads once the API supports them, no stock photos; footer shows no Support links or social icons until those exist
+- 2026-12-22 – B5: end-to-end journeys 1 and 2 with Playwright and axe in CI (#263, PR #271); payment note gives the test card (#268)
 - 2026-12-22 – B5: HTTP client behind `@/lib/api`, the real API when `API_URL` is set (#261, PR #266); Pay redirects to Stripe Checkout (#262, PR #267). Dev dependencies `@playwright/test` and `@axe-core/playwright` approved for #263
 - 2026-12-18 – Production database (#205): Neon role `tixora_app` (read, insert, update; `statement_timeout` 5s) for the apps, the owner role for migrations only; Deploy runs `prisma migrate deploy` first (#257); rule R-MIG-11 and a manual "Seed demo data" workflow put the 12 demo events in production (#259). B1 closed (#202)
 - 2026-12-18 – B4 – Stripe webhooks, outbox and worker done (#244): `orders.stripe_payment_intent_id` (#245), signed and deduplicated webhooks (#246), Postgres job runner with `issue-tickets` and worker health (#247), `refund-order` (#248). Worker live on Azure as `tixora-worker` (#249); production webhook destination and secret in Key Vault. End to end with `stripe listen`: test card payment, order confirmed, tickets issued once, stock 42 → 40
