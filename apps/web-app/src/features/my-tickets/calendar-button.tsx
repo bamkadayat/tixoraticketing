@@ -38,7 +38,10 @@ export function CalendarButton({ orderId, slug, details, ...event }: CalendarBut
   };
 
   return (
-    <Button onClick={download} className="h-11 gap-2 rounded-control px-4 text-base font-semibold">
+    <Button
+      onClick={download}
+      className="h-12 gap-2 rounded-control px-3 text-base sm:gap-2.5 sm:px-5 font-semibold"
+    >
       <Calendar className="size-5" aria-hidden="true" />
       Add to calendar<span className="sr-only">: {event.title}</span>
     </Button>

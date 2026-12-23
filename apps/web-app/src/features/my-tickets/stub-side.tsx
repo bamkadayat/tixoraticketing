@@ -4,13 +4,13 @@ import { tierSummary } from "@/features/my-tickets/tier-summary";
 
 type StubSideProps = { orderId: string; eventTitle: string; tickets: Ticket[] };
 
-/* The stub's order side (mockup 08): order number, ticket count and tiers, behind a dashed tear line,
-   then View tickets. */
+/* The card's order side (#306): order number, ticket count and tiers, then View tickets. A line above
+   it on smaller screens, beside it from `lg`. */
 export function StubSide({ orderId, eventTitle, tickets }: StubSideProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 border-t-2 border-dashed border-gray-200 pt-5 text-center md:w-56 md:border-t-0 md:border-l-2 md:pt-0 md:pl-8">
+    <div className="flex flex-col items-center justify-center gap-3 border-t border-gray-200 pt-5 text-center md:col-span-2 lg:col-span-1 lg:my-2 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
       <p className="flex flex-col">
-        <span className="text-sm font-bold tracking-widest text-muted uppercase">Order</span>{" "}
+        <span className="text-sm font-semibold tracking-widest text-muted uppercase">Order</span>{" "}
         <span className="font-heading text-2xl font-bold break-all text-blue-dark">#{orderId}</span>
       </p>
       <p className="flex flex-col">
@@ -18,7 +18,7 @@ export function StubSide({ orderId, eventTitle, tickets }: StubSideProps) {
           {tickets.length}
           <span className="sr-only"> {tickets.length === 1 ? "ticket" : "tickets"}:</span>
         </span>{" "}
-        <span className="text-muted">{tierSummary(tickets)}</span>
+        <span className="text-lg">{tierSummary(tickets)}</span>
       </p>
       <PassDialog eventTitle={eventTitle} tickets={tickets} />
     </div>

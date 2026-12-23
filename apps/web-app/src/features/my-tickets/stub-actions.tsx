@@ -12,7 +12,7 @@ export function StubActions({ orderId, event, date }: StubActionsProps) {
   const { venue } = event;
   const doors = date?.doorsAt === undefined ? "" : ` · Doors ${formatTime(date.doorsAt, event.timeZone)}`;
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-3">
+    <div className="mt-2 flex flex-wrap items-center gap-2 sm:gap-3 lg:mt-3">
       {date === undefined ? null : (
         <CalendarButton
           orderId={orderId}

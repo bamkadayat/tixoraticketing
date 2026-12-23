@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { XIcon } from "lucide-react";
+import { Ticket as TicketIcon, XIcon } from "lucide-react";
 import type { Ticket } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,7 +30,8 @@ export function PassDialog({ eventTitle, tickets }: PassDialogProps) {
       }}
     >
       <DialogTrigger asChild>
-        <Button className="h-11 rounded-control bg-blue-dark px-5 text-base font-semibold text-white hover:bg-blue-dark/85">
+        <Button variant="outline" className="h-12 gap-2.5 rounded-control px-6 text-base font-semibold">
+          <TicketIcon className="size-5" aria-hidden="true" />
           View tickets<span className="sr-only">: {eventTitle}</span>
         </Button>
       </DialogTrigger>
