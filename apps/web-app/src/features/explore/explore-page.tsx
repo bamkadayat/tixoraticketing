@@ -6,41 +6,39 @@ import { FiltersHeader } from "@/features/explore/filters-header";
 import { FiltersSheet } from "@/features/explore/filters-sheet";
 import { FiltersSidebar } from "@/features/explore/filters-sidebar";
 import { ResultsSection } from "@/features/explore/results-section";
-import { SearchSortForm } from "@/features/explore/search-sort-form";
+import { SortForm } from "@/features/explore/sort-form";
 import { ViewSwitcher } from "@/features/explore/view-switcher";
 
 type ExplorePageProps = { filters: ExploreQuery };
 
-/* Mockup 02: heading, then a toolbar row, then the filters sidebar next to the results. Below 1024px
-   the Filters button and the view switcher get their own row. Without JavaScript the mobile sheet
-   can't open, so the filter form is shown above the results instead. */
+/* The photo band with the search, then a toolbar row, then the filters sidebar next to the results.
+   Below 1024px the Filters button opens a sheet instead. Without JavaScript the sheet can't open, so
+   the filter form is shown above the results. */
 export function ExplorePage({ filters }: ExplorePageProps) {
   return (
-    <div className="pb-16">
-      <ExploreHeader />
-      <div className="mt-10 flex flex-col gap-3 lg:flex-row">
-        <div className="flex-1">
-          <SearchSortForm filters={filters} />
-        </div>
+    <>
+      <ExploreHeader filters={filters} />
+      <div className="mx-auto max-w-[1180px] px-6 pt-10 pb-16">
         <div className="flex flex-wrap justify-between gap-3">
           <FiltersSheet filters={filters} />
           <ViewSwitcher filters={filters} />
+          <SortForm filters={filters} />
+        </div>
+        <noscript>
+          <div className="mt-10 lg:hidden">
+            <FiltersHeader filters={filters} />
+            <FiltersForm filters={filters} apply="submit">
+              <Button type="submit" className="h-11 w-full rounded-control text-base font-semibold">
+                Apply filters
+              </Button>
+            </FiltersForm>
+          </div>
+        </noscript>
+        <div className="mt-10 lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10">
+          <FiltersSidebar filters={filters} />
+          <ResultsSection filters={filters} />
         </div>
       </div>
-      <noscript>
-        <div className="mt-10 lg:hidden">
-          <FiltersHeader filters={filters} />
-          <FiltersForm filters={filters} apply="submit">
-            <Button type="submit" className="h-11 w-full rounded-control text-base font-semibold">
-              Apply filters
-            </Button>
-          </FiltersForm>
-        </div>
-      </noscript>
-      <div className="mt-10 lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10">
-        <FiltersSidebar filters={filters} />
-        <ResultsSection filters={filters} />
-      </div>
-    </div>
+    </>
   );
 }
