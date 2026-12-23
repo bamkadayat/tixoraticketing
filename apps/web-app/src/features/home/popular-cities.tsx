@@ -20,10 +20,11 @@ const cities: { city: City; file: string; alt: string }[] = [
 
 /* Same row as Popular events: arrows on narrow screens, hidden on desktop where all five fit. The link
    is the city name; its ::after covers the photo, so the whole card is clickable. The footer's own
-   top margin (mt-24) is the gap below; -mb-8 trims it to 64px on phones like the other sections. */
+   top margin (mt-24) is the gap below. The negative margin takes back the row's 12px focus padding, and
+   32px more on phones, so the city names sit 64px (96px from md) above the footer like the other sections. */
 export function PopularCities() {
   return (
-    <section aria-labelledby="cities-heading" className="max-md:-mb-8">
+    <section aria-labelledby="cities-heading" className="-mb-11 md:-mb-3">
       <div className="mx-auto grid max-w-[1180px] grid-cols-[1fr_auto] gap-x-4 gap-y-8 px-6">
         <AccentHeading id="cities-heading" light="POPULAR" accent="CITIES" className="min-w-0" />
         <CardRow count={cities.length} noun="cities" navClassName="lg:hidden">
