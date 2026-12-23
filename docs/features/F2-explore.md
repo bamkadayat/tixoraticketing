@@ -17,7 +17,8 @@ Attendees find the right event fast, in the view that suits them: grid, list or 
 ## Owns
 
 - `apps/web-app/src/features/explore/**`
-- `apps/web-app/src/app/(attendee)/events/page.tsx`, `loading.tsx`, `error.tsx`
+- `apps/web-app/src/app/(hero)/events/page.tsx` and `loading.tsx` (moved from `(attendee)` in #310 so the header photo band spans the page; `(hero)/error.tsx` covers errors)
+- `apps/web-app/public/explore/**`
 
 ## Uses (from F0)
 

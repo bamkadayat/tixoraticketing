@@ -119,6 +119,10 @@ AC5, AC6 and the tests below were added when these docs were written, to make ta
 - ~~**F0-T2** Skip link moves focus to the main content (AC2)~~ Removed (R-TEST-5)
 - **F0-T3** Format helpers: `{ amount: 39500, currency: "NOK" }` → "NOK 395" style text, dates in Europe/Oslo (task 7)
 - **F0-T4** Mock API returns an error when `mockError` is set (AC6)
+- **F0-T5** Footer signup is UI only, never claims success, and shows on every page (#284, #301)
+- **F0-T6–T11** Date range picker: typed dates, invalid dates, end before start, quick options, Apply, Cancel/Escape (#291)
+- **F0-T12–T14** Quick options in Oslo time, trigger names the option, disabled picker (#298)
+- **F0-T15** Only the current navbar link has `aria-current` (#305)
 
 ## Out of scope
 

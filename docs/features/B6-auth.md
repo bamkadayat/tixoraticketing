@@ -83,7 +83,7 @@ Mailgun and Google are replaced at the HTTP boundary (local fakes); our code is 
 ## Slices
 
 1. `area:shared` – contract: `sessionUserSchema`, `emailSignInRequestSchema` `{ email, next? }`, demo role,
-   `RATE_LIMITED` and `UNAUTHENTICATED` error codes; `requestMagicLink(email, next?)` in the web contract.
+   the existing `RATE_LIMITED` and `NOT_AUTHENTICATED` (Q-002) error codes; `requestMagicLink(email, next?)` in the web contract.
 2. `area:db` – schema and migration (item 1), demo accounts in the seed.
 3. `area:api` – sessions, `GET /auth/session`, sign-out, origin check (items 3, 9).
 4. `area:api` – email link and Mailgun sender (item 4).
