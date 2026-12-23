@@ -71,4 +71,24 @@ describe("SearchForm", () => {
     await user.click(search());
     expect(push).toHaveBeenLastCalledWith("/events?from=2026-12-25&to=2026-12-27");
   });
+
+  it("F1-T8 the date field is disabled while Near me is locating", async () => {
+    let answer: PositionErrorCallback = () => undefined;
+    /* "Near me" is the default location; its answer waits until the test calls it. */
+    vi.stubGlobal("navigator", {
+      geolocation: {
+        getCurrentPosition: (_found: PositionCallback, failed: PositionErrorCallback) => {
+          answer = failed;
+        },
+      },
+    });
+    const user = userEvent.setup();
+    render(<SearchForm />);
+    await user.click(search());
+    expect(dateTrigger()).toHaveProperty("disabled", true);
+
+    answer({ code: 1 } as GeolocationPositionError);
+    await screen.findByRole("button", { name: "Search" });
+    expect(dateTrigger()).toHaveProperty("disabled", false);
+  });
 });
