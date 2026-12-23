@@ -8,16 +8,21 @@ const SLUG = "havsalt-lavvann-release-show";
 const MAX_PER_HOLD = 6;
 
 type Cart = { eventId: string; dateId: string; tierId: string };
-type SeededEvent = { id: string; dates: { id: string; remaining: number }[]; tiers: { id: string }[] };
+type SeededEvent = {
+  id: string;
+  title: string;
+  dates: { id: string; remaining: number }[];
+  tiers: { id: string }[];
+};
 
-async function readCart(request: APIRequestContext): Promise<Cart & { left: number }> {
+async function readCart(request: APIRequestContext): Promise<Cart & { left: number; title: string }> {
   const res = await request.get(`${API}/events/${SLUG}`);
   expect(res.ok()).toBe(true);
   const event = (await res.json()) as SeededEvent;
   const [date] = event.dates;
   const [tier] = event.tiers;
   if (date === undefined || tier === undefined) throw new Error(`${SLUG} has no date or tier`);
-  return { eventId: event.id, dateId: date.id, tierId: tier.id, left: date.remaining };
+  return { eventId: event.id, dateId: date.id, tierId: tier.id, left: date.remaining, title: event.title };
 }
 
 /* The first buyer: holds tickets, 6 at a time and then 1 at a time, each with its own key (Q-003), until
@@ -45,7 +50,7 @@ test("B5-T2 the last ticket is taken and the second buyer sees the sold-out mess
   page,
   request,
 }) => {
-  const { left, ...cart } = await readCart(request);
+  const { left, title, ...cart } = await readCart(request);
   expect(left).toBeGreaterThan(0);
   await page.goto(`/events/${SLUG}/checkout`);
   await page.getByRole("button", { name: "Add one: General tickets" }).click();
@@ -61,9 +66,10 @@ test("B5-T2 the last ticket is taken and the second buyer sees the sold-out mess
     await expect(page.getByRole("alert").filter({ hasText: soldOut })).toBeVisible();
     const tiers = page.getByRole("list", { name: "Ticket tiers" });
     await expect(tiers.getByText("Sold out", { exact: true })).toBeVisible();
-    /* Known bug, listed in the PR for #263 to be filed as an issue: in about 1 of 8 runs the refresh after
-       SOLD_OUT drops the page's <title> for good (document-title, WCAG 2.4.2). Without this the journey is flaky. */
-    await expectAccessible(page, ["document-title"]);
+    /* #276: Next.js 16.5.1 re-creates the streamed <title> on router.refresh(), leaving a gap of about
+       300 ms without one, so axe waits for the step's title (Q-042). */
+    await expect(page).toHaveTitle(`Select tickets – ${title} – Tixora`);
+    await expectAccessible(page);
   } finally {
     /* Gives the stock back, so the journey can run again on the same database. */
     for (const id of holds) await request.delete(`${API}/holds/${id}`);
