@@ -54,6 +54,10 @@ jobs:
       - run: pnpm knip
       - run: pnpm design:check
       - run: pnpm build
+      # End-to-end journeys 1 and 2 (B5, R-TEST-10): the built web app, the API and the seeded database.
+      - run: pnpm db:seed
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
       - run: docker build --file apps/api-server/Dockerfile .
       - run: docker build --file apps/worker/Dockerfile .
       - run: docker build --file apps/web-app/Dockerfile .
