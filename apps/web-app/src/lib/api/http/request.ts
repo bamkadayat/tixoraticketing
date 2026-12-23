@@ -33,6 +33,8 @@ async function send(path: string, call: Call): Promise<Response> {
   if (call.key !== undefined) headers.set("idempotency-key", call.key);
   const method = call.method ?? "GET";
   await forwardSession(headers, method);
+  /* Loaded here, on the server, so the shared key stays out of the browser bundle that also reaches this file. */
+  if (typeof window === "undefined") await (await import("./visitor.ts")).forwardVisitor(headers);
   const init: RequestInit = {
     method,
     headers,
