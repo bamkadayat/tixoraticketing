@@ -16,7 +16,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "knip": "knip",
-    "design:check": "! grep -rniE 'gradient|shadow|bg-(linear|radial|conic)' apps/web-app/src --include='*.ts' --include='*.tsx' | grep -viE 'shadow-none'",
+    "design:check": "! (grep -rniE 'gradient|shadow|bg-(linear|radial|conic)' apps/web-app/src --include='*.ts' --include='*.tsx' | grep -viE 'shadow-none') && ! grep -rnE 'rounded(-(t|r|b|l|s|e|x|y|tl|tr|bl|br|ss|se|es|ee))?-([[(]|(xs|sm|md|lg|xl|[2-4]xl)([^a-z0-9-]|$))' apps/web-app/src --include='*.ts' --include='*.tsx' --include='*.css'",
     "analyze": "pnpm --filter @tixora/web-app analyze",
     "db:migrate": "pnpm --filter @tixora/db migrate",
     "db:reset": "pnpm --filter @tixora/db reset",
