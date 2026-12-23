@@ -3,8 +3,8 @@ import { eventsApi } from "./mock/events.ts";
 import { operationsApi } from "./mock/operations.ts";
 import { organizerApi } from "./mock/organizer.ts";
 import { editorApi } from "./mock/publish.ts";
-import { sessionApi } from "./mock/session.ts";
 import { remoteApi } from "./remote.ts";
+import { sessionApi } from "./session.ts";
 import type { TicketingApi } from "./types.ts";
 
 export { ApiRequestError } from "./error.ts";
@@ -19,8 +19,8 @@ export type {
   TicketOrder,
 } from "./types.ts";
 
-/* Features import only from "@/lib/api". Events and checkout use the real API when API_URL is set (B5);
-   sessions, saved events, My tickets, organizer and owner stay on the mock until their milestone (Q-045). */
+/* Features import only from "@/lib/api". Events and checkout (B5) and sessions (B6) use the real API when
+   API_URL is set; saved events, My tickets, organizer and owner stay on the mock until their milestone (Q-045). */
 export const api: TicketingApi = {
   ...sessionApi,
   ...eventsApi,

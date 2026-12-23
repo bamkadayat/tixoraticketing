@@ -1,26 +1,32 @@
 "use client";
 
-import Link from "next/link";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api, type Session } from "@/lib/api";
+import { SignInLink } from "./sign-in-link";
 
-const initials = (name: string) =>
-  name
-    .split(" ")
-    .map((part) => part[0] ?? "")
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+/* Most visitors are signed out, so the menu's code loads only once there is a session (R-PERF-4). */
+const AccountMenu = dynamic(() => import("./account-menu").then((m) => m.AccountMenu), {
+  loading: () => <span aria-hidden="true" className="block size-11 rounded-control bg-primary" />,
+});
 
-/* "Sign in" until the session is known; then the attendee's initials, linking to My tickets. Both are
-   44 px tall, solid primary with white text. */
+/* The last session this tab saw, so a navbar that mounts again (another layout) starts from it instead
+   of flashing "Sign in". Set only in the browser, after a page has loaded. */
+let lastSeen: Session | null = null;
+
+/* "Sign in" until a session is known, then the account menu. The session is read in the browser, after
+   the page has loaded, so no cached page ever carries someone's navbar. It is read again on every page
+   change, so signing in or out elsewhere shows up on the next page. */
 export function SessionButton() {
-  const [session, setSession] = useState<Session | null>(null);
+  const pathname = usePathname();
+  const [session, setSession] = useState<Session | null>(() => lastSeen);
 
   useEffect(() => {
     let active = true;
     api.getSession().then(
       (found) => {
+        lastSeen = found;
         if (active) setSession(found);
       },
       () => undefined,
@@ -28,25 +34,16 @@ export function SessionButton() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [pathname]);
 
-  if (session === null) {
-    return (
-      <Link
-        href="/sign-in"
-        className="inline-flex h-11 items-center rounded-control bg-primary px-5 text-base font-semibold text-white"
-      >
-        Sign in
-      </Link>
-    );
-  }
+  if (session === null) return <SignInLink />;
   return (
-    <Link
-      href="/tickets"
-      aria-label={`${session.user.name}, my tickets`}
-      className="grid size-11 place-items-center rounded-control bg-primary text-base font-semibold text-white"
-    >
-      {initials(session.user.name)}
-    </Link>
+    <AccountMenu
+      user={session.user}
+      onSignedOut={() => {
+        lastSeen = null;
+        setSession(null);
+      }}
+    />
   );
 }
