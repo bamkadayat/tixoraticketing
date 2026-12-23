@@ -10,6 +10,7 @@ export const moneySchema = z.object({
 });
 export type Money = z.infer<typeof moneySchema>;
 
+/* One role per user, cumulative: an organizer can do everything an attendee can, the owner everything (Q-052). */
 export const roleSchema = z.enum(["attendee", "organizer", "owner"]);
 export type Role = z.infer<typeof roleSchema>;
 
