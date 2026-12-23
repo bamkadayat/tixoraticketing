@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useVisibleRange, visibleRange } from "@/features/home/use-visible-range";
 
@@ -15,7 +15,7 @@ type CardRowProps = {
 };
 
 const navButton =
-  "inline-flex size-11 items-center justify-center rounded-control border border-primary bg-primary text-white outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-blue-dark aria-disabled:cursor-not-allowed aria-disabled:border-gray-200 aria-disabled:bg-white aria-disabled:text-muted";
+  "inline-flex size-11 items-center justify-center rounded-control border border-primary bg-white text-primary outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-blue-dark aria-disabled:cursor-not-allowed aria-disabled:border-transparent aria-disabled:bg-gray-50 aria-disabled:text-gray-400";
 
 /* Scroll-snap row with previous/next (F1-AC3). The buttons use aria-disabled, not disabled, so focus
    stays on a button when the row reaches its end. The position is announced once a button's scroll
@@ -57,7 +57,7 @@ export function CardRow({ count, noun, navClassName, children }: CardRowProps) {
             scroll(-1);
           }}
         >
-          <ChevronLeft className="size-5" aria-hidden="true" />
+          <ArrowLeft className="size-5" aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -69,7 +69,7 @@ export function CardRow({ count, noun, navClassName, children }: CardRowProps) {
             scroll(1);
           }}
         >
-          <ChevronRight className="size-5" aria-hidden="true" />
+          <ArrowRight className="size-5" aria-hidden="true" />
         </button>
       </div>
       <ul
