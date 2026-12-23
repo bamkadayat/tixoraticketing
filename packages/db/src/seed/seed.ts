@@ -4,9 +4,11 @@ import { fjordEvents } from "./fjord.ts";
 import { nordlysEvents } from "./nordlys.ts";
 import { organizers, venues } from "./places.ts";
 import type { EventRow } from "./rows.ts";
+import { demoOrganizerLink, demoUsers } from "./users.ts";
 
 /* The mock's organizers, venues and 12 events, with the same IDs and slugs (B1-AC1). Writes nothing that
-   already exists, so it can run again. No orders: My tickets stays on the mock until M5 (Q-045). */
+   already exists, so it can run again. No orders: My tickets stays on the mock until M5 (Q-045).
+   The demo accounts (Q-053) are added the same way. */
 const events = [...nordlysEvents, ...fjordEvents];
 const HOUR_MS = 3_600_000;
 const DEFAULT_PUBLISHED_AT = "2026-10-01T09:00:00Z";
@@ -79,6 +81,12 @@ const counts = await db.$transaction([
   db.eventDate.createMany({ data: events.flatMap(dateRecords), skipDuplicates }),
   db.ticketTier.createMany({ data: events.flatMap(tierRecords), skipDuplicates }),
   db.stock.createMany({ data: events.flatMap(stockRecords), skipDuplicates }),
+  db.user.createMany({ data: demoUsers, skipDuplicates }),
+  /* Links the demo organizer only while the organizer has no account; never takes one over. */
+  db.organizer.updateMany({
+    where: { id: demoOrganizerLink.organizerId, userId: null },
+    data: { userId: demoOrganizerLink.userId },
+  }),
 ]);
 await db.$disconnect();
 console.log(`Seeded (new rows per table): ${counts.map((c) => c.count).join(", ")}`);
