@@ -20,7 +20,7 @@ import type {
   Quote,
   QueueStats,
   Role,
-  Ticket,
+  TicketOrder,
   User,
   WebhookEvent,
 } from "@tixora/shared";
@@ -62,13 +62,15 @@ export interface CheckoutApi {
   getOrder(id: string): Promise<Order>;
 }
 
-export type TicketOrder = { order: Order; event: Event; tickets: Ticket[] };
+export type { TicketOrder };
 export type MyTicketsTab = "upcoming" | "past" | "saved";
 export type MyTickets =
   { tab: "upcoming" | "past"; orders: TicketOrder[] } | { tab: "saved"; events: Event[] };
 
 export interface TicketsApi {
   listMyTickets(tab: MyTicketsTab): Promise<MyTickets>;
+  /* The signed-in buyer's paid orders, newest first (B6 item 8). Server only: it forwards the session cookie. */
+  listMyOrders(query?: Partial<PageQuery>): Promise<Page<TicketOrder>>;
 }
 
 /* The signed-in organizer's own data (F6, F8). */
@@ -101,7 +103,7 @@ export interface OperationsApi {
 }
 
 /* The operations the real API serves in M4 when API_URL is set; the rest stay on the mock (Q-045). */
-export type RemoteApi = Omit<EventsApi, "toggleSaved"> & CheckoutApi;
+export type RemoteApi = Omit<EventsApi, "toggleSaved"> & CheckoutApi & Pick<TicketsApi, "listMyOrders">;
 
 export type TicketingApi = SessionApi &
   EventsApi &

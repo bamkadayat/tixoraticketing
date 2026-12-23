@@ -71,3 +71,22 @@ it("B6-W2 signing out clears the browser's cookie with the API's Domain and Path
     sameSite: "lax",
   });
 });
+
+it("B6-W3 listMyOrders asks the API for the signed-in buyer's orders with the browser's session cookie", async () => {
+  fetchApi.mockResolvedValueOnce(Response.json({ items: [], nextCursor: null }));
+
+  const page = await httpApi.listMyOrders({ limit: 50, cursor: "c1" });
+
+  expect(page).toEqual({ items: [], nextCursor: null });
+  expect(fetchApi.mock.calls[0]?.[0]).toBe("http://api.test/api/v1/me/orders?limit=50&cursor=c1");
+  expect(sent(0).get("cookie")).toBe("tixora_session=token-from-the-browser");
+});
+
+it("B6-W4 listMyOrders without a session fails with NOT_AUTHENTICATED", async () => {
+  browser.clear();
+  const body = { code: "NOT_AUTHENTICATED", message: "Sign in to continue" };
+  fetchApi.mockResolvedValueOnce(Response.json(body, { status: 401 }));
+
+  await expect(httpApi.listMyOrders()).rejects.toMatchObject({ name: "ApiRequestError", error: body });
+  expect(sent(0).get("cookie")).toBeNull();
+});

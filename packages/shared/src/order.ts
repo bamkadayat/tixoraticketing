@@ -1,5 +1,7 @@
 import { z } from "zod";
+import { pageSchema } from "./api.ts";
 import { isoDateTime, moneySchema, roleSchema } from "./common.ts";
+import { eventSchema } from "./event.ts";
 
 export const userSchema = z.object({
   id: z.string(),
@@ -92,3 +94,14 @@ export const ticketSchema = z.object({
   usedAt: isoDateTime.optional(),
 });
 export type Ticket = z.infer<typeof ticketSchema>;
+
+/* One paid order in My tickets with its event and tickets: an item of GET /me/orders (B6 item 8, Q-045). */
+export const ticketOrderSchema = z.object({
+  order: orderSchema,
+  event: eventSchema,
+  tickets: z.array(ticketSchema),
+});
+export type TicketOrder = z.infer<typeof ticketOrderSchema>;
+
+/* GET /me/orders: the buyer's paid orders, newest first, keyset-paginated (Q-004, Q-010). */
+export const ticketOrderPageSchema = pageSchema(ticketOrderSchema);

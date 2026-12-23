@@ -18,4 +18,5 @@ export const remoteApi: RemoteApi = {
   releaseHold: async (id) => (await serverApi()).releaseHold(id),
   createOrder: async (holdId, attendee, key) => (await serverApi()).createOrder(holdId, attendee, key),
   getOrder: async (id) => (await serverApi()).getOrder(id),
+  listMyOrders: async (query) => (await serverApi()).listMyOrders(query),
 };
