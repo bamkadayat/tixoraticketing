@@ -1,8 +1,8 @@
 import { useId } from "react";
 import { Lock } from "lucide-react";
 
-/* How payment works in this milestone (mockup 06b): the mock confirms the order without a card. It
-   names no payment provider or wallet until one exists (M4). */
+/* How payment works (mockup 06b, Q-043): Pay opens a card payment page in test mode, so the note gives
+   the test card. It names no payment provider or wallet. */
 export function PaymentNote() {
   const headingId = useId();
   return (
@@ -15,7 +15,8 @@ export function PaymentNote() {
         <div>
           <p className="font-bold">Test mode: no money is charged</p>
           <p className="text-muted">
-            This demo confirms your order without a card. Card payment comes later.
+            The next page asks for a card. Use the test card{" "}
+            <span className="whitespace-nowrap">4242 4242 4242 4242</span>, any future date and any CVC.
           </p>
         </div>
       </div>
