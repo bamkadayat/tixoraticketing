@@ -6,25 +6,25 @@ import { SearchIcon } from "lucide-react";
 import { citySchema, type City } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { dateRange, isWhen } from "@/features/home/date-range";
-import { DateSelect } from "@/features/home/date-select";
+import { DateRangePicker } from "@/components/common/date-range-picker";
+import type { IsoRange } from "@/components/common/date-range-values";
 import { LocationSelect } from "@/features/home/location-select";
 import { findNearMe } from "@/features/home/near-me";
 import { searchUrl } from "@/features/home/search-url";
 
-/* F1-AC1: a real GET form, so it works without JavaScript. With JavaScript it skips empty values,
-   resolves "Near me" first (F1-AC2) and turns the date option into `from`/`to` (#273). */
+/* F1-AC1: a real GET form, so it works without JavaScript (then without a date: the picker needs
+   JavaScript). With JavaScript it skips empty values, resolves "Near me" first (F1-AC2) and adds the
+   applied dates as `from`/`to` (#292). */
 export function SearchForm() {
   const router = useRouter();
   const [locating, setLocating] = useState(false);
+  const [range, setRange] = useState<IsoRange>({});
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
     const q = data.get("q");
-    const when = data.get("when");
-    const range = isWhen(when) ? dateRange(when, new Date()) : null;
     const select = form.elements.namedItem("city") as HTMLSelectElement;
     let city: City | "" = citySchema.safeParse(select.value).data ?? "";
 
@@ -61,7 +61,9 @@ export function SearchForm() {
         />
       </div>
       <LocationSelect disabled={locating} />
-      <DateSelect disabled={locating} />
+      <div className="sm:w-48 sm:border-l sm:border-gray-200">
+        <DateRangePicker label="Date" value={range} onChange={setRange} />
+      </div>
       <Button
         type="submit"
         disabled={locating}
