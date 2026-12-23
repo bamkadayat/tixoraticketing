@@ -13,13 +13,17 @@ const TABLES = [
   "holds",
   "idempotency_keys",
   "jobs",
+  "login_methods",
+  "magic_link_tokens",
   "order_lines",
   "orders",
   "organizers",
+  "sessions",
   "stock",
   "stripe_events",
   "ticket_tiers",
   "tickets",
+  "users",
   "venues",
 ];
 

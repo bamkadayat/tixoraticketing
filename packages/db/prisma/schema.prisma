@@ -102,11 +102,30 @@ enum IdempotencyScope {
   @@map("idempotency_scope")
 }
 
+// Q-052: one cumulative role per user.
+enum Role {
+  attendee
+  organizer
+  owner
+
+  @@map("role")
+}
+
+enum LoginProvider {
+  google
+  email
+
+  @@map("login_provider")
+}
+
 model Organizer {
   id        String   @id @default(uuid(7))
   name      String
   verified  Boolean  @default(false)
+  // Q-052: the account that created the profile; null for organizers from before accounts.
+  userId    String?  @unique @map("user_id")
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Restrict)
   events    Event[]
 
   @@map("organizers")
@@ -291,6 +310,8 @@ model Order {
   jobs                  Job[]
 
   @@index([eventDateId])
+  // GET /me/orders: the user's orders by verified email, newest first (B6).
+  @@index([buyerEmail, createdAt, id])
   @@map("orders")
 }
 
@@ -367,4 +388,61 @@ model Job {
   // The worker takes due jobs with FOR UPDATE SKIP LOCKED.
   @@index([runAt], map: "jobs_queued_run_at_idx", where: raw("status = 'queued'"))
   @@map("jobs")
+}
+
+// ADR-007: one account, several login methods; the role lives on the account. The email is stored lower-cased
+// (a CHECK in the migration), so the unique index is case-insensitive.
+model User {
+  id              String        @id @default(uuid(7))
+  email           String        @unique
+  name            String?
+  role            Role          @default(attendee)
+  emailVerifiedAt DateTime?     @map("email_verified_at") @db.Timestamptz(3)
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  loginMethods    LoginMethod[]
+  sessions        Session[]
+  organizer       Organizer?
+
+  @@map("users")
+}
+
+// Sign-in finds the user by the provider's subject: the Google `sub`, or the email for magic links.
+model LoginMethod {
+  id        String        @id @default(uuid(7))
+  userId    String        @map("user_id")
+  provider  LoginProvider
+  subject   String
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  @@index([userId])
+  @@map("login_methods")
+}
+
+// Only the SHA-256 of the cookie's token, as hex; the raw token is never stored (B6-AC3).
+model Session {
+  id         String   @id @default(uuid(7))
+  userId     String   @map("user_id")
+  tokenHash  String   @unique @map("token_hash")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastSeenAt DateTime @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz(3)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+// The email link's token, hashed like a session's. Single use: usedAt is set when it signs in.
+model MagicLinkToken {
+  id        String    @id @default(uuid(7))
+  email     String
+  tokenHash String    @unique @map("token_hash")
+  next      String?
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("magic_link_tokens")
 }
