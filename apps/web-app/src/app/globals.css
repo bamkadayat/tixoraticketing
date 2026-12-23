@@ -32,7 +32,8 @@
   --color-warning-soft: #fef3c7;
   --color-danger-soft: #fee2e2;
 
-  /* 12px for controls, 18–24px for cards and dialogs. */
+  /* 12px for controls, 18–24px for cards and dialogs, 4px for the small checkbox square. */
+  --radius-checkbox: 4px;
   --radius-control: 12px;
   --radius-card: 18px;
   --radius-dialog: 24px;
@@ -49,7 +50,6 @@
  * they keep their R-DESIGN meaning (navy, secondary text), so shadcn's bg-muted becomes bg-gray-50.
  */
 :root {
-  --radius: 12px;
   --background: var(--color-white);
   --foreground: var(--color-primary);
   --secondary: var(--color-blue-dark);
@@ -72,9 +72,6 @@
   --color-border: var(--color-gray-200);
   --color-input: var(--color-gray-400);
   --color-ring: var(--color-blue-dark);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
 }
 
 @layer base {
