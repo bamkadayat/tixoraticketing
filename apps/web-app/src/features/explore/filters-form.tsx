@@ -11,7 +11,7 @@ import {
   withoutFilterFields,
   type ExploreQuery,
 } from "@/features/explore/explore-url";
-import { MaxPriceSelect } from "@/features/explore/max-price-select";
+import { PriceSlider } from "@/features/explore/price-slider";
 import { useExploreSubmit } from "@/features/explore/use-explore-submit";
 
 type FiltersFormProps = {
@@ -33,14 +33,14 @@ export function FiltersForm({ filters, apply, onApplied, children }: FiltersForm
   const form = useRef<HTMLFormElement>(null);
   const url = exploreHref(filters);
   /* Back, forward and Clear all change the URL from outside the form. React has already moved the
-     boxes' defaults to the new URL; reset() shows them. React never moves a select's default, so that
-     one is set here. Remounting instead would lose focus after every change; after the form's own
-     change this changes nothing. */
+     boxes' defaults to the new URL; this shows them. Not reset(): the price slider would jump back to
+     the value it first had. Remounting instead would lose focus after every change; after the form's
+     own change this changes nothing. */
   useEffect(() => {
-    form.current?.reset();
-    const maxPrice = form.current?.elements.namedItem("maxPrice");
-    if (maxPrice instanceof HTMLSelectElement) maxPrice.value = String(filters.maxPrice ?? "");
-  }, [url, filters.maxPrice]);
+    for (const field of form.current?.elements ?? []) {
+      if (field instanceof HTMLInputElement && field.type !== "hidden") field.checked = field.defaultChecked;
+    }
+  }, [url]);
   return (
     <form
       ref={form}
@@ -55,21 +55,23 @@ export function FiltersForm({ filters, apply, onApplied, children }: FiltersForm
             }
           : undefined
       }
-      className="grid gap-7"
+      className="grid gap-6"
     >
       {filterEntries(withoutFilterFields(filters)).map(([key, value]) => (
         <input key={key} type="hidden" name={key} value={value} />
       ))}
-      <ChoiceGroup
-        legend="Categories"
-        name="category"
-        allLabel="All categories"
-        choices={categories}
-        value={filters.category}
-      />
-      <ChoiceGroup legend="City" name="city" allLabel="All cities" choices={cities} value={filters.city} />
-      <MaxPriceSelect value={filters.maxPrice} />
-      <AccessibilityGroup filters={filters} />
+      <div className="divide-y divide-gray-200 *:not-first:mt-6 *:not-last:pb-6">
+        <ChoiceGroup
+          legend="Category"
+          name="category"
+          allLabel="All categories"
+          choices={categories}
+          value={filters.category}
+        />
+        <ChoiceGroup legend="City" name="city" allLabel="All cities" choices={cities} value={filters.city} />
+        <PriceSlider value={filters.maxPrice} submitOnCommit={apply === "change"} />
+        <AccessibilityGroup filters={filters} />
+      </div>
       {children}
     </form>
   );

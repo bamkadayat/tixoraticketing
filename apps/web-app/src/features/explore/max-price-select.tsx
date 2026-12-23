@@ -1,11 +1,10 @@
 import { useId } from "react";
 import { formatMoney } from "@/lib/format";
-import { legendClass } from "@/features/explore/filter-classes";
 
 type MaxPriceSelectProps = { value: number | undefined };
 
-/* NOK 200, 300, 500 and 1 000 in øre, like Money. A value from the URL that is not a step is shown too,
-   so the select always matches the URL. */
+/* The price filter without JavaScript, which the slider needs. NOK 200, 300, 500 and 1 000 in øre,
+   like Money. A value from the URL that is not a step is shown too, so the select always matches the URL. */
 const steps = [20000, 30000, 50000, 100000];
 
 export function MaxPriceSelect({ value }: MaxPriceSelectProps) {
@@ -13,8 +12,8 @@ export function MaxPriceSelect({ value }: MaxPriceSelectProps) {
   const amounts =
     value === undefined || steps.includes(value) ? steps : [...steps, value].sort((a, b) => a - b);
   return (
-    <div className="grid gap-3">
-      <label htmlFor={id} className={legendClass}>
+    <div className="grid gap-2">
+      <label htmlFor={id} className="text-base text-primary">
         Max price
       </label>
       <select

@@ -13,7 +13,7 @@ export function FiltersHeader({ filters, inSheet = false }: FiltersHeaderProps) 
   const { from, to, ...undated } = withoutFilterFields(filters);
   const cleared = filters.view === "calendar" ? { ...undated, from, to } : undated;
   return (
-    <div className="mb-6 flex items-center justify-between gap-4">
+    <div className="mb-6 flex items-center justify-between gap-4 border-b border-gray-200 pb-4">
       <Heading className="flex items-center gap-2 font-heading text-xl font-bold text-primary">
         <ListFilter aria-hidden className="size-5 text-blue-dark" />
         Filters

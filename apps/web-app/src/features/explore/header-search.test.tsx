@@ -27,6 +27,14 @@ const fromHref = (href: string) =>
 
 describe("Explore header search", () => {
   it("F2-T1 the header city and the sidebar city agree", () => {
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
     vi.stubGlobal("matchMedia", () => ({
       matches: true,
       addEventListener: () => {},

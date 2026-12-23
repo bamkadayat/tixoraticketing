@@ -1,5 +1,6 @@
 import type { EventFilters } from "@tixora/shared";
-import { controlClass, legendClass } from "@/features/explore/filter-classes";
+import { legendClass } from "@/features/explore/filter-classes";
+import { SquareChoice } from "@/features/explore/square-choice";
 
 type AccessibilityGroupProps = { filters: EventFilters };
 
@@ -16,16 +17,14 @@ export function AccessibilityGroup({ filters }: AccessibilityGroupProps) {
       <legend className={legendClass}>Accessibility</legend>
       <div className="mt-3 grid gap-2.5">
         {options.map((option) => (
-          <label key={option.name} className="flex items-center gap-3 text-base text-primary">
-            <input
-              type="checkbox"
-              name={option.name}
-              value="true"
-              defaultChecked={filters[option.name] === true}
-              className={controlClass}
-            />
-            {option.label}
-          </label>
+          <SquareChoice
+            key={option.name}
+            type="checkbox"
+            name={option.name}
+            value="true"
+            label={option.label}
+            checked={filters[option.name] === true}
+          />
         ))}
       </div>
     </fieldset>

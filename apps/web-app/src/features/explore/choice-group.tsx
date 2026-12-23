@@ -1,4 +1,5 @@
-import { controlClass, legendClass } from "@/features/explore/filter-classes";
+import { legendClass } from "@/features/explore/filter-classes";
+import { SquareChoice } from "@/features/explore/square-choice";
 
 type Choice = { value: string; label: string };
 
@@ -18,16 +19,14 @@ export function ChoiceGroup({ legend, name, allLabel, choices, value }: ChoiceGr
       <legend className={legendClass}>{legend}</legend>
       <div className="mt-3 grid gap-2.5">
         {[{ value: "", label: allLabel }, ...choices].map((choice) => (
-          <label key={choice.value} className="flex items-center gap-3 text-base text-primary">
-            <input
-              type="radio"
-              name={name}
-              value={choice.value}
-              defaultChecked={(value ?? "") === choice.value}
-              className={controlClass}
-            />
-            {choice.label}
-          </label>
+          <SquareChoice
+            key={choice.value}
+            type="radio"
+            name={name}
+            value={choice.value}
+            label={choice.label}
+            checked={(value ?? "") === choice.value}
+          />
         ))}
       </div>
     </fieldset>
