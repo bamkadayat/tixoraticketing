@@ -7,11 +7,15 @@ import { searchUrl } from "@/features/home/search-url";
 
 /* The five Explore cities (Q-016). Photos and credits: public/home/cities/CREDITS.md. */
 const cities: { city: City; file: string; alt: string }[] = [
-  { city: "Oslo", file: "oslo", alt: "Oslo city view" },
-  { city: "Bergen", file: "bergen", alt: "White sail boats by the buildings of Bergen's harbour" },
-  { city: "Trondheim", file: "trondheim", alt: "The Nidelva river running through Trondheim" },
-  { city: "Stavanger", file: "stavanger", alt: "A cobblestone street lined with white wooden houses" },
-  { city: "Tromsø", file: "tromso", alt: "Tromsø city view" },
+  { city: "Oslo", file: "oslo", alt: "The Barcode high-rises at dusk, mirrored in the water" },
+  { city: "Bergen", file: "bergen", alt: "The colourful wooden houses of Bryggen along the harbour" },
+  { city: "Trondheim", file: "trondheim", alt: "Old wooden wharf houses on stilts along the Nidelva river" },
+  {
+    city: "Stavanger",
+    file: "stavanger",
+    alt: "The harbour with yellow wooden houses and the Valberg tower",
+  },
+  { city: "Tromsø", file: "tromso", alt: "The town in winter from above, with the bridge across the strait" },
 ];
 
 /* Same row as Popular events: arrows on narrow screens, hidden on desktop where all five fit. The link
