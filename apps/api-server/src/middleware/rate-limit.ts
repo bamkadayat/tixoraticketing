@@ -1,4 +1,4 @@
-import type { Response } from "express";
+import type { Request, Response } from "express";
 import { ApiError } from "./errors.ts";
 
 /* Past this many keys, a hit first drops the windows that have ended, so memory stays bounded. */
@@ -29,4 +29,16 @@ export function enforceLimit(res: Response, retryAfter: number | null): void {
   if (retryAfter === null) return;
   res.set("Retry-After", String(retryAfter));
   throw new ApiError("RATE_LIMITED", "Too many attempts. Please wait a few minutes and try again.");
+}
+
+/* The client's address, the key for per-IP limits. app.ts trusts the one proxy in front of the API (Azure App
+   Service's front end), so req.ip is the X-Forwarded-For entry that proxy added; entries a client sends sit
+   before it and are ignored. The front end may append the client's port (`203.0.113.7:56789`,
+   `[2001:db8::1]:56789`), which is dropped so one client keeps one bucket. Without a proxy req.ip is the socket
+   address, as before. */
+export function clientIp(req: Request): string {
+  const ip = (req.ip ?? "").toLowerCase();
+  const bracketed = /^\[([^\]]+)\](?::\d+)?$/.exec(ip);
+  if (bracketed) return bracketed[1] ?? "";
+  return /^[\d.]+:\d+$/.test(ip) ? ip.slice(0, ip.lastIndexOf(":")) : ip;
 }

@@ -3,7 +3,7 @@ import type { Db } from "@tixora/db";
 import { emailSignInRequestSchema } from "@tixora/shared";
 import { Router, type Request, type Response } from "express";
 import { validate } from "../../middleware/errors.ts";
-import { enforceLimit, fixedWindow } from "../../middleware/rate-limit.ts";
+import { clientIp, enforceLimit, fixedWindow } from "../../middleware/rate-limit.ts";
 import { REQUEST_ID_HEADER } from "../../middleware/request-id.ts";
 import type { SendLink } from "./mailgun.ts";
 import { startSession, type CookieSettings } from "./session.ts";
@@ -53,7 +53,7 @@ export function emailLinkRouter(db: Db, settings: EmailLinkSettings): Router {
      another link, limited above, so like sign-out it needs no Idempotency-Key. */
   router.post("/auth/email", async (req: Request, res) => {
     const email = validate(emailOnly, req.body).email.toLowerCase();
-    enforceLimit(res, perIp(req.ip ?? ""));
+    enforceLimit(res, perIp(clientIp(req)));
     enforceLimit(res, perEmail(email));
     const token = randomBytes(32).toString("base64url");
     const next = safeNext((req.body as { next?: unknown }).next);
