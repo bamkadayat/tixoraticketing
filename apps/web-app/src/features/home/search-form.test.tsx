@@ -27,5 +27,12 @@ describe("SearchForm", () => {
     await user.selectOptions(screen.getByLabelText("Location"), "All of Norway");
     await user.click(screen.getByRole("button", { name: "Search" }));
     expect(push).toHaveBeenLastCalledWith("/events");
+
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-23T12:00:00Z"));
+    await user.selectOptions(screen.getByLabelText("Date"), "This weekend");
+    await user.click(screen.getByRole("button", { name: "Search" }));
+    vi.useRealTimers();
+    expect(push).toHaveBeenLastCalledWith("/events?from=2026-12-25&to=2026-12-27");
   });
 });
