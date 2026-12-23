@@ -1,13 +1,11 @@
 import Image from "next/image";
 import { AccentHeading } from "@/components/common/accent-heading";
-import { HeroVideo } from "@/features/home/hero-video";
 import { SearchForm } from "@/features/home/search-form";
-import heroPhoto from "@/features/home/hero.jpg";
+import heroPhoto from "@/features/home/hero.webp";
 
-/* Mockup 01. The navbar floats over this section, so the top padding clears it. One solid primary
-   overlay keeps every text at 4.5:1 or more, even over a pure white pixel of the photo or video
-   (F1-AC6, F1-AC-V1). Photo and video sit at -z-20 so the overlay covers both while the video's pause
-   button still comes last in the tab order. */
+/* Mockup 01. The navbar floats over this section, so the top padding clears it. The photo is the LCP
+   element. One flat primary overlay, as light as the brightest pixels behind the text allow, keeps every
+   hero text at 4.5:1 or more at every width from 360 to 1920 px (F1-AC6). */
 export function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-primary">
@@ -21,7 +19,7 @@ export function Hero() {
         fetchPriority="high"
         className="-z-20 object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-primary/85" />
+      <div className="absolute inset-0 -z-10 bg-primary/75" />
       <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-6 px-6 pt-40 pb-24 text-center sm:pt-44">
         <AccentHeading
           as="h1"
@@ -37,7 +35,6 @@ export function Hero() {
         </p>
         <SearchForm />
       </div>
-      <HeroVideo />
     </section>
   );
 }

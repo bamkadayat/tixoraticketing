@@ -19,3 +19,9 @@ tablets, 1200 x 260) are made from one photo of snowy mountains above a fjord, f
 [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license). The product owner
 downloaded it on 2026-12-23. The photo is cropped, toned towards `primary` and faded into solid `primary`
 (the fade is part of the image, not CSS). Photographer: not yet recorded.
+
+## Hero photo
+
+`src/features/home/hero.webp` (1756 x 896, WebP) shows a concert stage with blue and orange spotlights and a
+crowd. It was provided by the product owner on 2026-12-23 and compressed to WebP; `next/image` serves the
+sized variants.
