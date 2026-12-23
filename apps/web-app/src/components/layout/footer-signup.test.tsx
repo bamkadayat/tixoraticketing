@@ -12,7 +12,7 @@ describe("FooterSignup", () => {
     const user = userEvent.setup();
     render(<FooterSignup />);
     expect(screen.getByRole("heading", { name: "Get event updates" })).toBeTruthy();
-    const field = screen.getByLabelText("Email address");
+    const field = screen.getByLabelText("Email for event updates");
     const subscribe = screen.getByRole("button", { name: "Subscribe" });
 
     await user.type(field, "not-an-email");
