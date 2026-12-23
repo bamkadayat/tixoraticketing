@@ -1,13 +1,12 @@
-import type { Event } from "@tixora/shared";
-import { api, type MyTickets, type MyTicketsTab, type TicketOrder } from "@/lib/api";
+import { api, type MyTicketsTab, type TicketOrder } from "@/lib/api";
+import { loadMyOrders, splitOrders } from "@/features/my-tickets/my-orders";
 import { OrdersPanel } from "@/features/my-tickets/orders-panel";
 import { SavedPanel } from "@/features/my-tickets/saved-panel";
+import { SignInPrompt } from "@/features/my-tickets/sign-in-prompt";
 import { TicketTabs } from "@/features/my-tickets/ticket-tabs";
 
 type TicketsContentProps = { tab: MyTicketsTab };
 
-const ordersOf = (result: MyTickets): TicketOrder[] => (result.tab === "saved" ? [] : result.orders);
-const eventsOf = (result: MyTickets): Event[] => (result.tab === "saved" ? result.events : []);
 const counted = (count: number, word: string) => `${String(count)} ${word}${count === 1 ? "" : "s"}`;
 
 function orderSummary(orders: TicketOrder[]): string {
@@ -15,17 +14,13 @@ function orderSummary(orders: TicketOrder[]): string {
   return `${counted(tickets, "ticket")} in ${counted(orders.length, "order")}`;
 }
 
-/* All three tabs load on the server at once, so every tab shows its count and switching is instant.
-   Orders confirmed in checkout live in the server's mock, so this must not run in the browser. */
+/* All three tabs load on the server at once, so every tab shows its count and switching is instant. The
+   orders come from the signed-in buyer's session cookie, which only the server forwards. */
 export async function TicketsContent({ tab }: TicketsContentProps) {
-  const [upcomingResult, pastResult, savedResult] = await Promise.all([
-    api.listMyTickets("upcoming"),
-    api.listMyTickets("past"),
-    api.listMyTickets("saved"),
-  ]);
-  const upcoming = ordersOf(upcomingResult);
-  const past = ordersOf(pastResult);
-  const saved = eventsOf(savedResult);
+  const [orders, savedResult] = await Promise.all([loadMyOrders(), api.listMyTickets("saved")]);
+  if (orders === null) return <SignInPrompt />;
+  const { upcoming, past } = splitOrders(orders, Date.now());
+  const saved = savedResult.tab === "saved" ? savedResult.events : [];
   return (
     /* A new tab in the URL from a link (not from the tabs) starts the tabs over on that tab. */
     <TicketTabs
