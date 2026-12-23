@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import request from "supertest";
 import { afterAll, afterEach, expect, it } from "vitest";
 import { createApp } from "../../../app.ts";
+import { testAuth } from "../../../test/auth-settings.ts";
 import { testDb } from "../../../test/database.ts";
 import { startFakeStripe, TEST_WEBHOOK_SECRET } from "../../../test/fake-stripe.ts";
 import { createStockFixture, removeStockFixture, type StockFixture } from "../../../test/stock-fixture.ts";
@@ -9,7 +10,7 @@ import { createStockFixture, removeStockFixture, type StockFixture } from "../..
 /* Webhooks are signed here with a dummy secret; requests sent with Promise.all run as concurrent transactions. */
 const db = testDb();
 const fake = await startFakeStripe();
-const app = createApp(db, fake.payments);
+const app = createApp(db, fake.payments, testAuth());
 const fixtures: StockFixture[] = [];
 
 afterEach(async () => {

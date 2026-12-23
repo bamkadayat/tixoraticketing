@@ -1,11 +1,12 @@
 import request from "supertest";
 import { afterAll, expect, it } from "vitest";
 import { createApp } from "../../app.ts";
+import { testAuth } from "../../test/auth-settings.ts";
 import { testDb } from "../../test/database.ts";
 import { unusedPayments } from "../../test/fake-stripe.ts";
 
 const db = testDb();
-const app = createApp(db, unusedPayments());
+const app = createApp(db, unusedPayments(), testAuth());
 const TABLES = [
   "event_dates",
   "events",

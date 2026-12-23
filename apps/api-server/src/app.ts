@@ -2,6 +2,9 @@ import express, { type Express } from "express";
 import { databaseIsUp, type Db } from "@tixora/db";
 import { errorHandler, routeNotFound } from "./middleware/errors.ts";
 import { requestId } from "./middleware/request-id.ts";
+import { sameOriginWrites } from "./modules/auth/origin.ts";
+import { authRouter } from "./modules/auth/routes.ts";
+import type { CookieSettings } from "./modules/auth/session.ts";
 import { eventsRouter } from "./modules/events/routes.ts";
 import { holdsRouter } from "./modules/holds/routes.ts";
 import { ordersRouter } from "./modules/orders/routes.ts";
@@ -11,7 +14,10 @@ import { stripeWebhook } from "./modules/payments/webhooks/route.ts";
 /* APP_VERSION is the deployed commit; the deploy smoke test waits for it. */
 const version = process.env["APP_VERSION"] ?? "dev";
 
-export function createApp(db: Db, payments: Payments): Express {
+/* origins: where cookie-authenticated writes may come from (B6 item 9). */
+export type AuthSettings = { origins: readonly string[]; cookie: CookieSettings };
+
+export function createApp(db: Db, payments: Payments, auth: AuthSettings): Express {
   const app = express();
   app.disable("x-powered-by");
   app.use(requestId);
@@ -22,6 +28,8 @@ export function createApp(db: Db, payments: Payments): Express {
     stripeWebhook(db, payments),
   );
   app.use(express.json({ limit: "16kb" }));
+  /* After the webhook on purpose: Stripe sends no Origin and no cookie, and its signature is its check. */
+  app.use(sameOriginWrites(auth.origins));
 
   app.get("/api/v1/health", async (_req, res) => {
     if (await databaseIsUp(db)) {
@@ -31,6 +39,7 @@ export function createApp(db: Db, payments: Payments): Express {
     }
   });
 
+  app.use("/api/v1", authRouter(db, auth.cookie));
   app.use("/api/v1", eventsRouter(db));
   app.use("/api/v1", holdsRouter(db));
   app.use("/api/v1", ordersRouter(db, payments));

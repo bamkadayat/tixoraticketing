@@ -1,6 +1,7 @@
 import request from "supertest";
 import { afterAll, afterEach, expect, it } from "vitest";
 import { createApp } from "../../app.ts";
+import { testAuth } from "../../test/auth-settings.ts";
 import { testDb } from "../../test/database.ts";
 import { startFakeStripe } from "../../test/fake-stripe.ts";
 import { createStockFixture, removeStockFixture, type StockFixture } from "../../test/stock-fixture.ts";
@@ -9,7 +10,7 @@ import { createStockFixture, removeStockFixture, type StockFixture } from "../..
    fake server, reached through the real SDK (B3). */
 const db = testDb();
 const stripe = await startFakeStripe();
-const app = createApp(db, stripe.payments);
+const app = createApp(db, stripe.payments, testAuth());
 const fixtures: StockFixture[] = [];
 const attendee = { name: "Kari Nordmann", email: "kari@example.test" };
 
