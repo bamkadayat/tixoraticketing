@@ -53,7 +53,7 @@ export function createApp(db: Db, payments: Payments, auth: AuthSettings): Expre
   app.use("/api/v1", authRouter(db, auth.cookie));
   app.use("/api/v1", emailLinkRouter(db, auth));
   app.use("/api/v1", googleRouter(db, auth));
-  if (auth.demoSignIn) app.use("/api/v1", demoRouter(db, auth.cookie));
+  if (auth.demoSignIn) app.use("/api/v1", demoRouter(db, auth.cookie, auth.proxySecret));
   app.use("/api/v1", meRouter(db, auth.cookie));
   app.use("/api/v1", eventsRouter(db));
   app.use("/api/v1", holdsRouter(db));

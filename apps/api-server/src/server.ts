@@ -63,6 +63,8 @@ const auth = {
   /* Q-053: the demo buttons' sign-in, off unless set. */
   demoSignIn: process.env["DEMO_SIGN_IN"] === "true",
   google: googleSettings(),
+  /* #347: shared with tixora-web, which forwards the visitor's IP with it; optional. */
+  proxySecret: process.env["PROXY_SHARED_SECRET"] || null,
 };
 createApp(db, payments, auth).listen(port, () => {
   console.log(`API listening on port ${String(port)}`);
