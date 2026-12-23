@@ -2,7 +2,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
 
 const WCAG_21_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
-/* Known bug, listed in the PR for #263 to be filed as an issue: axe reads the logo mark's "T" and the
+/* Known bug #275: axe reads the logo mark's "T" and the
    "TICKETING" line as visible label text that "Tixora home" lacks (label-content-name-mismatch, WCAG 2.5.3).
    The logo link is left out of every check until it is fixed. */
 const LOGO = 'a[aria-label="Tixora home"]';

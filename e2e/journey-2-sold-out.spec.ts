@@ -61,7 +61,7 @@ test("B5-T2 the last ticket is taken and the second buyer sees the sold-out mess
     await expect(page.getByRole("alert").filter({ hasText: soldOut })).toBeVisible();
     const tiers = page.getByRole("list", { name: "Ticket tiers" });
     await expect(tiers.getByText("Sold out", { exact: true })).toBeVisible();
-    /* Known bug, listed in the PR for #263 to be filed as an issue: in about 1 of 8 runs the refresh after
+    /* Known bug #276: in about 1 of 8 runs the refresh after
        SOLD_OUT drops the page's <title> for good (document-title, WCAG 2.4.2). Without this the journey is flaky. */
     await expectAccessible(page, ["document-title"]);
   } finally {
