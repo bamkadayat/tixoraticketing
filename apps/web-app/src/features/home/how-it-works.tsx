@@ -1,18 +1,14 @@
+import { SearchIcon, StarIcon, TicketIcon } from "lucide-react";
 import { AccentHeading } from "@/components/common/accent-heading";
 
 const steps = [
-  {
-    title: "Discover",
-    text: "Browse a grid, a list or a calendar, and filter by date, area, price and accessibility.",
-  },
-  {
-    title: "Book",
-    text: "Three quick steps. Your tickets are held while you pay, so nobody else can take them.",
-  },
-  { title: "Experience", text: "Show your QR pass at the door. One scan and you're in." },
+  { title: "Discover", text: "Find events near you, from concerts to culture and more.", Icon: SearchIcon },
+  { title: "Book", text: "Get your tickets quickly and securely.", Icon: TicketIcon },
+  { title: "Experience", text: "Show your QR pass at the door and enjoy the event.", Icon: StarIcon },
 ];
 
-/* Mockup 01. The <ol> gives the order to screen readers, so the big 01–03 numbers are hidden from them. */
+/* The <ol> gives the order to screen readers. One row with thin dividers on desktop, stacked on
+   phones. The icons only decorate the titles, so they are hidden from screen readers. */
 export function HowItWorks() {
   return (
     <section aria-labelledby="steps-heading">
@@ -23,14 +19,17 @@ export function HowItWorks() {
           accent="Experience."
           className="text-3xl md:text-4xl"
         />
-        <ol className="mt-8 grid gap-6 md:grid-cols-3">
-          {steps.map((step, i) => (
-            <li key={step.title} className="rounded-card border border-gray-200 bg-white p-6">
-              <span aria-hidden="true" className="font-heading text-4xl font-bold text-blue-dark">
-                {String(i + 1).padStart(2, "0")}
+        <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-gray-200">
+          {steps.map(({ title, text, Icon }) => (
+            <li key={title} className="md:px-8 md:first:pl-0 md:last:pr-0">
+              <span
+                aria-hidden="true"
+                className="inline-flex size-12 items-center justify-center rounded-control bg-action/15 text-action"
+              >
+                <Icon className="size-6" />
               </span>
-              <h3 className="mt-3 font-heading text-xl font-bold text-primary">{step.title}</h3>
-              <p className="mt-2 text-muted">{step.text}</p>
+              <h3 className="mt-4 font-heading text-xl font-bold text-primary">{title}</h3>
+              <p className="mt-1 text-muted">{text}</p>
             </li>
           ))}
         </ol>

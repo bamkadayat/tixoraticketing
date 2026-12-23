@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { AccentHeading } from "@/components/common/accent-heading";
 import { HeroVideo } from "@/features/home/hero-video";
-import { QuickSearch } from "@/features/home/quick-search";
 import { SearchForm } from "@/features/home/search-form";
 import heroPhoto from "@/features/home/hero.jpg";
 
@@ -37,7 +36,6 @@ export function Hero() {
           Concerts, club nights, talks and festivals at small venues you'll never forget.
         </p>
         <SearchForm />
-        <QuickSearch />
       </div>
       <HeroVideo />
     </section>

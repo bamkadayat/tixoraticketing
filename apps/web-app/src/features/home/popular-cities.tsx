@@ -1,0 +1,51 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { City } from "@tixora/shared";
+import { AccentHeading } from "@/components/common/accent-heading";
+import { CardRow } from "@/features/home/card-row";
+import { searchUrl } from "@/features/home/search-url";
+
+/* The five Explore cities (Q-016). Photos and credits: public/home/cities/CREDITS.md. */
+const cities: { city: City; file: string; alt: string }[] = [
+  { city: "Oslo", file: "oslo", alt: "Oslo city view" },
+  { city: "Bergen", file: "bergen", alt: "White sail boats by the buildings of Bergen's harbour" },
+  { city: "Trondheim", file: "trondheim", alt: "The Nidelva river running through Trondheim" },
+  { city: "Stavanger", file: "stavanger", alt: "A cobblestone street lined with white wooden houses" },
+  { city: "Tromsø", file: "tromso", alt: "Tromsø city view" },
+];
+
+/* Same row as Popular events: arrows on narrow screens, hidden on desktop where all five fit. The link
+   is the city name; its ::after covers the photo, so the whole card is clickable. */
+export function PopularCities() {
+  return (
+    <section aria-labelledby="cities-heading">
+      <div className="mx-auto grid max-w-[1180px] grid-cols-[1fr_auto] gap-x-4 gap-y-8 px-6 pb-16 md:pb-24">
+        <AccentHeading id="cities-heading" light="POPULAR" accent="CITIES" className="min-w-0" />
+        <CardRow count={cities.length} noun="cities" navClassName="lg:hidden">
+          {cities.map(({ city, file, alt }) => (
+            <li
+              key={city}
+              className="relative w-[70%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-6rem)/5)]"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-leaf">
+                <Image
+                  src={`/home/cities/${file}.webp`}
+                  alt={alt}
+                  fill
+                  sizes="(min-width: 1024px) 220px, (min-width: 640px) 50vw, 70vw"
+                  className="object-cover"
+                />
+              </div>
+              <Link
+                href={searchUrl("", city)}
+                className="mt-3 block font-heading text-lg font-semibold text-primary outline-none after:absolute after:inset-0 after:rounded-card hover:text-blue-dark focus-visible:after:outline-3 focus-visible:after:outline-solid focus-visible:after:outline-blue-dark"
+              >
+                {city}
+              </Link>
+            </li>
+          ))}
+        </CardRow>
+      </div>
+    </section>
+  );
+}
