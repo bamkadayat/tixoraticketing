@@ -24,7 +24,8 @@ const classNames: Partial<ClassNames> = {
   caption_label: "font-heading text-base font-semibold text-primary",
   month_grid: "border-collapse",
   weekday: "h-9 w-10 text-sm font-semibold text-primary",
-  day: "p-0 text-center",
+  /* Empty cells for other months' days never take the range's tint (#298). */
+  day: "p-0 text-center data-outside:bg-transparent",
   day_button:
     "mx-auto flex size-10 items-center justify-center rounded-control text-base font-medium text-primary outline-none hover:bg-gray-50 focus-visible:relative focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent",
   today:

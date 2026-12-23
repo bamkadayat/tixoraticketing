@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -107,5 +108,36 @@ describe("DateRangePicker", () => {
     expect(screen.queryByLabelText("End date")).toBeNull();
     expect(document.activeElement).toBe(trigger);
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("F0-T13 the trigger names an applied quick option, and dates for a custom range", async () => {
+    function Controlled() {
+      const [value, setValue] = useState<IsoRange>({});
+      return <DateRangePicker label="Date" value={value} onChange={setValue} />;
+    }
+    const user = userEvent.setup();
+    render(<Controlled />);
+    await user.click(screen.getByRole("button", { name: /^Date: ?Any date$/ }));
+    await user.click(await screen.findByRole("button", { name: "This weekend" }));
+    await user.click(apply());
+    expect(screen.getByRole("button", { name: /^Date: ?This weekend$/ })).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: /^Date: ?This weekend$/ }));
+    await user.clear(await screen.findByLabelText("Start date"));
+    await user.type(startField(), "26/12/2026");
+    await user.clear(endField());
+    await user.type(endField(), "28/12/2026");
+    await user.click(apply());
+    expect(screen.getByRole("button", { name: /^Date: ?Dec 26\s–\s28$/ })).toBeTruthy();
+  });
+
+  it("F0-T14 a disabled picker does not open", async () => {
+    const user = userEvent.setup();
+    render(<DateRangePicker label="Date" value={{}} onChange={vi.fn()} disabled />);
+    const trigger = screen.getByRole("button", { name: /^Date: ?Any date$/ });
+    await user.click(trigger);
+
+    expect(trigger).toHaveProperty("disabled", true);
+    expect(screen.queryByLabelText("Start date")).toBeNull();
   });
 });

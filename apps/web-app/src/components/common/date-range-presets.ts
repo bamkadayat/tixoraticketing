@@ -1,6 +1,5 @@
-/* The quick options next to the calendar. Same rules as the home hero's options (features/home/date-range.ts),
-   which can switch to these later: "This weekend" is Friday to Sunday, or the rest of it once it has started;
-   "This week" ends on Sunday; "This month" ends on the month's last day. */
+/* The quick options next to the calendar. "This weekend" is Friday to Sunday, or the rest of it once it has
+   started; "This week" ends on Sunday; "This month" ends on the month's last day. */
 export const quickOptions = [
   { value: "today", label: "Today" },
   { value: "tomorrow", label: "Tomorrow" },
