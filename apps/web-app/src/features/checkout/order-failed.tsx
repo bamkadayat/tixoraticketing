@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ApiError, Order, OrderStatus } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
+import { orderRef } from "@/features/checkout/order-details";
 import { useHold } from "@/features/checkout/use-hold";
 
 type OrderFailedProps = { slug: string; order: Order };
@@ -26,7 +27,7 @@ export function OrderFailed({ slug, order }: OrderFailedProps) {
     <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-6 text-center">
       <div className="w-full rounded-card bg-danger-soft px-6 py-5 text-danger">
         <p className="font-semibold">{reasons[order.status]}</p>
-        <p className="mt-1">Order {order.id}</p>
+        <p className="mt-1">Order {orderRef(order.id)}</p>
       </div>
       {error === null ? null : (
         <p role="alert" className="font-semibold text-danger">

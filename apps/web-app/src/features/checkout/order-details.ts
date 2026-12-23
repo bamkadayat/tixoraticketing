@@ -1,6 +1,12 @@
 import type { Event, Order } from "@tixora/shared";
 import { formatDateTime, formatMoney, orderStatusLabel } from "@/lib/format";
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/* What the buyer sees as the order number: a real order's UUID shortens to its first 8 characters
+   ("A4DE37D6"); mock ids like "TX-48213" stay as they are. URLs and API calls keep the full id. */
+export const orderRef = (id: string): string => (UUID.test(id) ? id.slice(0, 8).toUpperCase() : id);
+
 type OrderItem = { tierId: string; index: number; name: string; quantity: number };
 
 /* The order's lines with tier names, and each tier's position for its accent bar (Q-026). */
@@ -21,7 +27,7 @@ export function orderPlace(event: Event, order: Order): string {
    PDF until real tickets exist (M4). */
 export const receiptText = (event: Event, order: Order): string =>
   [
-    `Tixora order ${order.id}`,
+    `Tixora order ${orderRef(order.id)}`,
     orderStatusLabel(order.status),
     "",
     event.title,
@@ -31,6 +37,6 @@ export const receiptText = (event: Event, order: Order): string =>
     `Service fee: ${formatMoney(order.fee)}`,
     `Total: ${formatMoney(order.total)}`,
     "",
-    "Your tickets are in My tickets.",
+    "Keep this receipt: it's your proof of purchase.",
     "",
   ].join("\n");

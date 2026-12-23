@@ -1,7 +1,7 @@
 import type { Event, Order } from "@tixora/shared";
 import { Perforation } from "@/components/common/perforation";
 import { AccentBar } from "@/features/checkout/accent-bar";
-import { orderItems, receiptText } from "@/features/checkout/order-details";
+import { orderItems, orderRef, receiptText } from "@/features/checkout/order-details";
 import { StubActions } from "@/features/checkout/stub-actions";
 
 type OrderStubProps = { event: Event; order: Order };
@@ -14,7 +14,9 @@ export function OrderStub({ event, order }: OrderStubProps) {
       <div className="min-w-0 flex-1">
         <h2 className="flex flex-col">
           <span className="text-sm font-bold tracking-widest text-muted uppercase">Order</span>{" "}
-          <span className="font-heading text-3xl font-bold break-all text-blue-dark">#{order.id}</span>
+          <span className="font-heading text-3xl font-bold break-all text-blue-dark">
+            #{orderRef(order.id)}
+          </span>
         </h2>
         <ul className="mt-4 flex flex-col gap-2">
           {orderItems(event, order).map((item) => (
@@ -35,7 +37,7 @@ export function OrderStub({ event, order }: OrderStubProps) {
             Confirmed
           </span>
         </p>
-        <StubActions orderId={order.id} receipt={receiptText(event, order)} />
+        <StubActions orderId={orderRef(order.id)} receipt={receiptText(event, order)} />
       </div>
       <Perforation />
     </section>

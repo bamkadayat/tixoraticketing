@@ -65,6 +65,14 @@ it("F4-T5 the confirmation shows the order number", () => {
   expect(screen.getByRole("heading", { level: 2, name: "Order #TX-48213" })).toBeDefined();
 });
 
+it("F4-T5 a real order's UUID shows as a short reference; a mock id stays as it is", () => {
+  const { unmount } = render(view({ ...orderWith("confirmed"), id: "a4de37d6-3df1-40d9-9a7b-fce84d6d8643" }));
+  expect(screen.getByRole("heading", { level: 2, name: "Order #A4DE37D6" })).toBeDefined();
+  unmount();
+  render(view(orderWith("confirmed")));
+  expect(screen.getByRole("heading", { level: 2, name: "Order #TX-48213" })).toBeDefined();
+});
+
 it("F4-T7 a pending order shows a waiting state, polls, then shows the confirmation", async () => {
   vi.useFakeTimers();
   const { rerender } = render(view(orderWith("pending_payment")));
