@@ -15,7 +15,17 @@ const payments = {
   webOrigin: setting("WEB_ORIGIN"),
   webhookSecret: setting("STRIPE_WEBHOOK_SECRET"),
 };
+/* B6: API_ORIGIN and COOKIE_DOMAIN are optional here; the Dockerfile sets NODE_ENV=production. */
+const apiOrigin = process.env["API_ORIGIN"];
+const cookieDomain = process.env["COOKIE_DOMAIN"];
+const auth = {
+  origins: [payments.webOrigin, ...(apiOrigin ? [apiOrigin] : [])].map((o) => new URL(o).origin),
+  cookie: {
+    secure: process.env["NODE_ENV"] === "production",
+    ...(cookieDomain ? { domain: cookieDomain } : {}),
+  },
+};
 const port = Number(process.env["PORT"] ?? 4000);
-createApp(db, payments).listen(port, () => {
+createApp(db, payments, auth).listen(port, () => {
   console.log(`API listening on port ${String(port)}`);
 });
