@@ -7,7 +7,7 @@ import { enforceLimit, fixedWindow } from "../../middleware/rate-limit.ts";
 import { REQUEST_ID_HEADER } from "../../middleware/request-id.ts";
 import type { SendLink } from "./mailgun.ts";
 import { startSession, type CookieSettings } from "./session.ts";
-import { ROLE_HOME, signInUser } from "./sign-in.ts";
+import { ROLE_HOME, safeNext, signInUser } from "./sign-in.ts";
 
 export type EmailLinkSettings = {
   cookie: CookieSettings;
@@ -22,9 +22,6 @@ const TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const emailOnly = emailSignInRequestSchema.pick({ email: true });
 
 const sha256 = (token: string) => createHash("sha256").update(token).digest("hex");
-
-/* B6-AC4: a `next` that isn't a path on the web app is dropped, so the link falls back to the role's home. */
-const safeNext = (next: unknown) => emailSignInRequestSchema.shape.next.safeParse(next).data ?? null;
 
 /* Marks the link used in one UPDATE, so of two clicks at once only one can sign in (B6-AC1). */
 async function useLink(db: Db, token: unknown) {

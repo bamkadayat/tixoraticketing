@@ -5,6 +5,7 @@ import { requestId } from "./middleware/request-id.ts";
 import { sameOriginWrites } from "./modules/auth/origin.ts";
 import { demoRouter } from "./modules/auth/demo.ts";
 import { emailLinkRouter, type EmailLinkSettings } from "./modules/auth/email-link.ts";
+import { googleRouter, type GoogleSettings } from "./modules/auth/google.ts";
 import { authRouter } from "./modules/auth/routes.ts";
 import { eventsRouter } from "./modules/events/routes.ts";
 import { holdsRouter } from "./modules/holds/routes.ts";
@@ -16,8 +17,13 @@ import { stripeWebhook } from "./modules/payments/webhooks/route.ts";
 /* APP_VERSION is the deployed commit; the deploy smoke test waits for it. */
 const version = process.env["APP_VERSION"] ?? "dev";
 
-/* origins: where cookie-authenticated writes may come from (B6 item 9). demoSignIn: DEMO_SIGN_IN (Q-053). */
-export type AuthSettings = EmailLinkSettings & { origins: readonly string[]; demoSignIn: boolean };
+/* origins: where cookie-authenticated writes may come from (B6 item 9). demoSignIn: DEMO_SIGN_IN (Q-053).
+   google is null without its settings; Google sign-in then answers "unavailable" (B6 item 5). */
+export type AuthSettings = EmailLinkSettings & {
+  origins: readonly string[];
+  demoSignIn: boolean;
+  google: GoogleSettings | null;
+};
 
 export function createApp(db: Db, payments: Payments, auth: AuthSettings): Express {
   const app = express();
@@ -43,6 +49,7 @@ export function createApp(db: Db, payments: Payments, auth: AuthSettings): Expre
 
   app.use("/api/v1", authRouter(db, auth.cookie));
   app.use("/api/v1", emailLinkRouter(db, auth));
+  app.use("/api/v1", googleRouter(db, auth));
   if (auth.demoSignIn) app.use("/api/v1", demoRouter(db, auth.cookie));
   app.use("/api/v1", meRouter(db, auth.cookie));
   app.use("/api/v1", eventsRouter(db));
