@@ -16,7 +16,7 @@ Visitors understand Tixora in seconds and start searching or browsing right away
 ## Owns
 
 - `apps/web-app/src/features/home/**`
-- `apps/web-app/public/home/**` (the hero video, Q-039)
+- `apps/web-app/public/home/**` (city photos and the newsletter photo)
 - `apps/web-app/src/app/(hero)/page.tsx`, `loading.tsx`, `error.tsx` (the `(hero)` layout itself is F0's)
 
 ## Uses (from F0)
@@ -26,16 +26,15 @@ Visitors understand Tixora in seconds and start searching or browsing right away
 
 ## What to build
 
-1. **Hero:** full-width photo (`features/home/hero.jpg`, Q-036) with a solid `primary` overlay and the floating pill nav.
+1. **Hero:** full-width concert photo (Q-036, replaced by the product owner's photo in #330) with a solid `primary` overlay, under the navbar.
    - Headline: "Find what's / happening in Norway" with "happening in Norway" in `amber` (Q-012)
    - Subline
    - Search form: text field, location select (Near me, All of Norway, Oslo, Bergen, Trondheim,
-     Stavanger, Tromsø) and a Search button
-   - 4 quick-search tags
-   - Background video (Q-039): a muted, looping crowd video behind the overlay, with a pause/play button.
-     Reduced motion, Save-Data and no JavaScript keep the photo and load no video.
+     Stavanger, Tromsø), a date range picker (quick options and a calendar, #292) and a Search button
+   - No background video (removed in #330; Q-039 superseded)
 2. **Popular events:** "POPULAR EVENTS" heading, previous/next buttons, 8 ticket cards (so the row scrolls on desktop too) with a save
-   (heart) button, and a "Discover more events" link to `/events`.
+   (heart) button, and a "See all" link to `/events` next to the arrows (#303).
+   Then "Popular cities" (five city photos, no "See all") and the "Get event tips from Norway" banner (UI only).
 3. **Discover. Book. Experience.:** three numbered steps.
 
 ## Acceptance criteria
@@ -47,10 +46,7 @@ Visitors understand Tixora in seconds and start searching or browsing right away
 - **F1-AC5** "Sold out" and "Few left" are shown as text tags.
 - **F1-AC6** No gradients or shadows. Hero text contrast is at least 4.5:1 over the overlay.
 - **F1-AC7** Loading skeletons for the cards, and an error state with Retry.
-- **F1-AC-V1** The hero plays the loop muted and inline; text keeps ≥ 4.5:1 over the brightest frames.
-- **F1-AC-V2** A pause button stops and restarts the video; its state is announced.
-- **F1-AC-V3** Reduced motion and Save-Data show the photo and fetch no video.
-- **F1-AC-V4** LCP stays the photo; no layout shift when the video starts.
+- ~~**F1-AC-V1–V4**~~ Removed with the video (#330).
 
 ## Tests
 
@@ -58,7 +54,9 @@ Visitors understand Tixora in seconds and start searching or browsing right away
 - ~~**F1-T2** Cards render from the mock API (happy path)~~ Removed (R-TEST-5)
 - ~~**F1-T3** Heart toggles `aria-pressed` (AC4)~~ Removed (R-TEST-5)
 - **F1-T4** Error state shows Retry (AC7)
-- **F1-T5** Reduced motion or Save-Data renders the photo and no video (AC-V3)
+- ~~**F1-T5**~~ Removed with the video (#330)
+- **F1-T6** The newsletter banner validates the email and never claims a signup
+- **F1-T7** A quick date option goes to Explore as `from` and `to` (the Oslo date maths is F0-T12, #298)
 
 ## Out of scope
 

@@ -27,8 +27,11 @@ Flat design: **no gradients and no box shadows.** Depth comes from solid blocks,
 3. White backgrounds everywhere. Big headlines put one accent word in `blue-dark` (on white) or `amber` (on dark).
 4. Radius: 12px for controls (`rounded-control`), 18px for cards (`rounded-card`), 24px for dialogs (`rounded-dialog`).
    Tokens live in `apps/web-app/src/app/globals.css` (`@theme`); Tailwind's default colors, radii and shadows are
-   removed, and `pnpm design:check` fails on any gradient or shadow class.
-5. Navigation is a floating white pill bar.
+   removed. `rounded-checkbox` (4px) is the only extra radius, and `rounded-full` is for circles and pills.
+   `pnpm design:check` fails on any gradient or shadow class and on arbitrary or default-scale radius classes
+   (`rounded-[…]`, `rounded-sm/md/lg/xl`).
+5. Navigation is a full-width white bar with a `gray-200` bottom border; the current link is bold with an `action`
+   underline bar (#305). Organizer pages keep their own nav.
 6. Ticket-style card: dark `primary` card, photo on top, category tag, date box, title, venue, and a
    perforated bottom edge (a row of punched circles made from plain elements, not gradients).
 7. Logo: ticket-shaped mark in `action` with a `primary` "T" (Q-024), "Tixora" in Outfit 800, a small uppercase "TICKETING" line below.
