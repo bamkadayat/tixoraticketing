@@ -1,5 +1,6 @@
 import type { Event, Order } from "@tixora/shared";
 import { OrderConfirmed } from "@/features/checkout/order-confirmed";
+import { orderRef } from "@/features/checkout/order-details";
 import { OrderFailed } from "@/features/checkout/order-failed";
 import { OrderWaiting } from "@/features/checkout/order-waiting";
 
@@ -13,5 +14,5 @@ export function DoneStep({ event, order }: DoneStepProps) {
   if (order.status === "failed" || order.status === "expired") {
     return <OrderFailed slug={event.slug} order={order} />;
   }
-  return <OrderWaiting orderId={order.id} />;
+  return <OrderWaiting orderId={orderRef(order.id)} />;
 }
