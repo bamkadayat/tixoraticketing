@@ -3,14 +3,15 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { FooterSignup } from "@/components/layout/footer-signup";
 
-const pathname = vi.hoisted(() => ({ current: "/events" }));
-vi.mock("next/navigation", () => ({ usePathname: () => pathname.current }));
+/* Home is the page that used to hide the signup (#284), so the test renders as if on "/" (#301). */
+vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
 describe("FooterSignup", () => {
-  it("F0-T5 footer signup is UI only, never claims success and is absent on home", async () => {
+  it("F0-T5 footer signup is UI only, never claims success and shows on home", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const user = userEvent.setup();
-    const { unmount } = render(<FooterSignup />);
+    render(<FooterSignup />);
+    expect(screen.getByRole("heading", { name: "Get event updates" })).toBeTruthy();
     const field = screen.getByLabelText("Email address");
     const subscribe = screen.getByRole("button", { name: "Subscribe" });
 
@@ -28,11 +29,5 @@ describe("FooterSignup", () => {
     expect(note).not.toMatch(/subscribed|thank/i);
     expect(fetchSpy).not.toHaveBeenCalled();
     fetchSpy.mockRestore();
-    unmount();
-
-    pathname.current = "/";
-    render(<FooterSignup />);
-    expect(screen.queryByRole("heading", { name: "Get event updates" })).toBeNull();
-    expect(screen.queryByLabelText("Email address")).toBeNull();
   });
 });

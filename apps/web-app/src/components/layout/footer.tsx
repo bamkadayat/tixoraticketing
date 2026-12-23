@@ -3,7 +3,7 @@ import { FooterSignup } from "./footer-signup";
 import { Logo } from "./logo";
 import { Mountains } from "./mountains";
 
-/* Flat navy footer (#284): brand, link columns, signup (not on home), a mountain ridge and the test-mode
+/* Flat navy footer (#284): brand, link columns, signup, a mountain ridge and the test-mode
    note. Small screens stack everything and fold the link columns. */
 export function Footer() {
   return (
