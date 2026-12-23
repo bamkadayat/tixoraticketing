@@ -5,16 +5,24 @@ import { LoadingGrid } from "@/components/common/loading-grid";
 import { CardsBoundary } from "@/features/home/cards-boundary";
 import { PopularCards } from "@/features/home/popular-cards";
 
-/* Mockup 01. Only the cards load and fail; the heading and the link stay (F1-AC7). The grid puts the
-   row's previous/next buttons beside the heading. */
+/* Mockup 01. Only the cards load and fail; the heading and "See all" stay (F1-AC7). The grid puts
+   "See all" (column 2) and the row's previous/next buttons (column 3) beside the heading; padding, not a
+   column gap, spaces them, so "See all" stays flush right while the cards load or fail. */
 export function PopularEvents() {
   return (
     <section aria-labelledby="popular-heading">
-      <div className="mx-auto grid max-w-[1180px] grid-cols-[1fr_auto] gap-x-4 gap-y-8 px-6 py-16 md:py-24">
-        <div className="min-w-0">
+      <div className="mx-auto grid max-w-[1180px] grid-cols-[1fr_auto_auto] gap-y-8 px-6 py-16 md:py-24">
+        <div className="min-w-0 pr-4">
           <AccentHeading id="popular-heading" light="POPULAR" accent="EVENTS" />
           <p className="mt-2 text-muted">Trending experiences you don't want to miss.</p>
         </div>
+        <Link
+          href="/events"
+          aria-label="See all events"
+          className="col-start-2 row-start-1 inline-flex min-h-11 items-center self-end rounded-control border border-gray-400 bg-white px-4 font-semibold whitespace-nowrap text-primary outline-none hover:bg-gray-50 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-blue-dark"
+        >
+          See all
+        </Link>
         <CardsBoundary>
           <Suspense
             fallback={
@@ -26,12 +34,6 @@ export function PopularEvents() {
             <PopularCards />
           </Suspense>
         </CardsBoundary>
-        <Link
-          href="/events"
-          className="col-span-full inline-flex min-h-11 items-center justify-self-center rounded-control bg-blue-dark px-5 font-semibold text-white outline-none hover:bg-primary focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-blue-dark"
-        >
-          Discover more events
-        </Link>
       </div>
     </section>
   );
