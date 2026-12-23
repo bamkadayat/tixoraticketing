@@ -7,12 +7,13 @@ import { ResendLink } from "@/features/sign-in/resend-link";
 
 type CheckInboxProps = {
   email: string;
+  next: string | null;
   onBack: () => void;
 };
 
 /* Shown after the link is sent (F10 "What to build" 2). Focus moves to the heading so screen reader and
    keyboard users land on the new content. */
-export function CheckInbox({ email, onBack }: CheckInboxProps) {
+export function CheckInbox({ email, next, onBack }: CheckInboxProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export function CheckInbox({ email, onBack }: CheckInboxProps) {
       <p className="mt-2 text-primary">
         We sent a sign-in link to <strong className="wrap-break-word">{email}</strong>. Open it to sign in.
       </p>
-      <ResendLink email={email} />
+      <ResendLink email={email} next={next} />
       <Button
         variant="outline"
         onClick={onBack}

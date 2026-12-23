@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
 
 type EmailFormProps = {
+  /* Where the link leads after sign-in, already checked by safeNext (B6-AC4). */
+  next: string | null;
   onSent: (email: string) => void;
 };
 
@@ -20,7 +22,7 @@ const messages = {
 /* F10-AC2: checked on submit, the error is linked to the field, and the button can't send twice.
    onSubmit, not a form action: state set inside an action waits for it to finish, so the button
    wouldn't show as pending. */
-export function EmailForm({ onSent }: EmailFormProps) {
+export function EmailForm({ next, onSent }: EmailFormProps) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const sending = useRef(false);
@@ -40,7 +42,7 @@ export function EmailForm({ onSent }: EmailFormProps) {
     setPending(true);
     setProblem(null);
     try {
-      await api.requestMagicLink(address);
+      await api.requestMagicLink(address, next ?? undefined);
       onSent(address);
     } catch {
       setProblem("failed");
