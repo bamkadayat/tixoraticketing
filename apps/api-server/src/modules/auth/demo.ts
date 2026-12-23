@@ -2,6 +2,7 @@ import type { Db } from "@tixora/db";
 import { demoSignInRequestSchema, sessionUserSchema } from "@tixora/shared";
 import { Router } from "express";
 import { notFound, validate } from "../../middleware/errors.ts";
+import { clientIp, enforceLimit, fixedWindow } from "../../middleware/rate-limit.ts";
 import { startSession, toUser, userSelect, type CookieSettings } from "./session.ts";
 
 /* Q-053, B6 item 6: the demo buttons sign in to the seeded demo account for a role, which keeps its seeded
@@ -9,8 +10,11 @@ import { startSession, toUser, userSelect, type CookieSettings } from "./session
    session per call, like any sign-in, so it needs no Idempotency-Key. */
 export function demoRouter(db: Db, cookie: CookieSettings): Router {
   const router = Router();
+  /* B6 item 9: 30 demo sign-ins per IP in 15 minutes. */
+  const perIp = fixedWindow(30, 15 * 60 * 1000);
 
   router.post("/auth/demo", async (req, res) => {
+    enforceLimit(res, perIp(clientIp(req)));
     const { role } = validate(demoSignInRequestSchema, req.body);
     const user = await db.user.findUnique({ where: { id: `user-demo-${role}` }, select: userSelect });
     if (user === null) throw notFound("Demo account");

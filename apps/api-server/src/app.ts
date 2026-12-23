@@ -28,6 +28,9 @@ export type AuthSettings = EmailLinkSettings & {
 export function createApp(db: Db, payments: Payments, auth: AuthSettings): Express {
   const app = express();
   app.disable("x-powered-by");
+  /* Azure App Service has one proxy, its front end, in front of the API ("Detect HTTPS session" in Azure's
+     Node.js guide), so req.ip is the client it saw, not an address the client wrote (B6 item 9). */
+  app.set("trust proxy", 1);
   app.use(requestId);
   /* Stripe signs the raw body, so this route reads it before any JSON parsing (ADR-003). */
   app.post(
