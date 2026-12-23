@@ -7,14 +7,17 @@ import { useResendDelay } from "@/features/sign-in/use-resend-delay";
 
 type ResendLinkProps = {
   email: string;
+  next: string | null;
 };
 
 type Result = "sent" | "failed" | null;
 
-/* The button appears after 30 seconds; the note says so instead of counting down every second (R-A11Y-6). */
-export function ResendLink({ email }: ResendLinkProps) {
+/* The button appears after 30 seconds; the note says so instead of counting down every second (R-A11Y-6).
+   After a new link is sent the note replaces the button and takes its focus, so focus isn't lost. */
+export function ResendLink({ email, next }: ResendLinkProps) {
   const { ready, restart } = useResendDelay();
   const sending = useRef(false);
+  const justSent = useRef(false);
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<Result>(null);
 
@@ -23,7 +26,8 @@ export function ResendLink({ email }: ResendLinkProps) {
     sending.current = true;
     setPending(true);
     try {
-      await api.requestMagicLink(email);
+      await api.requestMagicLink(email, next ?? undefined);
+      justSent.current = true;
       setResult("sent");
       restart();
     } catch {
@@ -46,7 +50,17 @@ export function ResendLink({ email }: ResendLinkProps) {
           {pending ? "Sending…" : "Send a new link"}
         </Button>
       ) : (
-        <p>Didn&apos;t get it? You can ask for a new link after 30 seconds.</p>
+        <p
+          tabIndex={-1}
+          className="rounded-control outline-offset-4"
+          ref={(node) => {
+            if (node === null || !justSent.current) return;
+            justSent.current = false;
+            node.focus();
+          }}
+        >
+          Didn&apos;t get it? You can ask for a new link after 30 seconds.
+        </p>
       )}
       <p role="status" className="mt-2 min-h-5">
         {result === "sent" ? "We sent a new link." : null}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckInbox } from "@/features/sign-in/check-inbox";
+import { DemoButtons } from "@/features/sign-in/demo-buttons";
 import { EmailForm } from "@/features/sign-in/email-form";
 import { GoogleButton } from "@/features/sign-in/google-button";
 
@@ -10,7 +11,8 @@ type SignInOptionsProps = {
   next: string | null;
 };
 
-/* Google or an email link (Q-035); after the link is sent, "Check your inbox" replaces both. */
+/* Google or an email link (Q-035), then the demo accounts (Q-053); after the link is sent, "Check your
+   inbox" replaces them. */
 export function SignInOptions({ next }: SignInOptionsProps) {
   const [sentTo, setSentTo] = useState<string | null>(null);
   /* Back from "Check your inbox", focus goes to the first option instead of being lost (WCAG 2.4.3). */
@@ -20,6 +22,7 @@ export function SignInOptions({ next }: SignInOptionsProps) {
     return (
       <CheckInbox
         email={sentTo}
+        next={next}
         onBack={() => {
           setSentTo(null);
           setReturned(true);
@@ -35,7 +38,8 @@ export function SignInOptions({ next }: SignInOptionsProps) {
         or
         <span className="h-px flex-1 bg-gray-200" />
       </div>
-      <EmailForm onSent={setSentTo} />
+      <EmailForm next={next} onSent={setSentTo} />
+      <DemoButtons next={next} />
     </div>
   );
 }

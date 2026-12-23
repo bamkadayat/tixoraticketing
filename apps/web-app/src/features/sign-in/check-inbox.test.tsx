@@ -22,7 +22,7 @@ describe("Email sign-in", () => {
         }),
     );
     const user = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) });
-    render(<SignInPage next={undefined} error={undefined} />);
+    render(<SignInPage next="/events/winter-light" error={undefined} />);
     const field = screen.getByLabelText("Email address");
     const submit = screen.getByRole("button", { name: "Email me a sign-in link" });
 
@@ -57,6 +57,14 @@ describe("Email sign-in", () => {
     act(() => {
       vi.advanceTimersByTime(1_000);
     });
-    expect(screen.getByRole("button", { name: "Send a new link" })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Send a new link" }));
+    await act(() => {
+      finish();
+      return Promise.resolve();
+    });
+    expect(send).toHaveBeenLastCalledWith("kari@example.no", "/events/winter-light");
+    expect(screen.getByRole("status").textContent).toBe("We sent a new link.");
+    /* The button is gone, so focus moves to the note in its place instead of being lost (#326). */
+    expect(document.activeElement).toBe(screen.getByText(/ask for a new link after 30 seconds/i));
   });
 });
