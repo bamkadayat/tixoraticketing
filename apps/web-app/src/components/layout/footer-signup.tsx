@@ -1,13 +1,7 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import { FooterSignupForm } from "./footer-signup-form";
 
-/* The home page already has the "Get event tips from Norway" banner, so the footer leaves its signup
-   out there (#284). Everywhere else it shows. */
+/* Shows on every page, home included, next to the home "Get event tips from Norway" banner (#301). */
 export function FooterSignup() {
-  const pathname = usePathname();
-  if (pathname === "/") return null;
   return (
     <section
       aria-labelledby="footer-signup-heading"
