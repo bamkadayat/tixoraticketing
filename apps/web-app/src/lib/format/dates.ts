@@ -36,3 +36,10 @@ export function formatRange(startIso: string, endIso: string, timeZone: string):
     new Date(endIso),
   );
 }
+
+const osloCalendarDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo" });
+
+/* The day in Oslo as "2026-12-23", whatever the machine's time zone ("sv-SE" writes ISO dates). */
+export function osloDay(date: Date): string {
+  return osloCalendarDay.format(date);
+}
