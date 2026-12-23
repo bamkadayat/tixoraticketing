@@ -29,7 +29,7 @@ export function FooterSignupForm() {
     <form action={check} noValidate className="mt-6 w-full max-w-md">
       <div className="flex flex-col gap-2 rounded-control bg-white p-1.5 sm:flex-row">
         <label htmlFor={`${id}-email`} className="sr-only">
-          Email address
+          Email for event updates
         </label>
         <Input
           ref={inputRef}
