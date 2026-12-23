@@ -19,7 +19,7 @@ export function OrdersPanel({ tab, orders }: OrdersPanelProps) {
     );
   }
   return (
-    <ul className="flex flex-col gap-10 md:gap-6">
+    <ul className="flex flex-col gap-6">
       {orders.map((ticketOrder) => (
         <li key={ticketOrder.order.id}>
           <OrderStub ticketOrder={ticketOrder} past={tab === "past"} />

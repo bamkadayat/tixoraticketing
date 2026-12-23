@@ -22,29 +22,29 @@ export function TicketTabs({ initial, panels }: TicketTabsProps) {
   }
 
   return (
-    <Tabs value={tab} onValueChange={select} className="mt-2 items-center gap-0">
-      <p className="text-center text-lg text-muted">
-        Showing <strong className="font-semibold text-blue-dark">{panels[tab].summary}</strong>
-      </p>
-      <TabsList
-        aria-label="My tickets"
-        className="mt-8 flex-wrap gap-1 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:gap-2"
-      >
-        {tabs.map((value) => (
-          <TabsTrigger
-            key={value}
-            value={value}
-            className="h-12 flex-none rounded-control px-3 text-sm sm:px-5 sm:text-base font-semibold text-primary hover:bg-gray-50 hover:text-primary data-active:bg-primary data-active:text-white"
-          >
-            {panels[value].label} ({panels[value].count})
-          </TabsTrigger>
-        ))}
-      </TabsList>
+    <Tabs value={tab} onValueChange={select} className="relative mt-2 gap-0">
+      <p className="text-lg text-muted sm:text-xl">Showing {panels[tab].summary}</p>
+      <div className="mt-8 border-b border-gray-200 pb-4">
+        <TabsList
+          aria-label="My tickets"
+          className="flex-wrap justify-start gap-0 bg-transparent p-0 group-data-horizontal/tabs:h-auto sm:gap-4"
+        >
+          {tabs.map((value) => (
+            <TabsTrigger
+              key={value}
+              value={value}
+              className="h-12 flex-none rounded-control px-2.5 text-base font-semibold text-primary hover:bg-gray-50 hover:text-primary sm:px-6 sm:text-lg data-active:bg-primary data-active:text-white"
+            >
+              {panels[value].label} ({panels[value].count})
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </div>
       {tabs.map((value) => (
         <TabsContent
           key={value}
           value={value}
-          className="mt-10 w-full rounded-card text-base focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-blue-dark"
+          className="mt-8 w-full rounded-card text-base focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-blue-dark"
         >
           {panels[value].content}
         </TabsContent>

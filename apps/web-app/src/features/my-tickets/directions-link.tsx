@@ -16,7 +16,7 @@ export function DirectionsLink({ venue }: DirectionsLinkProps) {
       title="Directions"
       className={iconControl}
     >
-      <MapPin className="size-5 text-blue-dark" aria-hidden="true" />
+      <MapPin className="size-5" aria-hidden="true" />
     </a>
   );
 }
