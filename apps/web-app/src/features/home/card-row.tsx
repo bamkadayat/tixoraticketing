@@ -76,7 +76,7 @@ export function CardRow({ count, noun, navClassName, children }: CardRowProps) {
         id={listId}
         ref={listRef}
         onScrollEnd={onScrollEnd}
-        className="col-span-full -mx-1 flex snap-x snap-mandatory scroll-px-1 gap-6 overflow-x-auto px-1 pt-1 pb-3"
+        className="col-span-full -mx-1 flex snap-x snap-mandatory scroll-px-1 gap-6 overflow-x-auto px-1 pt-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>
