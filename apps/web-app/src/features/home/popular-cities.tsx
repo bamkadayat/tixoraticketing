@@ -19,11 +19,12 @@ const cities: { city: City; file: string; alt: string }[] = [
 ];
 
 /* Same row as Popular events: arrows on narrow screens, hidden on desktop where all five fit. The link
-   is the city name; its ::after covers the photo, so the whole card is clickable. */
+   is the city name; its ::after covers the photo, so the whole card is clickable. The footer's own
+   top margin (mt-24) is the gap below; -mb-8 trims it to 64px on phones like the other sections. */
 export function PopularCities() {
   return (
-    <section aria-labelledby="cities-heading">
-      <div className="mx-auto grid max-w-[1180px] grid-cols-[1fr_auto] gap-x-4 gap-y-8 px-6 pb-16 md:pb-24">
+    <section aria-labelledby="cities-heading" className="max-md:-mb-8">
+      <div className="mx-auto grid max-w-[1180px] grid-cols-[1fr_auto] gap-x-4 gap-y-8 px-6">
         <AccentHeading id="cities-heading" light="POPULAR" accent="CITIES" className="min-w-0" />
         <CardRow count={cities.length} noun="cities" navClassName="lg:hidden">
           {cities.map(({ city, file, alt }) => (
