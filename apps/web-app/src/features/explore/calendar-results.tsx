@@ -10,6 +10,7 @@ import {
   visibleMonth,
 } from "@/features/explore/calendar-month";
 import type { ExploreQuery } from "@/features/explore/explore-url";
+import { resultsCountClass } from "@/features/explore/results-items";
 
 type CalendarResultsProps = { filters: ExploreQuery };
 
@@ -18,7 +19,7 @@ const MONTH_LIMIT = 100;
 
 function countText(count: number, more: boolean, month: string): string {
   if (count === 0) return `No events in ${month}`;
-  return `Showing ${more ? "the first " : ""}${String(count)} ${count === 1 ? "event" : "events"} in ${month}`;
+  return `${more ? "First " : ""}${String(count)} ${count === 1 ? "event" : "events"} in ${month}`;
 }
 
 /* The month view (mockup 03), below its header (in ResultsSection): a table from 768px, an agenda on phones. The count stays one polite live
@@ -34,7 +35,7 @@ export async function CalendarResults({ filters }: CalendarResultsProps) {
   const name = `${monthLabel(month).month} ${monthLabel(month).year}`;
   return (
     <>
-      <p role="status" className="mb-4 font-heading text-xl font-bold">
+      <p role="status" className={resultsCountClass}>
         {countText(items.length, nextCursor !== null, name)}
       </p>
       {items.length === 0 ? <CalendarEmpty filters={filters} month={month} /> : null}

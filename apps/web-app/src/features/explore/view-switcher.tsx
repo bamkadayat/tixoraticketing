@@ -14,7 +14,8 @@ const views: { value: ExploreView; label: string; Icon: LucideIcon }[] = [
 
 /* Toggle buttons with aria-pressed (F2-AC3) in a real GET form, so switching works without
    JavaScript. Every other URL value rides along as a hidden field. The form is never remounted, so
-   focus stays on the pressed button after the navigation. */
+   focus stays on the pressed button after the navigation. On phones the icons are left out, so the
+   switcher fits next to the Filters button. */
 export function ViewSwitcher({ filters }: ViewSwitcherProps) {
   const handleSubmit = useExploreSubmit("push");
   const { view = "grid", ...rest } = filters;
@@ -35,9 +36,9 @@ export function ViewSwitcher({ filters }: ViewSwitcherProps) {
             name="view"
             value={value}
             aria-pressed={view === value}
-            className="inline-flex h-full items-center gap-2 rounded-control px-3 font-semibold text-primary outline-none hover:aria-[pressed=false]:bg-gray-50 focus-visible:ring-3 focus-visible:ring-ring aria-pressed:bg-primary aria-pressed:text-white"
+            className="inline-flex h-full items-center gap-2 rounded-control px-2 font-semibold sm:px-3 text-primary outline-none hover:aria-[pressed=false]:bg-gray-50 focus-visible:ring-3 focus-visible:ring-ring aria-pressed:bg-primary aria-pressed:text-white"
           >
-            <Icon aria-hidden className="size-4" />
+            <Icon aria-hidden className="hidden size-4 sm:block" />
             {label}
           </button>
         ))}

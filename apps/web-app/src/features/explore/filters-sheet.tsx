@@ -33,7 +33,7 @@ export function FiltersSheet({ filters }: FiltersSheetProps) {
       <SheetTrigger asChild>
         <Button
           variant="outline"
-          className="h-12 gap-2 rounded-card border-gray-400 px-4 text-base font-semibold text-primary lg:hidden"
+          className="h-12 gap-2 rounded-card border-gray-400 px-3 text-base font-semibold text-primary sm:mr-auto sm:px-4 lg:hidden"
         >
           <ListFilter aria-hidden className="size-4 text-blue-dark" />
           Filters

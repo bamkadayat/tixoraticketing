@@ -6,6 +6,7 @@ import { DateRangeChip } from "@/features/explore/date-range-chip";
 import { ExploreResults } from "@/features/explore/explore-results";
 import { exploreHref, type ExploreQuery } from "@/features/explore/explore-url";
 import { ResultsBoundary } from "@/features/explore/results-boundary";
+import { ResultsToolbar } from "@/features/explore/results-toolbar";
 import { gridColumns } from "@/features/explore/results-items";
 
 type ResultsSectionProps = { filters: ExploreQuery };
@@ -15,10 +16,11 @@ type ResultsSectionProps = { filters: ExploreQuery };
    calendar's month links need no data, so they stay outside the boundary and in the first HTML. */
 export function ResultsSection({ filters }: ResultsSectionProps) {
   return (
-    <section aria-labelledby="results-heading">
+    <section aria-labelledby="results-heading" className="relative">
       <h2 id="results-heading" className="sr-only">
         Results
       </h2>
+      <ResultsToolbar filters={filters} />
       {filters.view === "calendar" ? (
         <CalendarHeader filters={filters} month={visibleMonth(filters.from, new Date())} />
       ) : (

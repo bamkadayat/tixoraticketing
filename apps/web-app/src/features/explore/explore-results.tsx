@@ -3,7 +3,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { api } from "@/lib/api";
 import { CalendarResults } from "@/features/explore/calendar-results";
 import { exploreHref, filterEntries, type ExploreQuery } from "@/features/explore/explore-url";
-import { ResultsItems } from "@/features/explore/results-items";
+import { ResultsItems, resultsCountClass } from "@/features/explore/results-items";
 
 type ExploreResultsProps = { filters: ExploreQuery };
 
@@ -13,8 +13,8 @@ const PAGE_SIZE = 24;
 /* The API has no total (Q-004), so the count is exact only when everything fits on one page. */
 function countText(count: number, more: boolean): string {
   if (count === 0) return "No events found";
-  if (more) return `Showing the first ${String(count)} events`;
-  return `Showing ${String(count)} ${count === 1 ? "event" : "events"}`;
+  if (more) return `First ${String(count)} events`;
+  return `${String(count)} ${count === 1 ? "event" : "events"}`;
 }
 
 /* The count is a polite live region (F2-AC5). It stays the same element when the URL changes, because
@@ -27,7 +27,7 @@ export async function ExploreResults({ filters }: ExploreResultsProps) {
   const hasFilters = filterEntries(rest).length > 0;
   return (
     <>
-      <p role="status" className="mb-4 font-heading text-xl font-bold">
+      <p role="status" className={resultsCountClass}>
         {countText(items.length, nextCursor !== null)}
       </p>
       {items.length === 0 ? (
