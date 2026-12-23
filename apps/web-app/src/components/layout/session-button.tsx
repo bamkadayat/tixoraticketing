@@ -12,7 +12,8 @@ const initials = (name: string) =>
     .slice(0, 2)
     .toUpperCase();
 
-/* "Sign in" until the session is known; then the attendee's initials, linking to My tickets. */
+/* "Sign in" until the session is known; then the attendee's initials, linking to My tickets. Both are
+   44 px tall, solid primary with white text. */
 export function SessionButton() {
   const [session, setSession] = useState<Session | null>(null);
 
@@ -33,7 +34,7 @@ export function SessionButton() {
     return (
       <Link
         href="/sign-in"
-        className="rounded-control bg-primary px-4 py-2 text-base font-semibold text-white"
+        className="inline-flex h-11 items-center rounded-control bg-primary px-5 text-base font-semibold text-white"
       >
         Sign in
       </Link>
@@ -43,7 +44,7 @@ export function SessionButton() {
     <Link
       href="/tickets"
       aria-label={`${session.user.name}, my tickets`}
-      className="grid size-10 place-items-center rounded-control bg-primary text-base font-semibold text-white"
+      className="grid size-11 place-items-center rounded-control bg-primary text-base font-semibold text-white"
     >
       {initials(session.user.name)}
     </Link>
