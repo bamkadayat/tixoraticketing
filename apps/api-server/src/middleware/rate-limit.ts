@@ -1,3 +1,5 @@
+import { timingSafeEqual } from "node:crypto";
+import { isIP } from "node:net";
 import type { Request, Response } from "express";
 import { ApiError } from "./errors.ts";
 
@@ -36,9 +38,31 @@ export function enforceLimit(res: Response, retryAfter: number | null): void {
    before it and are ignored. The front end may append the client's port (`203.0.113.7:56789`,
    `[2001:db8::1]:56789`), which is dropped so one client keeps one bucket. Without a proxy req.ip is the socket
    address, as before. */
-export function clientIp(req: Request): string {
-  const ip = (req.ip ?? "").toLowerCase();
+function clientIp(req: Request): string {
+  return withoutPort(req.ip ?? "");
+}
+
+function withoutPort(address: string): string {
+  const ip = address.toLowerCase();
   const bracketed = /^\[([^\]]+)\](?::\d+)?$/.exec(ip);
   if (bracketed) return bracketed[1] ?? "";
   return /^[\d.]+:\d+$/.test(ip) ? ip.slice(0, ip.lastIndexOf(":")) : ip;
+}
+
+/* #347: since #325 sign-in reaches the API from the web app's server, so clientIp is tixora-web's address. The
+   web server sends the visitor's IP in X-Tixora-Client-IP with PROXY_SHARED_SECRET in X-Tixora-Proxy-Key.
+   Only with that secret set and a matching key (constant-time compare) is the forwarded IP the key, read by
+   clientIp's rules; a value that isn't one IP address, a wrong or missing key, or no secret falls back to
+   clientIp. */
+export function limitKey(proxySecret: string | null): (req: Request) => string {
+  const secret = proxySecret === null ? null : Buffer.from(proxySecret);
+  return (req) => {
+    const key = req.get("X-Tixora-Proxy-Key");
+    const forwarded = req.get("X-Tixora-Client-IP");
+    if (secret === null || key === undefined || forwarded === undefined) return clientIp(req);
+    const given = Buffer.from(key);
+    if (given.length !== secret.length || !timingSafeEqual(given, secret)) return clientIp(req);
+    const ip = withoutPort(forwarded.trim());
+    return isIP(ip) === 0 ? clientIp(req) : ip;
+  };
 }

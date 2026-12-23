@@ -3,7 +3,7 @@ import type { Db } from "@tixora/db";
 import { emailSignInRequestSchema } from "@tixora/shared";
 import { Router, type Request, type Response } from "express";
 import { validate } from "../../middleware/errors.ts";
-import { clientIp, enforceLimit, fixedWindow } from "../../middleware/rate-limit.ts";
+import { enforceLimit, fixedWindow, limitKey } from "../../middleware/rate-limit.ts";
 import { REQUEST_ID_HEADER } from "../../middleware/request-id.ts";
 import type { SendLink } from "./mailgun.ts";
 import { startSession, type CookieSettings } from "./session.ts";
@@ -15,6 +15,8 @@ export type EmailLinkSettings = {
   apiOrigin: string;
   ownerEmails: readonly string[];
   sendLink: SendLink;
+  /* PROXY_SHARED_SECRET (#347), null when unset. */
+  proxySecret: string | null;
 };
 
 const LINK_MS = 15 * 60 * 1000;
@@ -48,12 +50,13 @@ export function emailLinkRouter(db: Db, settings: EmailLinkSettings): Router {
   /* B6 item 9: 5 links per email and 20 per IP in 15 minutes. */
   const perEmail = fixedWindow(5, LINK_MS);
   const perIp = fixedWindow(20, LINK_MS);
+  const ipOf = limitKey(settings.proxySecret);
 
   /* Always 204 for a valid email, whether or not it has an account (no account probing). Asking again sends
      another link, limited above, so like sign-out it needs no Idempotency-Key. */
   router.post("/auth/email", async (req: Request, res) => {
     const email = validate(emailOnly, req.body).email.toLowerCase();
-    enforceLimit(res, perIp(clientIp(req)));
+    enforceLimit(res, perIp(ipOf(req)));
     enforceLimit(res, perEmail(email));
     const token = randomBytes(32).toString("base64url");
     const next = safeNext((req.body as { next?: unknown }).next);
