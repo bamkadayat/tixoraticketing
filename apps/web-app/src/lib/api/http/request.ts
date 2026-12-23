@@ -1,7 +1,7 @@
 import { apiErrorSchema } from "@tixora/shared";
 import { apiUrl } from "../api-url.ts";
 import { ApiRequestError } from "../error.ts";
-import { relaySessionCookie, SESSION_COOKIE, sessionCookie } from "./session-cookie.ts";
+import { browserOrigin, relaySessionCookie, SESSION_COOKIE, sessionCookie } from "./session-cookie.ts";
 
 /* Long enough for the API to create a Stripe Checkout session; a write can be sent again with its key (Q-003). */
 const TIMEOUT_MS = 10_000;
@@ -12,12 +12,14 @@ type Call = { method?: "GET" | "POST" | "DELETE"; body?: unknown; key?: string; 
 
 /* Q-053: the server's fetch sends no Origin of its own, and the API refuses writes that carry the session
    cookie unless they come from the web app (B6 item 9). So the server forwards the browser's cookie on every
-   call and names the web app as the origin of every write. */
+   call and names the web app as the origin of every write: WEB_ORIGIN, else the Origin the browser sent,
+   which Next.js has checked against this site for a server action. tixora-web has no WEB_ORIGIN (#361). */
 async function forwardSession(headers: Headers, method: string): Promise<void> {
   const token = await sessionCookie();
   if (token !== undefined) headers.set("cookie", `${SESSION_COOKIE}=${encodeURIComponent(token)}`);
-  const origin = process.env["WEB_ORIGIN"];
-  if (method !== "GET" && origin) headers.set("origin", origin);
+  if (method === "GET") return;
+  const origin = process.env["WEB_ORIGIN"] || (await browserOrigin());
+  if (origin) headers.set("origin", origin);
 }
 
 /* A failure the buyer can't act on: the API is down or slow, or sent something outside the contract.
