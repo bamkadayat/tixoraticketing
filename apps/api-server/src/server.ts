@@ -24,6 +24,8 @@ const auth = {
     secure: process.env["NODE_ENV"] === "production",
     ...(cookieDomain ? { domain: cookieDomain } : {}),
   },
+  /* Q-053: the demo buttons' sign-in, off unless set. */
+  demoSignIn: process.env["DEMO_SIGN_IN"] === "true",
 };
 const port = Number(process.env["PORT"] ?? 4000);
 createApp(db, payments, auth).listen(port, () => {

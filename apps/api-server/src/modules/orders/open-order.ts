@@ -67,8 +67,10 @@ async function insertOrder(tx: Tx, { holdId, attendee }: CreateOrderRequest, hol
   return order.id;
 }
 
-/* Step 1 (Q-003, R-DB-12): one short transaction, database only. */
-export function openOrder(db: Db, request: CreateOrderRequest, key: string) {
+/* Step 1 (Q-003, R-DB-12): one short transaction, database only. The buyer email is stored lower-cased, like
+   users' emails, so My tickets finds the order by the signed-in user's email (B6 item 8). */
+export function openOrder(db: Db, input: CreateOrderRequest, key: string) {
+  const request = { ...input, attendee: { ...input.attendee, email: input.attendee.email.toLowerCase() } };
   const { name, email, phone } = request.attendee;
   const hash = hashOf({ holdId: request.holdId, attendee: { name, email, phone: phone ?? null } });
   return db.$transaction(async (tx) => {

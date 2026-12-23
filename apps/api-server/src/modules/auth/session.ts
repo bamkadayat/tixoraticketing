@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import type { Db } from "@tixora/db";
+import type { Db, Prisma } from "@tixora/db";
 import type { User } from "@tixora/shared";
 import type { CookieOptions, Request, Response } from "express";
 
@@ -13,6 +13,20 @@ const TOKEN = /^[A-Za-z0-9_-]{43}$/;
 
 /* Secure in production; Domain only where the web app and the API share a parent domain (Q-053). */
 export type CookieSettings = { secure: boolean; domain?: string };
+
+/* The columns of the contract's User; shared by the session and the sign-in endpoints. */
+export const userSelect = {
+  id: true,
+  name: true,
+  email: true,
+  role: true,
+  loginMethods: { select: { provider: true } },
+} satisfies Prisma.UserSelect;
+
+export function toUser(user: Prisma.UserGetPayload<{ select: typeof userSelect }>): User {
+  const loginMethods = [...new Set(user.loginMethods.map((m) => m.provider))];
+  return { id: user.id, name: user.name ?? "", email: user.email, role: user.role, loginMethods };
+}
 
 const tokenHash = (token: string) => createHash("sha256").update(token).digest("hex");
 
@@ -58,15 +72,7 @@ export async function currentUser(
     select: {
       lastSeenAt: true,
       expiresAt: true,
-      user: {
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          role: true,
-          loginMethods: { select: { provider: true } },
-        },
-      },
+      user: { select: userSelect },
     },
   });
   const now = Date.now();
@@ -83,9 +89,7 @@ export async function currentUser(
     });
     res.cookie(SESSION_COOKIE, token, { ...cookieOptions(cookie), expires: expiresAt });
   }
-  const { user } = session;
-  const loginMethods = [...new Set(user.loginMethods.map((m) => m.provider))];
-  return { id: user.id, name: user.name ?? "", email: user.email, role: user.role, loginMethods };
+  return toUser(session.user);
 }
 
 /* Signs out: deletes the session row, if any, and clears the cookie. Doing it twice changes nothing. */
