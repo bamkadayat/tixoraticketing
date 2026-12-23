@@ -7,6 +7,8 @@ dist/
 build/
 out/
 coverage/
+test-results/
+playwright-report/
 .turbo/
 next-env.d.ts
 

@@ -7,6 +7,7 @@
     "apps/api-server/src",
     "apps/worker/src",
     "packages/*/src",
+    "e2e",
     "*.config.ts",
     "packages/*/*.config.ts"
   ]

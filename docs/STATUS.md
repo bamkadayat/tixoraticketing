@@ -2,12 +2,12 @@
 
 > **Where the project is right now, and what is done.** The only place status is kept: update it in the PR that changes it.
 
-Last updated: 2026-12-18
+Last updated: 2026-12-22
 
 ## Now
 
 **Milestone: M4 – Real purchase path.** M3 is done (tag `v0.3.0`): F1–F5 run against the mock.
-**Next step:** B5 – Web app on the real API (#260): the foundation-agent plans #261 first. B1–B4 are merged; production has its tables and the demo events.
+**Next step:** B5 – Web app on the real API (#260): the HTTP client (#261) and the Pay redirect (#262) are merged; the end-to-end journeys (#263) are in review. B1–B4 are merged; production has its tables and the demo events.
 
 ## Milestones
 
@@ -95,7 +95,6 @@ Q-029 (states without a mockup) applies to every feature.
 
 | What | IDs | Needed before |
 | --- | --- | --- |
-| Approve the dev dependencies `@playwright/test` and `@axe-core/playwright` for the end-to-end journeys | #263, R-DEP | #263 |
 | Event link field in the editor, mockup extras, missing states | Q-027, Q-028, Q-029 | M6 |
 
 Details and the "default for now" for each: [decisions/questions.md](decisions/questions.md).
@@ -104,6 +103,7 @@ Details and the "default for now" for each: [decisions/questions.md](decisions/q
 
 Newest first. One line per finished piece of work.
 
+- 2026-12-22 – B5: HTTP client behind `@/lib/api`, the real API when `API_URL` is set (#261, PR #266); Pay redirects to Stripe Checkout (#262, PR #267). Dev dependencies `@playwright/test` and `@axe-core/playwright` approved for #263
 - 2026-12-18 – Production database (#205): Neon role `tixora_app` (read, insert, update; `statement_timeout` 5s) for the apps, the owner role for migrations only; Deploy runs `prisma migrate deploy` first (#257); rule R-MIG-11 and a manual "Seed demo data" workflow put the 12 demo events in production (#259). B1 closed (#202)
 - 2026-12-18 – B4 – Stripe webhooks, outbox and worker done (#244): `orders.stripe_payment_intent_id` (#245), signed and deduplicated webhooks (#246), Postgres job runner with `issue-tickets` and worker health (#247), `refund-order` (#248). Worker live on Azure as `tixora-worker` (#249); production webhook destination and secret in Key Vault. End to end with `stripe listen`: test card payment, order confirmed, tickets issued once, stock 42 → 40
 - 2026-12-17 – B3 – Orders and Stripe Checkout done (#229): contract Q-051 (#230), `orders.checkout_url` (#232), shared idempotency helpers (#238), `POST /orders` with Checkout outside any transaction (#233), `GET /orders/:id` and a real test-mode run: 116,000 øre NOK, equal to the quote (#234). Production reads `STRIPE_SECRET_KEY` from Key Vault; migration checks no longer cancel each other (#236)
