@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatDate, formatDateTime, formatRange } from "./dates.ts";
 import { formatMoney } from "./money.ts";
+import { orderRef } from "./order-ref.ts";
 
 const oslo = "Europe/Oslo";
 const nbsp = "\u00a0";
@@ -22,5 +23,11 @@ describe("format helpers", () => {
       "Jan 30\u2009\u2013\u2009Feb 1",
     );
     expect(formatRange("2027-01-16T19:00:00Z", "2027-01-16T22:00:00Z", oslo)).toBe("Jan 16");
+  });
+
+  it("B6-W8 shortens a real order's UUID to its first 8 characters and keeps mock ids", () => {
+    expect(orderRef("a4de37d6-1b2c-4d5e-8f90-123456789abc")).toBe("A4DE37D6");
+    expect(orderRef("TX-48213")).toBe("TX-48213");
+    expect(orderRef("a4de37d6-not-a-uuid")).toBe("a4de37d6-not-a-uuid");
   });
 });

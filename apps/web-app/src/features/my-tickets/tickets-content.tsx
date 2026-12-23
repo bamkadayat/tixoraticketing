@@ -17,10 +17,9 @@ function orderSummary(orders: TicketOrder[]): string {
 /* All three tabs load on the server at once, so every tab shows its count and switching is instant. The
    orders come from the signed-in buyer's session cookie, which only the server forwards. */
 export async function TicketsContent({ tab }: TicketsContentProps) {
-  const [orders, savedResult] = await Promise.all([loadMyOrders(), api.listMyTickets("saved")]);
+  const [orders, { events: saved }] = await Promise.all([loadMyOrders(), api.listMyTickets("saved")]);
   if (orders === null) return <SignInPrompt />;
   const { upcoming, past } = splitOrders(orders, Date.now());
-  const saved = savedResult.tab === "saved" ? savedResult.events : [];
   return (
     /* A new tab in the URL from a link (not from the tabs) starts the tabs over on that tab. */
     <TicketTabs

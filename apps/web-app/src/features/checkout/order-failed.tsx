@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ApiError, Order, OrderStatus } from "@tixora/shared";
 import { Button } from "@/components/ui/button";
-import { orderRef } from "@/features/checkout/order-details";
+import { orderRef } from "@/lib/format";
 import { useHold } from "@/features/checkout/use-hold";
 
 type OrderFailedProps = { slug: string; order: Order };

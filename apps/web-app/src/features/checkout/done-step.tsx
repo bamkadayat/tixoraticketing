@@ -1,6 +1,6 @@
 import type { Event, Order } from "@tixora/shared";
 import { OrderConfirmed } from "@/features/checkout/order-confirmed";
-import { orderRef } from "@/features/checkout/order-details";
+import { orderRef } from "@/lib/format";
 import { OrderFailed } from "@/features/checkout/order-failed";
 import { OrderWaiting } from "@/features/checkout/order-waiting";
 
