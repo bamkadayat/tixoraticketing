@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { LoadingGrid } from "@/components/common/loading-grid";
 import { CalendarHeader } from "@/features/explore/calendar-header";
 import { visibleMonth } from "@/features/explore/calendar-month";
+import { DateRangeChip } from "@/features/explore/date-range-chip";
 import { ExploreResults } from "@/features/explore/explore-results";
 import { exploreHref, type ExploreQuery } from "@/features/explore/explore-url";
 import { ResultsBoundary } from "@/features/explore/results-boundary";
@@ -20,7 +21,9 @@ export function ResultsSection({ filters }: ResultsSectionProps) {
       </h2>
       {filters.view === "calendar" ? (
         <CalendarHeader filters={filters} month={visibleMonth(filters.from, new Date())} />
-      ) : null}
+      ) : (
+        <DateRangeChip filters={filters} />
+      )}
       <ResultsBoundary url={exploreHref(filters)}>
         <Suspense
           fallback={

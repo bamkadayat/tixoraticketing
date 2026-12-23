@@ -25,12 +25,7 @@ export function parseExploreUrl(raw: SearchParams): ExploreQuery {
     if (first !== undefined) params[key] = first;
   }
   const view = params.view;
-  /* `from` and `to` are the calendar's month (F2-AC1). Grid and list have no date control, so switching
-     to them drops the dates; the other filters stay. */
-  if (view !== "calendar") {
-    delete params.from;
-    delete params.to;
-  }
+  /* `from` and `to` filter every view: grid and list show the range, the calendar opens its month. */
   const filters = parseFilters(params);
   return view === "list" || view === "calendar" ? { ...filters, view } : filters;
 }
@@ -50,8 +45,8 @@ export function exploreHref(filters: Partial<ExploreQuery>): string {
   return query === "" ? "/events" : `/events?${query}`;
 }
 
-/* The six fields of the filter form (F2-AC2). Search, sort, view and the calendar's dates are not
-   among them, so Clear all and the form's hidden fields keep those. */
+/* The six fields of the filter form (F2-AC2). Search, sort, view and the dates are not among them,
+   so the form's hidden fields keep those. */
 const filterFields = ["category", "city", "maxPrice", "stepFree", "hearingLoop", "quiet"] as const;
 
 export function withoutFilterFields(filters: Partial<ExploreQuery>): Partial<ExploreQuery> {
